@@ -1,0 +1,16 @@
+{
+  "slug": "eksempelredaksjonen",
+  "name": "Eksempelredaksjonen",
+  "role": "Fiktiv redaksjon",
+  "bio": "Dette er en eksempelprofil for artikkelmalen.",
+  "ownPage": true,
+  "expertise": [
+    {
+      "label": "Planlegging"
+    },
+    {
+      "label": "Valg av leverandør",
+      "href": "/tjeneste/"
+    }
+  ]
+}

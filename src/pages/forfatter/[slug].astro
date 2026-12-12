@@ -1,0 +1,24 @@
+---
+import AuthorProfile from '../../components/AuthorProfile.astro';
+import BaseLayout from '../../components/BaseLayout.astro';
+import PageList from '../../components/PageList.astro';
+import { authorProfileData, type Author } from '../../lib/article';
+import { articleAuthors, pages } from '../../lib/load-site';
+import { asPageListItem } from '../../page-builder';
+
+export function getStaticPaths() {
+  return articleAuthors.filter(author => author.ownPage)
+    .map(author => ({ params: { slug: author.slug }, props: { author } }));
+}
+interface Props { author: Author }
+const { author } = Astro.props;
+const items = pages.filter(page => page.kind === 'article' && page.article?.authors.includes(author.slug)
+  && page.listing?.visible !== false).map(asPageListItem);
+const index = pages.find(page => page.slug === 'innsikt' && page.kind === 'index');
+---
+<BaseLayout title={author.name} description={author.bio ?? author.name} profileData={authorProfileData(author, Astro.site!)}>
+  <AuthorProfile author={author} insightUrl={index ? '/innsikt/' : undefined}>
+    {items.length > 0 && <PageList id="forfatterartikler" heading={'Artikler av ' + author.name}
+      items={items} layout="mediaCards" headingAlign="left" columns={3} />}
+  </AuthorProfile>
+</BaseLayout>

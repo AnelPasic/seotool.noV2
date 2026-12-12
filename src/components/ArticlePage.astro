@@ -1,0 +1,64 @@
+---
+import { resolveModifiedOn } from '../lib/article-modified-on';
+import { existsSync } from 'node:fs';
+import type { BuilderPage } from '../page-builder';
+import { asPageListItem, publicPath, resolveSections } from '../page-builder';
+import { pages, masters, sharedContent, heroProofCases, articleAuthors, chrome } from '../lib/load-site';
+import { resolveHeroDefaults } from '../lib/hero-defaults';
+import { resolveHeroProof } from '../lib/hero-proof';
+import { articleContents, articleStructuredData, resolveArticleLinks } from '../lib/article';
+import ArticleBody from './ArticleBody.astro';
+import ArticleByline from './ArticleByline.astro';
+import BaseLayout from './BaseLayout.astro';
+import Hero from './Hero.astro';
+import PageList from './PageList.astro';
+import PageSections from './PageSections.astro';
+
+interface Props { page: BuilderPage; }
+const { page } = Astro.props;
+const metadata = page.article;
+const editorial = metadata?.layout === 'editorial';
+const { authors, crumbs, related } = resolveArticleLinks(page.slug, page.listing?.title ?? page.hero.title,
+  metadata, pages.map(entry => ({
+    slug: entry.slug, kind: entry.kind, name: entry.slug === 'innsikt' ? 'Innsikt' : entry.listing?.title ?? (entry.hero.eyebrow || entry.hero.title),
+  })), articleAuthors);
+const bySlug = new Map(pages.map(entry => [entry.slug, entry]));
+const relatedItems = related.map(slug => bySlug.get(slug)!).filter(entry => entry.listing?.visible !== false).map(asPageListItem);
+const resolved = resolveSections(page, masters, pages, [], sharedContent);
+const headings = articleContents(resolved.flatMap(item => {
+  if (item.type === 'timeline' || item.type === 'dataComparison' || item.type === 'content') {
+    return [{ id: item.section.id, heading: item.section.heading ?? '' }];
+  }
+  if (item.type === 'global' && item.master.type === 'content') {
+    return [{ id: item.section.id, heading: item.master.heading }];
+  }
+  return [];
+}), metadata?.showContents !== false);
+const renderedHero = resolveHeroDefaults(page.hero, chrome.heroDefaults);
+const heroImage = renderedHero.layout !== 'centered-none' && renderedHero.visual.kind === 'image'
+  ? renderedHero.visual.image.src : undefined;
+const modifiedOn = resolveModifiedOn(page.slug, metadata?.updatedOn, metadata?.publishedOn);
+const articleData = articleStructuredData({
+  canonical: new URL(publicPath(page.slug), Astro.site).href,
+  headline: page.hero.title,
+  description: page.seo.description,
+  article: metadata,
+  modifiedOn,
+  image: heroImage && existsSync('public' + heroImage) ? heroImage : undefined,
+  authors, crumbs,
+});
+const relatedId = resolved.some(item => item.section.id === 'relaterte-artikler') ? 'flere-artikler' : 'relaterte-artikler';
+const featuredProof = resolveHeroProof(page.hero, masters, heroProofCases);
+---
+<BaseLayout page={page} articleData={articleData}>
+  <article>
+    <Hero hero={page.hero} family={page.kind} featuredProof={featuredProof} breadcrumbs={crumbs}>
+      <ArticleByline slot="copy-end" modifiedOn={modifiedOn} authors={authors} />
+    </Hero>
+    <ArticleBody editorial={editorial} contentWidth={chrome.contentWidths?.article} tocWidth={chrome.contentWidths?.articleToc} headings={headings} overview={page.articleSummary} keyPoints={metadata?.keyPoints} sidebarCta={metadata?.sidebarCta} authors={authors}>
+      <PageSections page={page} pages={pages} masters={masters} sharedContent={sharedContent} />
+    </ArticleBody>
+    {relatedItems.length > 0 &&
+      <PageList id={relatedId} heading="Relaterte artikler" items={relatedItems} layout="mediaCards" columns={2} headingAlign="left" />}
+  </article>
+</BaseLayout>

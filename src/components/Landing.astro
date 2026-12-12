@@ -1,0 +1,407 @@
+---
+import "@fontsource-variable/geist";
+import "../styles/landing.css";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Globe,
+  Sun,
+  Moon,
+  Menu,
+  Plus,
+  ArrowUp,
+  ScanLine,
+  Clock3,
+  ListChecks,
+  TrendingUp,
+} from "@lucide/astro";
+import { chrome } from "../lib/load-site";
+import SiteChromeSearchHead from "./SiteChromeSearchHead.astro";
+import SiteChromeSearch from "./SiteChromeSearch.astro";
+import nb from "../content/landing/nb.json";
+import english from "../content/landing/en.json";
+import intake from "../../lead-intake/frontend-config.mjs";
+import contract from "../../lead-intake/site.config.json";
+
+interface Props {
+  lang: "nb" | "en";
+}
+const { lang } = Astro.props;
+const en = lang === "en";
+const t = en ? english : nb;
+const path = en ? "/en/" : "/";
+const nav = [
+  ["demo", t.report],
+  ["guide", t.how],
+  ["faq", t.faq],
+  ["contact", t.contact],
+];
+const steps = [
+  [
+    ScanLine,
+    en ? "Crawl your site" : "Gå gjennom nettstedet",
+    en
+      ? "Follow internal links to see which pages respond and which return errors."
+      : "Følg interne lenker og se hvilke sider som svarer, og hvilke som gir feil.",
+  ],
+  [
+    Clock3,
+    en ? "Compare snapshots" : "Sammenlign to datoer",
+    en
+      ? "Check what changed after your last update."
+      : "Sjekk hva som endret seg da du publiserte sist.",
+  ],
+  [
+    ListChecks,
+    en ? "Choose your next fix" : "Velg hva du vil rette",
+    en
+      ? "Start with broken links on the paths your visitors use most."
+      : "Start med brutte lenker på sidene kundene bruker mest.",
+  ],
+] as const;
+const changes = [
+  [
+    "/bestilling",
+    "200 → 404",
+    en ? "Broken link" : "Brutt lenke",
+    en
+      ? "The booking page is missing. Restore the page or update the links pointing to it."
+      : "Bestillingssiden er borte. Gjenopprett siden eller oppdater lenkene som peker til den.",
+  ],
+  [
+    "/kurs",
+    "301 → 200",
+    en ? "Redirect removed" : "Videresending fjernet",
+    en
+      ? "The course page now opens directly. Check that it displays the correct content."
+      : "Kurssiden åpnes nå direkte. Sjekk at den viser riktig innhold.",
+  ],
+  [
+    "/kurs/nybegynner",
+    "— → 200",
+    en ? "New page" : "Ny side",
+    en
+      ? "The new course was found for the first time. Check the title and links."
+      : "Det nye kurset ble funnet for første gang. Sjekk sidetittelen og lenkene.",
+  ],
+];
+const rules = contract.forms.contact.fields;
+const enabled =
+  intake.PUBLIC_LEADS_ENABLED === "true" && intake.PRIVACY_APPROVED === "true";
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{t.title} | SeoTool</title>
+    <meta name="description" content={t.intro} />
+    <link rel="icon" href="/icon.svg" />
+    <link rel="canonical" href={"https://seotool.no" + path} />
+    <link rel="alternate" hreflang="nb" href="https://seotool.no/" />
+    <link rel="alternate" hreflang="en" href="https://seotool.no/en/" />
+    <SiteChromeSearchHead config={chrome} />
+    <script is:inline>
+      try {
+        document.documentElement.classList.toggle(
+          "light",
+          localStorage.getItem("seo-theme") === "light",
+        );
+      } catch {}
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">
+      {en ? "Skip to content" : "Hopp til innhold"}
+    </a>
+    <a class="announcement" href="#demo">
+      <b>Demo</b>
+      {en
+        ? "See what changed since the last crawl"
+        : "Se hva som har endret seg siden sist"}
+      <ArrowRight size={14} />
+    </a>
+    <header>
+      <a class="pill brand" href={path}>
+        <img src="/logo.svg" alt="SeoTool" width="102" height="25" />
+      </a>
+      <nav class="pill" id="nav" aria-label={en ? "Main" : "Hovedmeny"}>
+        {nav.map(([id, label]) => (
+          <a href={"#" + id}>
+            {label}
+            <svg
+              class="underline"
+              aria-hidden="true"
+              viewBox="0 0 80 7"
+              preserveAspectRatio="none"
+            >
+              <path d="M2 5 Q26 1 43 3 T78 2" fill="none" pathLength="1" />
+            </svg>
+            <i></i>
+          </a>
+        ))}
+      </nav>
+      <div class="pill tools">
+        {chrome.headerOptions.showSearch && chrome.search && (
+          <SiteChromeSearch
+            placement="desktop"
+            search={{ ...chrome.search, label: en ? "Search" : "Søk" }}
+          />
+        )}
+        <button
+          id="theme"
+          aria-label={en ? "Light mode" : "Lys modus"}
+          aria-pressed="false"
+        >
+          <Sun size={18} />
+          <Moon size={18} />
+        </button>
+        <a
+          class="language"
+          href={en ? "/" : "/en/"}
+          aria-label={en ? "Norsk" : "English"}
+        >
+          <Globe size={16} />
+          {en ? "NO" : "EN"}
+        </a>
+        <button
+          id="menu"
+          aria-label={en ? "Menu" : "Meny"}
+          aria-controls="nav"
+          aria-expanded="false"
+        >
+          <Menu size={20} />
+        </button>
+      </div>
+    </header>
+    <main id="main" data-pagefind-body>
+      <section class="hero">
+        <div class="intro">
+          <div class="caption">
+            <span></span>
+            {t.caption}
+          </div>
+          <h1>
+            {t.title.slice(0, t.title.lastIndexOf(" "))}{" "}
+            <em>{t.title.split(" ").at(-1)}</em>
+          </h1>
+          <p>{t.intro}</p>
+          <div class="actions">
+            <a class="primary" href="#demo">
+              {t.action}
+              <ArrowRight />
+            </a>
+            <a class="soft" href="#contact">
+              {t.contact}
+              <ArrowUpRight size={20} />
+            </a>
+          </div>
+        </div>
+        <div
+          class="dashboard"
+          aria-label={en ? "Example data" : "Eksempeldata"}
+        >
+          <div class="bar">
+            <span>
+              <Globe size={16} />
+              eksempel.no
+            </span>
+            <small>{en ? "Sample data" : "Eksempeldata"}</small>
+          </div>
+          <div class="plot">
+            <div class="bar">
+              <span>{en ? "Pages found" : "Sider funnet"}</span>
+              <div class="period">
+                <button
+                  aria-label={en ? "7 days" : "7 dager"}
+                  data-period="7"
+                  aria-pressed="false"
+                >
+                  7 {en ? "days" : "d"}
+                </button>
+                <button
+                  aria-label={en ? "30 days" : "30 dager"}
+                  data-period="30"
+                  aria-pressed="true"
+                >
+                  30 {en ? "days" : "d"}
+                </button>
+              </div>
+            </div>
+            <div class="metric">
+              1 284{" "}
+              <small>
+                <TrendingUp size={16} />
+                <span id="delta">+18,9 %</span>
+              </small>
+            </div>
+            <svg
+              id="chart"
+              viewBox="0 0 440 180"
+              preserveAspectRatio="none"
+              role="img"
+              aria-label={
+                en ? "Pages found over time" : "Sider funnet over tid"
+              }
+            >
+              <defs>
+                <linearGradient id="fade" x2="0" y2="1">
+                  <stop stop-color="currentColor" stop-opacity=".32" />
+                  <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              {[20, 65, 110, 155].map((y) => (
+                <path
+                  d={"M0 " + y + "h440"}
+                  stroke="var(--border)"
+                  stroke-dasharray="4 4"
+                />
+              ))}
+              <path id="area" fill="url(#fade)" />
+              <path
+                id="line"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linejoin="round"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+            <input
+              type="range"
+              id="cursor"
+              min="0"
+              max="29"
+              value="29"
+              aria-label={en ? "Select date" : "Velg dato"}
+            />
+            <output for="cursor" hidden></output>
+            <div class="dates"></div>
+          </div>
+          <div class="stats">
+            {[
+              [en ? "New" : "Nye", "32"],
+              [en ? "Changed" : "Endret", "18"],
+              [en ? "Missing" : "Mangler", "3"],
+            ].map(([label, num]) => (
+              <div>
+                {label}
+                <strong data-total={num}>{num}</strong>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section id="demo">
+        <h2>{t.heading}</h2>
+        <p>{t.description}</p>
+        <div class="report">
+          <div class="bar">
+            <span>eksempel.no</span>29.11 → 30.11
+          </div>
+          {changes.map(([url, status, label, body], i) => (
+            <details name="changes" open={i === 0}>
+              <summary>
+                <strong>{url}</strong>
+                <code>{status}</code>
+                <span>{label}</span>
+                <Plus size={18} />
+              </summary>
+              <p>{body}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+      <section id="guide">
+        <h2>{t.how}</h2>
+        <ol>
+          {steps.map(([Icon, title, body]) => (
+            <li>
+              <Icon size={27} />
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section class="split" id="faq">
+        <h2>{t.faq}</h2>
+        <div>
+          {t.items.map((item) => (
+            <details>
+              <summary>
+                {item.question}
+                <Plus size={20} />
+              </summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+      <section class="split" id="contact">
+        <div>
+          <h2>{t.question}</h2>
+          <p>{t.contactCopy}</p>
+        </div>
+        <form method="post" action="/api/leads" data-enabled={String(enabled)}>
+          <label>
+            {en ? "Name" : "Navn"}
+            <input name="name" autocomplete="name" maxlength={rules.name.max} />
+          </label>
+          <label>
+            {en ? "Email" : "E-post"} *
+            <input
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              maxlength="254"
+            />
+          </label>
+          <label>
+            {en ? "Message" : "Melding"} *
+            <textarea
+              name="message"
+              rows="4"
+              required
+              maxlength={rules.message.max}
+            ></textarea>
+          </label>
+          <input
+            hidden
+            name="website_confirmation"
+            tabindex="-1"
+            autocomplete="off"
+          />
+          <a href="https://seotool.no/personvern/">
+            {en ? "Privacy policy (Norwegian)" : "Personvern"}
+          </a>
+          <button type="submit" class="primary" disabled>
+            {en ? "Send message" : "Send melding"}
+            <ArrowRight size={20} />
+          </button>
+          <p role="status" data-lead-status>
+            {!enabled &&
+              (en
+                ? "Preview only. Sending is disabled."
+                : "Forhåndsvisning. Innsending er slått av.")}
+          </p>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href={path}>
+        <img src="/logo.svg" width="102" height="25" alt="SeoTool" />
+      </a>
+      <a href="#top">
+        {en ? "Back to top" : "Til toppen"}
+        <ArrowUp size={16} />
+      </a>
+    </footer>
+    {chrome.headerOptions.showSearch && (
+      <pagefind-modal reset-on-close></pagefind-modal>
+    )}
+    <script src="../scripts/landing.ts"></script>
+  </body>
+</html>

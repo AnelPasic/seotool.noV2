@@ -1,0 +1,162 @@
+---
+import { authorHref, type Article, type ArticleSummary as SummaryData, type Author } from '../lib/article';
+import ArticleSummary from './ArticleSummary.astro';
+import type { SectionWidth } from '../lib/section-width';
+interface Props {
+  editorial: boolean;
+  contentWidth?: SectionWidth;
+  tocWidth?: 'compact' | 'wide';
+  headings: readonly { id: string; heading: string }[];
+  authors: readonly Author[];
+  keyPoints?: readonly string[];
+  overview?: SummaryData;
+  sidebarCta?: Article['sidebarCta'];
+  decisionArticle?: boolean;
+}
+const { editorial, headings, authors, keyPoints = [], overview, sidebarCta, decisionArticle, contentWidth = 'golden', tocWidth = 'compact' } = Astro.props;
+const showOverview = overview?.summary?.text || overview?.quickAnswer?.text || keyPoints.length > 0;
+const showNavigation = editorial && headings.length >= 2;
+const profiles = authors.filter(author => author.ownPage || author.bio || author.role || author.portrait);
+---
+<div class={editorial ? 'article-reading shell' : 'article-standard'} data-article-width={contentWidth} data-article-toc-width={editorial ? tocWidth : undefined}>
+  {showOverview && (
+    <div class:list={['article-top my-8 min-w-0', !editorial && 'shell']} data-section-width={editorial ? undefined : contentWidth}>
+      <ArticleSummary overview={overview} keyPoints={keyPoints} />
+    </div>
+  )}
+  {showNavigation && (
+    <nav aria-label="Innholdsfortegnelse" class="article-toc mt-8 min-w-0">
+      <p class="mb-2 font-semibold">I denne artikkelen</p>
+      <ul class="m-0 list-none border-s border-base-300 ps-4 wrap-anywhere">
+        {headings.map(({ id, heading }) => <li><a class="link block py-1 text-sm" href={'#' + id}>{heading}</a></li>)}
+      </ul>
+    </nav>
+  )}
+  <div class="article-content min-w-0" tabindex={editorial ? -1 : undefined} data-decision-article={decisionArticle || undefined}>
+    <slot />
+  </div>
+  {editorial && sidebarCta && (
+    <aside class="article-cta min-w-0" data-article-cta aria-label="Relevant tjeneste">
+      <div class="card card-sm bg-neutral text-neutral-content">
+        <div class="card-body relative gap-3">
+          <button type="button" hidden class="btn btn-sm btn-ghost btn-circle absolute top-1 end-1 text-neutral-content" aria-label="Lukk handlingsboksen">×</button>
+          <p class="card-title pe-7 text-lg">{sidebarCta.heading}</p>
+          <a class="btn btn-primary btn-sm min-h-9 h-auto w-full whitespace-normal text-center" href={sidebarCta.href}>{sidebarCta.label}</a>
+        </div>
+      </div>
+    </aside>
+  )}
+</div>
+{profiles.length > 0 && (
+  <section class="shell my-12">
+    <h2 class="mb-5">{profiles.length === 1 ? 'Om forfatteren' : 'Om forfatterne'}</h2>
+    <ul class="m-0 grid list-none gap-4 p-0 min-[651px]:grid-cols-2">
+      {profiles.map(author => (
+        <li class="card card-border bg-base-100">
+          <div class="card-body">
+            {author.portrait && <div class="avatar mb-2">
+              <div class="w-16 rounded-full">
+                <img src={author.portrait} alt="" width="64" height="64" loading="lazy" decoding="async" />
+              </div>
+            </div>}
+            <h3 class="card-title">{authorHref(author) ? <a class="link" rel="author" href={authorHref(author)}>{author.name}</a> : author.name}</h3>
+            {author.role && <p class="font-medium">{author.role}</p>}
+            {author.bio && <p class="whitespace-pre-line">{author.bio}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+<style>
+  .article-reading {
+    --article-content-max: var(--section-width-golden);
+    --article-toc-width: 23.6%;
+    --article-cta-width: 12rem;
+    --article-column-gap: clamp(1.25rem, 2vw, 2rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .article-reading[data-article-width="full"] {
+    --article-content-max: var(--section-width-full);
+  }
+  .article-reading[data-article-toc-width="wide"] {
+    --article-toc-width: 38.2%;
+  }
+  .article-reading > :is(.article-top, .article-content, .article-toc) {
+    width: min(100%, var(--article-content-max));
+    justify-self: center;
+  }
+  .article-reading :global(.content-section .section-heading) {
+    text-align: start;
+  }
+  .article-reading :global(.content-section[id]) {
+    scroll-margin-top: 7rem;
+  }
+  .article-reading :global(.content-section:is(:not([data-surface]), [data-surface=default], [data-surface=base-100], [data-surface=base-200])),
+  .article-reading :global(.faq-section) {
+    background: transparent;
+  }
+  .article-reading :global(.content-section[data-surface]:not([data-surface=default], [data-surface=base-100], [data-surface=base-200])) {
+    border-radius: var(--radius-feature, 1rem);
+    margin-block: 1rem;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+    box-sizing: border-box;
+  }
+  .article-reading > .article-content :global(.shell) {
+    width: 100%;
+  }
+  .article-cta { display: none; }
+  @media (min-width: 1101px) {
+    .article-reading:has(.article-toc) {
+      --article-main-column: 2;
+      grid-template-columns: var(--article-toc-width) minmax(0, 1fr);
+      column-gap: var(--article-column-gap);
+    }
+    .article-reading > :is(.article-top, .article-content) {
+      grid-column: var(--article-main-column, 1);
+    }
+    .article-reading > .article-top { grid-row: 1; }
+    .article-reading > .article-content { grid-row: 2; }
+    .article-reading:has(.article-toc) > :is(.article-top, .article-content) {
+      justify-self: start;
+    }
+    .article-toc {
+      grid-area: 1 / 1 / 3 / 2;
+      position: sticky;
+      top: 7rem;
+      max-block-size: calc(100dvh - 8rem);
+      overflow-y: auto;
+    }
+  }
+  @media (min-width: 1440px) {
+    .article-reading[data-article-width="golden"]:not(:has(.article-toc)):has(.article-cta) {
+      grid-template-columns: minmax(0, var(--article-content-max)) var(--article-cta-width);
+      column-gap: var(--article-column-gap);
+      justify-content: center;
+    }
+    .article-reading[data-article-width="golden"][data-article-toc-width="compact"]:has(.article-toc):has(.article-cta) {
+      grid-template-columns: var(--article-toc-width) minmax(0, 1fr) var(--article-cta-width);
+    }
+    .article-reading[data-article-width="golden"]:not(:has(.article-toc)) .article-cta:not([hidden]),
+    .article-reading[data-article-width="golden"][data-article-toc-width="compact"] .article-cta:not([hidden]) {
+      display: block;
+      grid-area: 1 / -2 / 3 / -1;
+      position: sticky;
+      top: max(7rem, 35vh);
+      margin-block-start: 2rem;
+    }
+  }
+</style>
+<script>
+  for (const panel of document.querySelectorAll<HTMLElement>('[data-article-cta]')) {
+    const dismiss = panel.querySelector<HTMLButtonElement>('button');
+    if (!dismiss) continue;
+    dismiss.hidden = false;
+    dismiss.addEventListener('click', () => {
+      panel.hidden = true;
+      panel.parentElement?.querySelector<HTMLElement>('.article-content')?.focus({ preventScroll: true });
+    });
+  }
+</script>

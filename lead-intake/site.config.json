@@ -1,0 +1,39 @@
+{
+  "siteId": "seotool.no",
+  "siteLabel": "SeoTool",
+  "siteOrigin": "https://seotool.no",
+  "ingressOrigin": "https://optimalisering-oslo-intake.anel.workers.dev",
+  "workerName": "optimalisering-oslo-intake",
+  "databaseName": "optimalisering-oslo-leads",
+  "databaseId": "495f1fd2-2337-43fc-88d7-38885ba38134",
+  "installationMode": "medon-shared",
+  "timezone": "Europe/Oslo",
+  "forms": {
+    "contact": {
+      "label": "Kontakt",
+      "fields": {
+        "email": {
+          "type": "email",
+          "required": true
+        },
+        "name": {
+          "type": "text",
+          "max": 150
+        },
+        "message": {
+          "type": "text",
+          "max": 4000,
+          "required": true
+        }
+      }
+    }
+  },
+  "packages": [],
+  "privacy": {
+    "approved": false
+  },
+  "attribution": {
+    "mode": "off",
+    "consentCookie": "attribution_permission"
+  }
+}

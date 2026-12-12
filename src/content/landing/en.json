@@ -1,0 +1,28 @@
+{
+  "title": "Do your own SEO.",
+  "intro": "See which pages have changed since your last crawl, spot broken links and decide what to fix first.",
+  "caption": "Technical SEO",
+  "action": "Explore demo",
+  "contact": "Contact us",
+  "report": "Changes",
+  "how": "How it works",
+  "faq": "FAQ",
+  "heading": "What changed?",
+  "description": "Select a page to compare the two most recent crawls.",
+  "question": "Have a question?",
+  "contactCopy": "Tell us what you’d like to find out about your website.",
+  "items": [
+    {
+      "question": "What is a crawl?",
+      "answer": "SeoTool follows internal links and saves a snapshot of the pages it finds. You can then see what changed between crawls."
+    },
+    {
+      "question": "What should I fix first?",
+      "answer": "Start with the pages your customers rely on. If a link to your booking page returns a 404 error, check it before refining page titles."
+    },
+    {
+      "question": "Can I test my own website?",
+      "answer": "This demo uses a sample website. You can explore its history and compare pages without signing up."
+    }
+  ]
+}

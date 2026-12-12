@@ -1,0 +1,18 @@
+---
+import type { BuilderPage } from '../page-builder';
+import { pages, masters, sharedContent, heroProofCases } from '../lib/load-site';
+import { resolveHeroProof } from '../lib/hero-proof';
+import ArticlePage from './ArticlePage.astro';
+import BaseLayout from './BaseLayout.astro';
+import Hero from './Hero.astro';
+import PageSections from './PageSections.astro';
+interface Props { page:BuilderPage; }
+const {page}=Astro.props;
+const featuredProof=resolveHeroProof(page.hero,masters,heroProofCases);
+
+---
+{page.kind === 'article' ? <ArticlePage page={page} /> :
+  <BaseLayout page={page}>
+    <Hero hero={page.hero} family={page.kind} featuredProof={featuredProof} />
+    <PageSections page={page} pages={pages} masters={masters} sharedContent={sharedContent} />
+  </BaseLayout>}

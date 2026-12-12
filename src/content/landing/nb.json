@@ -1,0 +1,28 @@
+{
+  "title": "Gjør SEO selv.",
+  "intro": "Se hvilke sider som har endret seg siden sist, finn brutte lenker og velg hva du vil rette først.",
+  "caption": "Teknisk SEO",
+  "action": "Utforsk demoen",
+  "contact": "Ta kontakt",
+  "report": "Endringer",
+  "how": "Slik fungerer det",
+  "faq": "Spørsmål",
+  "heading": "Hva har endret seg?",
+  "description": "Velg en side for å sammenligne de to siste gjennomgangene.",
+  "question": "Lurer du på noe?",
+  "contactCopy": "Fortell oss hva du vil finne ut om nettstedet ditt.",
+  "items": [
+    {
+      "question": "Hva er en gjennomgang?",
+      "answer": "SeoTool følger interne lenker på nettstedet og lagrer et øyeblikksbilde av sidene det finner. Da kan du se hva som endrer seg fra gang til gang."
+    },
+    {
+      "question": "Hva bør jeg rette først?",
+      "answer": "Begynn med sider som kundene dine trenger. Hvis en lenke til bestillingssiden gir en 404-feil, bør du sjekke den før du finpusser sidetitler."
+    },
+    {
+      "question": "Kan jeg teste med mitt eget nettsted?",
+      "answer": "Demoen bruker et eksempelnettsted. Du kan utforske historikken og sammenligne sidene uten å registrere deg."
+    }
+  ]
+}

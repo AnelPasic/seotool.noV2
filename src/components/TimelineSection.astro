@@ -1,0 +1,39 @@
+---
+import {timelineMarkerClasses,type TimelineSection} from '../lib/timeline';
+import PhosphorIcon from './PhosphorIcon.astro';
+import RichMarkdown from './RichMarkdown.astro';
+import {sectionDefaultsAt} from '../lib/section-appearance';
+import {resolveSectionSurface} from '../lib/surface';
+import {resolveHeadingAlignment} from '../lib/heading-alignment';
+import {chrome} from '../lib/load-site';
+interface Props {section:Omit<TimelineSection,'_block'>;index?:number;class?:string;}
+const {section,index,class:className}=Astro.props;
+const {layout,boxed,items}=section.timeline;
+const defaults=sectionDefaultsAt(chrome,index);
+const surface=resolveSectionSurface(section.surface,defaults?.surface);
+const alignment=resolveHeadingAlignment(section.headingAlign,defaults?.headingAlign);
+---
+<section id={section.id} aria-labelledby={section.id+'-heading'} class:list={['content-section section-space',className]} data-surface={surface} data-timeline-section>
+ <div class="shell" data-section-width={section.sectionWidth}>
+  <div class="section-heading" data-heading-align={alignment}>
+   <div>{section.eyebrow&&<p class="eyebrow wrap-anywhere">{section.eyebrow}</p>}<h2 id={section.id+'-heading'} class="wrap-anywhere">{section.heading}</h2></div>
+   {section.intro&&<RichMarkdown text={section.intro} class="body-copy" />}
+  </div>
+  <ol class:list={['timeline timeline-vertical mt-12',layout==='compact'?'timeline-compact':'timeline-snap-icon max-md:timeline-compact']} data-timeline-layout={layout}>
+   {items.map((item,i)=>{
+    const start=layout==='alternating'&&i%2===0;
+    return <li class:list={['min-w-0',layout==='split'&&'md:[--timeline-col-start:12rem] md:[--timeline-col-end:minmax(0,1fr)]',layout==='split'&&!boxed&&'[--timeline-row-start:0px]']} data-timeline-item>
+     {i>0&&<hr class={layout==='split'?'bg-current/50':undefined} aria-hidden="true" />}
+     {layout==='split'&&<div class="timeline-start m-0 hidden min-w-0 max-w-full self-start wrap-anywhere md:block md:justify-self-start md:text-start">{item.label}</div>}
+     <div class:list={['timeline-middle',layout==='split'&&'md:mx-(--gap-sm)',timelineMarkerClasses[item.markerColor]]}><PhosphorIcon name={item.iconName??'circle'} class="card-icon" /></div>
+     <div class:list={[start?'timeline-start md:text-end':'timeline-end','mb-(--panel-pad) min-w-0 max-w-full space-y-3 wrap-anywhere text-(length:--type-body) leading-(--leading-body)',layout==='split'&&'max-md:row-start-1 md:mx-0 md:mt-0',boxed&&'timeline-box text-base-content']}>
+      <p class:list={['font-semibold',layout==='split'&&'md:hidden']}>{item.label}</p>
+      <h3 class="text-(length:--type-h4) leading-(--leading-h4)">{item.title}</h3>
+      {item.body&&<RichMarkdown text={item.body} />}
+     </div>
+     {i<items.length-1&&<hr class={layout==='split'?'bg-current/50':undefined} aria-hidden="true" />}
+    </li>;
+   })}
+  </ol>
+ </div>
+</section>

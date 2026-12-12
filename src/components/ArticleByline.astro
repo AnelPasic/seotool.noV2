@@ -1,0 +1,14 @@
+---
+import { authorHref, type Author } from '../lib/article';
+interface Props { modifiedOn?: string; authors: readonly Author[] }
+const { modifiedOn, authors } = Astro.props;
+const formatDate = new Intl.DateTimeFormat('nb-NO', { dateStyle: 'long', timeZone: 'UTC' }).format;
+---
+{(modifiedOn || authors.length > 0) && (
+  <ul class="flex list-none flex-wrap gap-x-6 gap-y-2 my-4 p-0 text-sm text-base-content/80">
+    {modifiedOn && <li>Sist endret <time datetime={modifiedOn}>{formatDate(new Date(modifiedOn))}</time></li>}
+    {authors.length > 0 && <li>Av {authors.map((author, index) => <>
+      {index > 0 && ', '}{authorHref(author) ? <a class="link" rel="author" href={authorHref(author)}>{author.name}</a> : author.name}
+    </>)}</li>}
+  </ul>
+)}

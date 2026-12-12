@@ -1,0 +1,49 @@
+---
+import { existsSync } from 'node:fs';
+import { resolve,sep } from 'node:path';
+import TermText from './TermText.astro';
+import MediaVideo from './MediaVideo.astro';
+import type { MediaVideo as VideoData } from '../lib/media-video';
+interface Props {
+  content: {kind:'image'; image:{src:string;alt:string;positionX:number;positionY:number;kind?:'photo'|'illustration';origin:'home'|'page'}} | {kind:'video';video:VideoData};
+  proof?: {metric:string;comparison:string;support:string};
+}
+const { content, proof } = Astro.props;
+// The generated customer photo is supplied separately. Build a valid preview
+// without requesting a missing asset or turning a placeholder into public copy.
+const photo=content.kind==='image'?content.image:undefined;
+const home=photo?.origin==='home';
+const root=resolve('public');
+const target=photo&&resolve(root,photo.src.slice(1));
+const supplied=target&&target.startsWith(root+sep)&&existsSync(target);
+const image=supplied?photo?.src:'/images/home/hero-customer-preview.svg';
+---
+<div class:list={['hero-visual',{'service-hero-visual':photo&&!home}]} data-kind={content.kind==='video'?'video':!home?photo?.kind:undefined}>
+ {content.kind==='video' ? <MediaVideo video={content.video} class="hero-video" /> : photo && (home
+   ? <img class="hero-photo" data-photo-src={photo.src} data-photo-state={supplied ? 'supplied' : 'preview-placeholder'}
+       src={image} width="1200" height="750" alt="" fetchpriority="high" decoding="async" style={{ objectPosition: photo.positionX + '% ' + photo.positionY + '%' }} />
+   : <img src={image} alt={supplied?photo.alt:''} width="960" height="720" fetchpriority="high" decoding="async" style={{objectPosition:photo.positionX + '% ' + photo.positionY + '%'}} />)}
+ {proof&&<div class="hero-proof card bg-base-100 text-base-content">
+   <p class="hero-proof-result"><span><TermText text={proof.metric} terms={['roas']} /></span>{' '}<span class="hero-proof-comparison">{proof.comparison}</span></p>
+   <p class="hero-proof-support"><TermText text={proof.support} terms={['google-ads']} /></p>
+ </div>}
+</div>
+
+<style>
+  .hero-visual { position: relative; width: 100%; max-width: 600px; }
+  .hero-proof { position: absolute; left: 16px; bottom: 16px; width: max-content; max-width: calc(100% - 32px); padding: var(--panel-pad-xs) var(--panel-pad-sm); border-radius: var(--radius-md); }
+  .hero-visual > img { border-radius: var(--radius-card-lg, var(--radius-box)); }
+  .hero-visual[data-kind="video"] .hero-proof {
+    position: static;
+    width: 100%;
+    max-width: none;
+    margin-top: 0.75rem;
+  }
+  .hero-proof-result { display: flex; flex-wrap: wrap; gap: 0 6px; font-family: var(--heading); font-size: var(--type-h4); font-weight: var(--weight-heading); line-height: var(--leading-h4); }
+  .hero-proof-comparison { white-space: nowrap; }
+  .hero-proof-support { margin-top: 5px; font-size: var(--type-body-sm); line-height: var(--leading-body); }
+  @media (max-width: 900px) { .hero-visual:not([data-kind]) { max-width: 640px; } }
+  @media (max-width: 650px) {
+    .hero-proof { left: 12px; bottom: -16px; max-width: calc(100% - 24px); }
+  }
+</style>

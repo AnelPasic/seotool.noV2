@@ -1,0 +1,103 @@
+{
+  "slug": "innsikt/artikkel",
+  "kind": "article",
+  "article": {
+    "layout": "editorial",
+    "primaryService": "tjeneste",
+    "authors": [
+      "eksempelredaksjonen"
+    ],
+    "publishedOn": "2026-10-01",
+    "updatedOn": "2026-10-08",
+    "keyPoints": [
+      "Avklar behovet før du sammenligner leverandører.",
+      "Be om å få forklart hva som inngår."
+    ],
+    "sidebarCta": {
+      "heading": "Vil du se tjenesten?",
+      "label": "Se tjenesten",
+      "href": "/tjeneste/"
+    }
+  },
+  "seo": {
+    "title": "Velge tjeneste: en enkel sjekkliste | SEOtool",
+    "description": "Et nøytralt artikkelexempel om å avklare behov, sammenligne innhold og velge et nyttig neste steg."
+  },
+  "hero": {
+    "layout": "split-right",
+    "title": "Hva bør du sjekke før du velger en tjeneste?",
+    "support": "Start med behovet, sammenlign det som faktisk inngår, og finn riktig neste steg. Dette er en fiktiv eksempelartikkel.",
+    "visual": {
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/hero-demo.svg",
+        "alt": "Illustrasjon av nettsidens innhold og struktur."
+      }
+    }
+  },
+  "articleSummary": {
+    "summary": {
+      "text": "Bruk sjekklisten til å avklare behovet og sammenligne hva hvert tilbud faktisk dekker.",
+      "style": "soft",
+      "surface": "base-300"
+    },
+    "quickAnswer": {
+      "text": "Velg tilbudet som svarer best på behovet ditt. Be leverandøren forklare hva som inngår før du sammenligner prisene.",
+      "style": "bordered"
+    }
+  },
+  "listing": {
+    "title": "Sjekkliste før du velger tjeneste",
+    "summary": "Hva bør du avklare før du sammenligner tjenester og tilbud? Et eksempel på en nyttig veiledningsartikkel.",
+    "order": 5,
+    "visible": true,
+    "label": "Les sjekklisten"
+  },
+  "faq": [
+    {
+      "question": "Er dette en anbefaling av en bestemt leverandør?",
+      "answer": "Nei. Dette er en fiktiv artikkel som demonstrerer en tydelig veiledende struktur."
+    }
+  ],
+  "sections": [
+    {
+      "_block": "content",
+      "id": "avklar-behovet",
+      "heading": "Begynn med behovet",
+      "visibility": "visible",
+      "body": [
+        "Skriv ned hvilket problem du vil løse, hvem som skal bruke løsningen, og hva som er viktigst. Det gjør det enklere å vurdere om en tjeneste faktisk passer.",
+        "Se etter konkrete beskrivelser av leveransen fremfor bare brede løfter."
+      ]
+    },
+    {
+      "_block": "content",
+      "id": "sammenlign-innholdet",
+      "heading": "Sammenlign hva som inngår",
+      "visibility": "visible",
+      "body": [
+        "Undersøk hva som er inkludert, hvilke forutsetninger som gjelder, og hvem som har ansvar for neste steg.",
+        "Dette er kontrollpunkter du kan bruke selv. Artikkelen oppgir ikke priser, referanser eller dokumenterte resultater for en virkelig bedrift."
+      ]
+    },
+    {
+      "_block": "content",
+      "id": "neste-steg",
+      "heading": "Les om tjenesten før du tar kontakt",
+      "visibility": "visible",
+      "body": [
+        "Når behovet er klart, bør du lese en relevant tjenestebeskrivelse. Kontakt først leverandøren når du vet hvilke spørsmål du trenger svar på."
+      ],
+      "links": [
+        {
+          "label": "Se tjenesteeksemplet",
+          "href": "/tjeneste/"
+        },
+        {
+          "label": "Se kontaktmuligheter",
+          "href": "/kontakt/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "seotool-no",
+  "compatibility_date": "2026-11-01",
+  "main": "worker.mjs",
+  "assets": {
+    "directory": "./preview-dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+  },
+}

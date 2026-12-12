@@ -1,0 +1,139 @@
+{
+  "brand": {
+    "name": "SEOtool",
+    "homeHref": "/"
+  },
+  "skipLabel": "Hopp til innhold",
+  "navigationLabel": "Hovedmeny",
+  "mobileNavigationLabel": "Mobilmeny",
+  "openMenuLabel": "Åpne meny",
+  "closeMenuLabel": "Lukk meny",
+  "navigation": [
+    {
+      "kind": "mega",
+      "id": "tjenester",
+      "label": "Tjenester",
+      "href": "/tjeneste/",
+      "toggleLabel": "Vis tjenester",
+      "columns": [
+        {
+          "heading": "TJENESTER",
+          "links": [
+            {
+              "label": "Eksempeltjeneste",
+              "href": "/tjeneste/",
+              "description": "Illustrasjon av en tjenesteside"
+            },
+            {
+              "label": "Tilbud",
+              "href": "/priser/",
+              "description": "Eksempel uten aktiverte kundepriser"
+            }
+          ]
+        },
+        {
+          "heading": "KOM I GANG",
+          "links": [
+            {
+              "label": "Kontakt",
+              "href": "/kontakt/",
+              "description": "Slik kan en kunde ta kontakt"
+            },
+            {
+              "label": "Om prosjektet",
+              "href": "/om/",
+              "description": "Hva nettstedstarteren inneholder"
+            }
+          ]
+        },
+        {
+          "heading": "UTFORSK",
+          "links": [
+            {
+              "label": "Innsikt",
+              "href": "/innsikt/artikkel/",
+              "description": "Eksempel på et redigerbart innhold"
+            },
+            {
+              "label": "Forsiden",
+              "href": "/",
+              "description": "Tilbake til oversikten"
+            }
+          ]
+        }
+      ],
+      "promo": {
+        "heading": "Neste steg",
+        "body": "Denne prøvevisningen viser en redigerbar megameny. Ingen skjemaer er aktivert.",
+        "cta": {
+          "label": "Se kontakt",
+          "href": "/kontakt/"
+        }
+      }
+    },
+    {
+      "kind": "dropdown",
+      "id": "tjenester2",
+      "label": "Tjenester2",
+      "href": "/tjeneste/",
+      "toggleLabel": "Vis Tjenester2",
+      "links": [
+        {
+          "label": "Eksempeltjeneste",
+          "href": "/tjeneste/"
+        },
+        {
+          "label": "Tilbud",
+          "href": "/priser/"
+        }
+      ]
+    },
+    {
+      "kind": "link",
+      "id": "pris",
+      "label": "Tilbud",
+      "href": "/priser/"
+    },
+    {
+      "kind": "link",
+      "id": "innsikt",
+      "label": "Innsikt",
+      "href": "/innsikt/artikkel/"
+    },
+    {
+      "kind": "link",
+      "id": "kontakt",
+      "label": "Kontakt",
+      "href": "/kontakt/"
+    }
+  ],
+  "primaryCta": {
+    "label": "Kontakt (demo)",
+    "href": "/kontakt/",
+    "variant": "default"
+  },
+  "utilityLinks": [],
+  "languages": [
+    {
+      "label": "NO",
+      "locale": "nb",
+      "href": "/",
+      "current": true
+    },
+    {
+      "label": "EN",
+      "locale": "en",
+      "current": false
+    }
+  ],
+  "search": {
+    "label": "Søk på nettstedet",
+    "mode": "pagefind"
+  },
+  "headerOptions": {
+    "sticky": true,
+    "showLanguageSwitch": true,
+    "showSearch": true,
+    "showCta": true
+  }
+}

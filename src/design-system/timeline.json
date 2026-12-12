@@ -1,0 +1,17 @@
+{
+  "_block": "timeline",
+  "id": "timeline-example",
+  "eyebrow": "Tidslinje",
+  "heading": "Et redigerbart forløp",
+  "intro": "Nøytralt eksempel på perioder, oppgaver og oppfølging. Punktene og rekkefølgen redigeres i Pages CMS.",
+  "headingAlign": "left",
+  "timeline": {
+    "layout": "split",
+    "boxed": false,
+    "items": [
+      {"label":"Første uke","title":"Avklar mål og prioriteringer","body":"Beskriv hva som skal gjøres først, hvem som bidrar og hva neste steg er.","iconName":"list-checks","markerColor":"primary"},
+      {"label":"Neste uke","title":"Gjennomfør det prioriterte arbeidet","body":"Forklar hva kunden får, og hva dere trenger for å komme videre.","iconName":"wrench"},
+      {"label":"Løpende","title":"Følg status og planlegg videre","body":"Samle fremdrift og neste oppgaver på ett sted. **Dette er eksempelinnhold**, ikke et kundeløfte.","iconName":"chart-line"}
+    ]
+  }
+}

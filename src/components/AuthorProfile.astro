@@ -1,0 +1,50 @@
+---
+import type { Author } from '../lib/article';
+import EditorialText from './EditorialText.astro';
+
+interface Props { author: Author; insightUrl?: string }
+const { author, insightUrl } = Astro.props;
+const initials = author.name.split(/\s+/).slice(0, 2).map(part => part[0]).join('');
+---
+<div class="shell py-12 md:py-20">
+  <nav class="breadcrumbs mb-8" aria-label="Brødsmuler">
+    <ul>
+      <li><a href="/">Forsiden</a></li>
+      {insightUrl && <li><a href={insightUrl}>Innsikt</a></li>}
+      <li><span aria-current="page">{author.name}</span></li>
+    </ul>
+  </nav>
+  <div class="grid gap-8 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] md:gap-12">
+    <div class="min-w-0">
+      {author.portrait
+        ? <img class="aspect-square w-full max-w-64 rounded-box object-cover" alt={author.name}
+            src={author.portrait} width="320" height="320" decoding="async" />
+        : <div class="avatar avatar-placeholder" aria-hidden="true">
+            <div class="w-24 rounded-full bg-base-300 text-base-content"><span class="text-3xl font-semibold">{initials}</span></div>
+          </div>}
+      {author.profileUrl && <p class="mt-4">
+        <a class="btn btn-outline" href={author.profileUrl}>{author.profileUrl.includes('linkedin.com/') ? 'Se LinkedIn-profil' : 'Se ekstern profil'}</a>
+      </p>}
+    </div>
+    <div class="min-w-0 space-y-5">
+      <h1>{author.name}</h1>
+      {author.role && <p class="font-semibold">{author.role}</p>}
+      {author.bio && <EditorialText text={author.bio} class="max-w-[70ch]" />}
+      {author.expertise.length > 0 && (
+        <section class="mt-8">
+          <h2 class="mb-3">Fagområder</h2>
+          <ul class="flex flex-wrap gap-2">{author.expertise.map(item => <li class="badge badge-outline h-auto min-h-6 whitespace-normal">
+            {item.href ? <a class="link" href={item.href}>{item.label}</a> : item.label}
+          </li>)}</ul>
+        </section>
+      )}
+      {author.experience && (
+        <section class="mt-8 max-w-[70ch]">
+          <h2 class="mb-3">Utdanning og erfaring</h2>
+          <EditorialText text={author.experience} />
+        </section>
+      )}
+    </div>
+  </div>
+</div>
+<slot />
