@@ -29,9 +29,10 @@ import routes from "../lib/seo-routes.json";
 type Page = keyof typeof routes.nb;
 interface Props {
   page?: Page;
+  gallery?: boolean;
   lang: "nb" | "en";
 }
-const { lang, page = "home" } = Astro.props;
+const { lang, page = "home", gallery = false } = Astro.props;
 const en = lang === "en";
 const t = en ? english : nb;
 const links = routes[lang];
@@ -125,8 +126,11 @@ const changes = [
   ],
 ];
 const rules = contract.forms.contact.fields;
+const SectionHeading = gallery ? "h2" : "h1";
 const enabled =
-  intake.PUBLIC_LEADS_ENABLED === "true" && intake.PRIVACY_APPROVED === "true";
+  !gallery &&
+  intake.PUBLIC_LEADS_ENABLED === "true" &&
+  intake.PRIVACY_APPROVED === "true";
 ---
 
 <!doctype html>
@@ -134,20 +138,26 @@ const enabled =
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>{titles[page]} | SeoTool</title>
+    <title>{gallery ? "Designsystem" : titles[page]} | SeoTool</title>
     <meta name="description" content={descriptions[page]} />
     <link rel="icon" href="/icon.svg" />
-    <link rel="canonical" href={"https://seotool.no" + path} />
-    <link
-      rel="alternate"
-      hreflang="nb"
-      href={"https://seotool.no" + routes.nb[page]}
-    />
-    <link
-      rel="alternate"
-      hreflang="en"
-      href={"https://seotool.no" + routes.en[page]}
-    />
+    {gallery ? (
+      <meta name="robots" content="noindex,nofollow" />
+    ) : (
+      <>
+        <link rel="canonical" href={"https://seotool.no" + path} />
+        <link
+          rel="alternate"
+          hreflang="nb"
+          href={"https://seotool.no" + routes.nb[page]}
+        />
+        <link
+          rel="alternate"
+          hreflang="en"
+          href={"https://seotool.no" + routes.en[page]}
+        />
+      </>
+    )}
     <SiteChromeSearchHead config={chrome} />
     <script is:inline>
       try {
@@ -162,13 +172,19 @@ const enabled =
     <a class="skip" href="#main">
       {en ? "Skip to content" : "Hopp til innhold"}
     </a>
-    <a class="announcement" href={links.demo}>
-      <b>Demo</b>
-      {en
-        ? "See what changed since the last crawl"
-        : "Se hva som har endret seg siden sist"}
-      <ArrowRight size={14} />
-    </a>
+    {gallery ? (
+      <a class="announcement" href="/design-system/">
+        Tilbake til designsystemet
+      </a>
+    ) : (
+      <a class="announcement" href={links.demo}>
+        <b>Demo</b>
+        {en
+          ? "See what changed since the last crawl"
+          : "Se hva som har endret seg siden sist"}
+        <ArrowRight size={14} />
+      </a>
+    )}
     <header>
       <a class="pill brand" href={links.home}>
         <img src="/logo.svg" alt="SeoTool" width="102" height="25" />
@@ -176,16 +192,31 @@ const enabled =
       <nav class="pill" id="nav" aria-label={en ? "Main" : "Hovedmeny"}>
         {nav.map(([id, label]) => (
           <a href={links[id]} aria-current={page === id ? "page" : undefined}>
-            {label}
+            <span>
+              {label}
+              <svg
+                class="underline"
+                viewBox="0 0 64 8"
+                fill="none"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 5C16 2 40 2 61 4M13 7C28 5 44 5 53 6"
+                  pathLength="1"
+                />
+              </svg>
+            </span>
             <svg
-              class="underline"
+              class="click-pop"
+              viewBox="0 0 32 32"
+              fill="none"
               aria-hidden="true"
-              viewBox="0 0 80 7"
-              preserveAspectRatio="none"
             >
-              <path d="M2 5 Q26 1 43 3 T78 2" fill="none" pathLength="1" />
+              <path d="M7 12 8 4" />
+              <path d="m17 16 6-6" />
+              <path d="m21 25 8-.5" />
             </svg>
-            <i></i>
           </a>
         ))}
       </nav>
@@ -222,136 +253,142 @@ const enabled =
         </button>
       </div>
     </header>
-    <main id="main" data-pagefind-body>
+    <main
+      id="main"
+      data-pagefind-body={gallery ? undefined : ""}
+      data-pagefind-ignore={gallery ? "all" : undefined}
+    >
       {page === "home" && (
-        <section class="hero">
-          <div class="intro">
-            <h1>
-              {words.map((word, i) => (
-                <span style={{ "--delay": 0.05 + i * 0.08 + "s" }}>
-                  {word}
-                  {"\u00a0"}
-                </span>
-              ))}
-              <em style={{ "--delay": 0.05 + words.length * 0.08 + "s" }}>
-                {accent}
-              </em>
-            </h1>
-            <p>{t.intro}</p>
-            <div class="actions">
-              <a class="primary" href={links.demo}>
-                {t.action}
-                <ArrowRight />
-              </a>
-              <a class="soft" href={links.contact}>
-                {t.contact}
-                <ArrowUpRight size={20} />
-              </a>
-            </div>
-          </div>
-          <div
-            class="dashboard"
-            aria-label={en ? "Example data" : "Eksempeldata"}
-          >
-            <div class="bar">
-              <span>
-                <Globe size={16} />
-                eksempel.no
-              </span>
-              <small>{en ? "Sample data" : "Eksempeldata"}</small>
-            </div>
-            <div class="plot">
-              <div class="bar">
-                <span>{en ? "Pages found" : "Sider funnet"}</span>
-                <div class="period">
-                  <button
-                    aria-label={en ? "7 days" : "7 dager"}
-                    data-period="7"
-                    aria-pressed="false"
-                  >
-                    7 {en ? "days" : "d"}
-                  </button>
-                  <button
-                    aria-label={en ? "30 days" : "30 dager"}
-                    data-period="30"
-                    aria-pressed="true"
-                  >
-                    30 {en ? "days" : "d"}
-                  </button>
-                </div>
-              </div>
-              <div class="metric">
-                1 284{" "}
-                <small>
-                  <TrendingUp size={16} />
-                  <span id="delta">+18,9 %</span>
-                </small>
-              </div>
-              <svg
-                id="chart"
-                viewBox="0 0 440 180"
-                preserveAspectRatio="none"
-                role="img"
-                aria-label={
-                  en ? "Pages found over time" : "Sider funnet over tid"
-                }
-              >
-                <defs>
-                  <linearGradient id="fade" x2="0" y2="1">
-                    <stop stop-color="currentColor" stop-opacity=".32" />
-                    <stop
-                      offset="1"
-                      stop-color="currentColor"
-                      stop-opacity="0"
-                    />
-                  </linearGradient>
-                </defs>
-                {[20, 65, 110, 155].map((y) => (
-                  <path
-                    d={"M0 " + y + "h440"}
-                    stroke="var(--border)"
-                    stroke-dasharray="4 4"
-                  />
+        <div class="hero-field">
+          <section class="hero">
+            <div class="intro">
+              <h1>
+                {words.map((word, i) => (
+                  <span style={{ "--delay": 0.05 + i * 0.08 + "s" }}>
+                    {word}
+                    {"\u00a0"}
+                  </span>
                 ))}
-                <path id="area" fill="url(#fade)" />
-                <path
-                  id="line"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.6"
-                  stroke-linejoin="round"
-                  vector-effect="non-scaling-stroke"
-                />
-              </svg>
-              <input
-                type="range"
-                id="cursor"
-                min="0"
-                max="29"
-                value="29"
-                aria-label={en ? "Select date" : "Velg dato"}
-              />
-              <output for="cursor" hidden></output>
-              <div class="dates"></div>
+                <em style={{ "--delay": 0.05 + words.length * 0.08 + "s" }}>
+                  {accent}
+                </em>
+              </h1>
+              <p>{t.intro}</p>
+              <div class="actions">
+                <a class="primary" href={links.demo}>
+                  {t.action}
+                  <ArrowRight />
+                </a>
+                <a class="soft" href={links.contact}>
+                  {t.contact}
+                  <ArrowUpRight size={20} />
+                </a>
+              </div>
             </div>
-            <div class="stats">
-              {[
-                [en ? "New" : "Nye", "32"],
-                [en ? "Changed" : "Endret", "18"],
-                [en ? "Missing" : "Mangler", "3"],
-              ].map(([label, num]) => (
-                <div>
-                  {label}
-                  <strong data-total={num}>{num}</strong>
+            <div
+              class="dashboard"
+              aria-label={en ? "Example data" : "Eksempeldata"}
+            >
+              <div class="bar">
+                <span>
+                  <Globe size={16} />
+                  eksempel.no
+                </span>
+                <small>{en ? "Sample data" : "Eksempeldata"}</small>
+              </div>
+              <div class="plot">
+                <div class="bar">
+                  <span>{en ? "Pages found" : "Sider funnet"}</span>
+                  <div class="period">
+                    <button
+                      aria-label={en ? "7 days" : "7 dager"}
+                      data-period="7"
+                      aria-pressed="false"
+                    >
+                      7 {en ? "days" : "d"}
+                    </button>
+                    <button
+                      aria-label={en ? "30 days" : "30 dager"}
+                      data-period="30"
+                      aria-pressed="true"
+                    >
+                      30 {en ? "days" : "d"}
+                    </button>
+                  </div>
                 </div>
-              ))}
+                <div class="metric">
+                  1 284{" "}
+                  <small>
+                    <TrendingUp size={16} />
+                    <span id="delta">+18,9 %</span>
+                  </small>
+                </div>
+                <svg
+                  id="chart"
+                  viewBox="0 0 440 180"
+                  preserveAspectRatio="none"
+                  role="img"
+                  aria-label={
+                    en ? "Pages found over time" : "Sider funnet over tid"
+                  }
+                >
+                  <defs>
+                    <linearGradient id="fade" x2="0" y2="1">
+                      <stop stop-color="currentColor" stop-opacity=".32" />
+                      <stop
+                        offset="1"
+                        stop-color="currentColor"
+                        stop-opacity="0"
+                      />
+                    </linearGradient>
+                  </defs>
+                  {[20, 65, 110, 155].map((y) => (
+                    <path
+                      d={"M0 " + y + "h440"}
+                      stroke="var(--border)"
+                      stroke-dasharray="4 4"
+                    />
+                  ))}
+                  <path id="area" fill="url(#fade)" />
+                  <path
+                    id="line"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linejoin="round"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+                <input
+                  type="range"
+                  id="cursor"
+                  min="0"
+                  max="29"
+                  value="29"
+                  aria-label={en ? "Select date" : "Velg dato"}
+                />
+                <output for="cursor" hidden></output>
+                <div class="dates"></div>
+              </div>
+              <div class="stats">
+                {[
+                  [en ? "New" : "Nye", "32"],
+                  [en ? "Changed" : "Endret", "18"],
+                  [en ? "Missing" : "Mangler", "3"],
+                ].map(([label, num]) => (
+                  <div>
+                    {label}
+                    <strong data-total={num}>{num}</strong>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
       )}
-      {page === "demo" && (
+      {(gallery || page === "demo") && (
         <section id="demo">
-          <h1>{t.heading}</h1>
+          <SectionHeading>{t.heading}</SectionHeading>
           <p>{t.description}</p>
           <div class="report">
             <div class="bar">
@@ -371,9 +408,9 @@ const enabled =
           </div>
         </section>
       )}
-      {page === "guide" && (
+      {(gallery || page === "guide") && (
         <section id="guide">
-          <h1>{t.how}</h1>
+          <SectionHeading>{t.how}</SectionHeading>
           <p>{t.guideIntro}</p>
           <ol>
             {steps.map(([Icon, title, body]) => (
@@ -390,11 +427,11 @@ const enabled =
           </a>
         </section>
       )}
-      {page === "pricing" && (
+      {(gallery || page === "pricing") && (
         <section id="pricing">
           <div class="page-intro">
             <span>{t.pricing}</span>
-            <h1>{t.priceTitle}</h1>
+            <SectionHeading>{t.priceTitle}</SectionHeading>
             <p>{t.priceIntro}</p>
           </div>
           <div class="plans">
@@ -418,10 +455,7 @@ const enabled =
                         : "Kun i Norge"}
                   </li>
                 </ul>
-                <a
-                  class="primary"
-                  href="https://app.seotool.no"
-                >
+                <a class="primary" href="https://app.seotool.no">
                   {en ? "Open SeoTool" : "Åpne SeoTool"}
                   <ArrowRight size={20} />
                 </a>
@@ -447,10 +481,10 @@ const enabled =
           </div>
         </section>
       )}
-      {page === "contact" && (
+      {(gallery || page === "contact") && (
         <section class="split" id="contact">
           <div>
-            <h1>{t.question}</h1>
+            <SectionHeading>{t.question}</SectionHeading>
             <p>{t.contactCopy}</p>
           </div>
           <form

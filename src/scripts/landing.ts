@@ -12,9 +12,32 @@ theme.onclick = () => {
   } catch {}
 };
 
-document.querySelectorAll("nav a").forEach((link) => {
-  link.addEventListener("click", () => link.classList.add("burst"));
-  link.addEventListener("animationend", () => link.classList.remove("burst"));
+// Keep the click animation visible across full-document navigation.
+let pendingNavigation: number | undefined;
+document.querySelectorAll<HTMLAnchorElement>("nav a").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    event.preventDefault();
+    clearTimeout(pendingNavigation);
+    link.classList.add("is-playing");
+    pendingNavigation = window.setTimeout(
+      () => location.assign(link.href),
+      280,
+    );
+  });
+  link.addEventListener("animationend", (event) => {
+    if (event.animationName === "menu-flash")
+      link.classList.remove("is-playing");
+  });
 });
 const menu = document.querySelector<HTMLButtonElement>("#menu")!;
 const nav = document.querySelector("nav")!;
@@ -24,7 +47,8 @@ function toggleMenu(open: boolean) {
 }
 menu.onclick = () => toggleMenu(!nav.classList.contains("open"));
 document.addEventListener("click", (event) => {
-  if (!menu.contains(event.target as Node)) toggleMenu(false);
+  if (!event.defaultPrevented && !menu.contains(event.target as Node))
+    toggleMenu(false);
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && nav.classList.contains("open")) {
@@ -107,7 +131,7 @@ if (form?.dataset.enabled === "true") {
 } else if (form) {
   form.onsubmit = (e) => e.preventDefault();
 }
-const hero = document.querySelector<HTMLElement>(".hero");
+const hero = document.querySelector<HTMLElement>(".hero-field");
 if (
   hero &&
   matchMedia("(any-pointer:fine) and (prefers-reduced-motion:no-preference)")

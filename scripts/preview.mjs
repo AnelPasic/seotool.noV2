@@ -15,6 +15,8 @@ for (const file of [
   ...Object.values(routes)
     .flatMap((paths) => Object.values(paths))
     .map((path) => path.slice(1) + "index.html"),
+  "design-system",
+  "images/pages/hero-demo.svg",
   "sitemap.xml",
   "_astro",
   "icon.svg",
