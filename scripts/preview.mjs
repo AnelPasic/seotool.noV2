@@ -8,11 +8,14 @@ import {
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 
-// Publish only the two landing pages. Keep the MWS galleries and fixtures out of search.
+import routes from "../src/lib/seo-routes.json" with { type: "json" };
+// Keep starter examples and galleries out of the public search index.
 const stage = mkdtempSync(resolve(".astro/landing-"));
 for (const file of [
-  "index.html",
-  "en",
+  ...Object.values(routes)
+    .flatMap((paths) => Object.values(paths))
+    .map((path) => path.slice(1) + "index.html"),
+  "sitemap.xml",
   "_astro",
   "icon.svg",
   "logo.svg",

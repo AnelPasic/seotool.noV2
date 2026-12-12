@@ -1,10 +1,8 @@
 {
   "title": "Gjør SEO selv.",
   "intro": "Se hvilke sider som har endret seg siden sist, finn brutte lenker og velg hva du vil rette først.",
-  "caption": "Teknisk SEO",
   "action": "Utforsk demoen",
   "contact": "Ta kontakt",
-  "report": "Endringer",
   "how": "Slik fungerer det",
   "faq": "Spørsmål",
   "heading": "Hva har endret seg?",
@@ -23,6 +21,20 @@
     {
       "question": "Kan jeg teste med mitt eget nettsted?",
       "answer": "Demoen bruker et eksempelnettsted. Du kan utforske historikken og sammenligne sidene uten å registrere deg."
+    },
+    {
+      "question": "Kan jeg prøve SeoTool gratis?",
+      "answer": "Ja, gratispakken gir deg 100 credits og er tilgjengelig kun i Norge."
+    },
+    {
+      "question": "Hvordan sammenligner jeg pakkene?",
+      "answer": "Se på totalprisen og prisen per 100 credits. Av de betalte pakkene har pakken med 1 000 credits lavest pris per credit."
     }
-  ]
+  ],
+  "pricing": "Priser",
+  "priceTitle": "Velg hvor mange credits du trenger",
+  "priceIntro": "Sammenlign pakkene og se hva du betaler per 100 credits.",
+  "faqTitle": "Ofte stilte spørsmål",
+  "faqIntro": "Om SeoTool, gjennomganger og credits",
+  "guideIntro": "Slik går du fra en liste med nettadresser til en konkret oppgave."
 }

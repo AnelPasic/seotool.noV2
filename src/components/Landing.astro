@@ -9,6 +9,8 @@ import {
   Moon,
   Menu,
   Plus,
+  ChevronDown,
+  Check,
   ArrowUp,
   ScanLine,
   Clock3,
@@ -23,19 +25,56 @@ import english from "../content/landing/en.json";
 import intake from "../../lead-intake/frontend-config.mjs";
 import contract from "../../lead-intake/site.config.json";
 
+import routes from "../lib/seo-routes.json";
+type Page = keyof typeof routes.nb;
 interface Props {
+  page?: Page;
   lang: "nb" | "en";
 }
-const { lang } = Astro.props;
+const { lang, page = "home" } = Astro.props;
 const en = lang === "en";
 const t = en ? english : nb;
-const path = en ? "/en/" : "/";
+const links = routes[lang];
+const path = links[page];
 const nav = [
-  ["demo", t.report],
+  ["demo", "Demo"],
   ["guide", t.how],
+  ["pricing", t.pricing],
   ["faq", t.faq],
   ["contact", t.contact],
+] as const;
+const titles = {
+  home: t.title,
+  demo: t.heading,
+  guide: t.how,
+  pricing: t.priceTitle,
+  faq: t.faqTitle,
+  contact: t.question,
+};
+const descriptions = {
+  home: t.intro,
+  demo: t.description,
+  guide: t.guideIntro,
+  pricing: t.priceIntro,
+  faq: t.faqIntro,
+  contact: t.contactCopy,
+};
+const words = t.title.trim().split(/\s+/);
+const accent = words.pop();
+const FaqHeading = page === "faq" ? "h1" : "h2";
+const plans = [
+  { credits: 100, price: 0 },
+  { credits: 1000, price: 100 },
+  { credits: 3500, price: 490 },
+  { credits: 12000, price: 1490 },
 ];
+const number = (value: number, digits = 0) =>
+  value.toLocaleString(en ? "en-GB" : "nb-NO", {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
+const money = (value: number, digits = 0) =>
+  en ? "NOK " + number(value, digits) : number(value, digits) + " kr";
 const steps = [
   [
     ScanLine,
@@ -95,12 +134,20 @@ const enabled =
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>{t.title} | SeoTool</title>
-    <meta name="description" content={t.intro} />
+    <title>{titles[page]} | SeoTool</title>
+    <meta name="description" content={descriptions[page]} />
     <link rel="icon" href="/icon.svg" />
     <link rel="canonical" href={"https://seotool.no" + path} />
-    <link rel="alternate" hreflang="nb" href="https://seotool.no/" />
-    <link rel="alternate" hreflang="en" href="https://seotool.no/en/" />
+    <link
+      rel="alternate"
+      hreflang="nb"
+      href={"https://seotool.no" + routes.nb[page]}
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href={"https://seotool.no" + routes.en[page]}
+    />
     <SiteChromeSearchHead config={chrome} />
     <script is:inline>
       try {
@@ -115,7 +162,7 @@ const enabled =
     <a class="skip" href="#main">
       {en ? "Skip to content" : "Hopp til innhold"}
     </a>
-    <a class="announcement" href="#demo">
+    <a class="announcement" href={links.demo}>
       <b>Demo</b>
       {en
         ? "See what changed since the last crawl"
@@ -123,12 +170,12 @@ const enabled =
       <ArrowRight size={14} />
     </a>
     <header>
-      <a class="pill brand" href={path}>
+      <a class="pill brand" href={links.home}>
         <img src="/logo.svg" alt="SeoTool" width="102" height="25" />
       </a>
       <nav class="pill" id="nav" aria-label={en ? "Main" : "Hovedmeny"}>
         {nav.map(([id, label]) => (
-          <a href={"#" + id}>
+          <a href={links[id]} aria-current={page === id ? "page" : undefined}>
             {label}
             <svg
               class="underline"
@@ -159,7 +206,7 @@ const enabled =
         </button>
         <a
           class="language"
-          href={en ? "/" : "/en/"}
+          href={routes[en ? "nb" : "en"][page]}
           aria-label={en ? "Norsk" : "English"}
         >
           <Globe size={16} />
@@ -176,222 +223,293 @@ const enabled =
       </div>
     </header>
     <main id="main" data-pagefind-body>
-      <section class="hero">
-        <div class="intro">
-          <div class="caption">
-            <span></span>
-            {t.caption}
-          </div>
-          <h1>
-            {t.title.slice(0, t.title.lastIndexOf(" "))}{" "}
-            <em>{t.title.split(" ").at(-1)}</em>
-          </h1>
-          <p>{t.intro}</p>
-          <div class="actions">
-            <a class="primary" href="#demo">
-              {t.action}
-              <ArrowRight />
-            </a>
-            <a class="soft" href="#contact">
-              {t.contact}
-              <ArrowUpRight size={20} />
-            </a>
-          </div>
-        </div>
-        <div
-          class="dashboard"
-          aria-label={en ? "Example data" : "Eksempeldata"}
-        >
-          <div class="bar">
-            <span>
-              <Globe size={16} />
-              eksempel.no
-            </span>
-            <small>{en ? "Sample data" : "Eksempeldata"}</small>
-          </div>
-          <div class="plot">
-            <div class="bar">
-              <span>{en ? "Pages found" : "Sider funnet"}</span>
-              <div class="period">
-                <button
-                  aria-label={en ? "7 days" : "7 dager"}
-                  data-period="7"
-                  aria-pressed="false"
-                >
-                  7 {en ? "days" : "d"}
-                </button>
-                <button
-                  aria-label={en ? "30 days" : "30 dager"}
-                  data-period="30"
-                  aria-pressed="true"
-                >
-                  30 {en ? "days" : "d"}
-                </button>
-              </div>
-            </div>
-            <div class="metric">
-              1 284{" "}
-              <small>
-                <TrendingUp size={16} />
-                <span id="delta">+18,9 %</span>
-              </small>
-            </div>
-            <svg
-              id="chart"
-              viewBox="0 0 440 180"
-              preserveAspectRatio="none"
-              role="img"
-              aria-label={
-                en ? "Pages found over time" : "Sider funnet over tid"
-              }
-            >
-              <defs>
-                <linearGradient id="fade" x2="0" y2="1">
-                  <stop stop-color="currentColor" stop-opacity=".32" />
-                  <stop offset="1" stop-color="currentColor" stop-opacity="0" />
-                </linearGradient>
-              </defs>
-              {[20, 65, 110, 155].map((y) => (
-                <path
-                  d={"M0 " + y + "h440"}
-                  stroke="var(--border)"
-                  stroke-dasharray="4 4"
-                />
+      {page === "home" && (
+        <section class="hero">
+          <div class="intro">
+            <h1>
+              {words.map((word, i) => (
+                <span style={{ "--delay": 0.05 + i * 0.08 + "s" }}>
+                  {word}
+                  {"\u00a0"}
+                </span>
               ))}
-              <path id="area" fill="url(#fade)" />
-              <path
-                id="line"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.6"
-                stroke-linejoin="round"
-                vector-effect="non-scaling-stroke"
-              />
-            </svg>
-            <input
-              type="range"
-              id="cursor"
-              min="0"
-              max="29"
-              value="29"
-              aria-label={en ? "Select date" : "Velg dato"}
-            />
-            <output for="cursor" hidden></output>
-            <div class="dates"></div>
+              <em style={{ "--delay": 0.05 + words.length * 0.08 + "s" }}>
+                {accent}
+              </em>
+            </h1>
+            <p>{t.intro}</p>
+            <div class="actions">
+              <a class="primary" href={links.demo}>
+                {t.action}
+                <ArrowRight />
+              </a>
+              <a class="soft" href={links.contact}>
+                {t.contact}
+                <ArrowUpRight size={20} />
+              </a>
+            </div>
           </div>
-          <div class="stats">
-            {[
-              [en ? "New" : "Nye", "32"],
-              [en ? "Changed" : "Endret", "18"],
-              [en ? "Missing" : "Mangler", "3"],
-            ].map(([label, num]) => (
-              <div>
-                {label}
-                <strong data-total={num}>{num}</strong>
+          <div
+            class="dashboard"
+            aria-label={en ? "Example data" : "Eksempeldata"}
+          >
+            <div class="bar">
+              <span>
+                <Globe size={16} />
+                eksempel.no
+              </span>
+              <small>{en ? "Sample data" : "Eksempeldata"}</small>
+            </div>
+            <div class="plot">
+              <div class="bar">
+                <span>{en ? "Pages found" : "Sider funnet"}</span>
+                <div class="period">
+                  <button
+                    aria-label={en ? "7 days" : "7 dager"}
+                    data-period="7"
+                    aria-pressed="false"
+                  >
+                    7 {en ? "days" : "d"}
+                  </button>
+                  <button
+                    aria-label={en ? "30 days" : "30 dager"}
+                    data-period="30"
+                    aria-pressed="true"
+                  >
+                    30 {en ? "days" : "d"}
+                  </button>
+                </div>
               </div>
+              <div class="metric">
+                1 284{" "}
+                <small>
+                  <TrendingUp size={16} />
+                  <span id="delta">+18,9 %</span>
+                </small>
+              </div>
+              <svg
+                id="chart"
+                viewBox="0 0 440 180"
+                preserveAspectRatio="none"
+                role="img"
+                aria-label={
+                  en ? "Pages found over time" : "Sider funnet over tid"
+                }
+              >
+                <defs>
+                  <linearGradient id="fade" x2="0" y2="1">
+                    <stop stop-color="currentColor" stop-opacity=".32" />
+                    <stop
+                      offset="1"
+                      stop-color="currentColor"
+                      stop-opacity="0"
+                    />
+                  </linearGradient>
+                </defs>
+                {[20, 65, 110, 155].map((y) => (
+                  <path
+                    d={"M0 " + y + "h440"}
+                    stroke="var(--border)"
+                    stroke-dasharray="4 4"
+                  />
+                ))}
+                <path id="area" fill="url(#fade)" />
+                <path
+                  id="line"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.6"
+                  stroke-linejoin="round"
+                  vector-effect="non-scaling-stroke"
+                />
+              </svg>
+              <input
+                type="range"
+                id="cursor"
+                min="0"
+                max="29"
+                value="29"
+                aria-label={en ? "Select date" : "Velg dato"}
+              />
+              <output for="cursor" hidden></output>
+              <div class="dates"></div>
+            </div>
+            <div class="stats">
+              {[
+                [en ? "New" : "Nye", "32"],
+                [en ? "Changed" : "Endret", "18"],
+                [en ? "Missing" : "Mangler", "3"],
+              ].map(([label, num]) => (
+                <div>
+                  {label}
+                  <strong data-total={num}>{num}</strong>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+      {page === "demo" && (
+        <section id="demo">
+          <h1>{t.heading}</h1>
+          <p>{t.description}</p>
+          <div class="report">
+            <div class="bar">
+              <span>eksempel.no</span>29.11 → 30.11
+            </div>
+            {changes.map(([url, status, label, body], i) => (
+              <details name="changes" open={i === 0}>
+                <summary>
+                  <strong>{url}</strong>
+                  <code>{status}</code>
+                  <span>{label}</span>
+                  <Plus size={18} />
+                </summary>
+                <p>{body}</p>
+              </details>
             ))}
           </div>
-        </div>
-      </section>
-      <section id="demo">
-        <h2>{t.heading}</h2>
-        <p>{t.description}</p>
-        <div class="report">
-          <div class="bar">
-            <span>eksempel.no</span>29.11 → 30.11
-          </div>
-          {changes.map(([url, status, label, body], i) => (
-            <details name="changes" open={i === 0}>
-              <summary>
-                <strong>{url}</strong>
-                <code>{status}</code>
-                <span>{label}</span>
-                <Plus size={18} />
-              </summary>
-              <p>{body}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-      <section id="guide">
-        <h2>{t.how}</h2>
-        <ol>
-          {steps.map(([Icon, title, body]) => (
-            <li>
-              <Icon size={27} />
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-      <section class="split" id="faq">
-        <h2>{t.faq}</h2>
-        <div>
-          {t.items.map((item) => (
-            <details>
-              <summary>
-                {item.question}
-                <Plus size={20} />
-              </summary>
-              <p>{item.answer}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-      <section class="split" id="contact">
-        <div>
-          <h2>{t.question}</h2>
-          <p>{t.contactCopy}</p>
-        </div>
-        <form method="post" action="/api/leads" data-enabled={String(enabled)}>
-          <label>
-            {en ? "Name" : "Navn"}
-            <input name="name" autocomplete="name" maxlength={rules.name.max} />
-          </label>
-          <label>
-            {en ? "Email" : "E-post"} *
-            <input
-              name="email"
-              type="email"
-              autocomplete="email"
-              required
-              maxlength="254"
-            />
-          </label>
-          <label>
-            {en ? "Message" : "Melding"} *
-            <textarea
-              name="message"
-              rows="4"
-              required
-              maxlength={rules.message.max}
-            ></textarea>
-          </label>
-          <input
-            hidden
-            name="website_confirmation"
-            tabindex="-1"
-            autocomplete="off"
-          />
-          <a href="https://seotool.no/personvern/">
-            {en ? "Privacy policy (Norwegian)" : "Personvern"}
+        </section>
+      )}
+      {page === "guide" && (
+        <section id="guide">
+          <h1>{t.how}</h1>
+          <p>{t.guideIntro}</p>
+          <ol>
+            {steps.map(([Icon, title, body]) => (
+              <li>
+                <Icon size={27} />
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </li>
+            ))}
+          </ol>
+          <a class="primary next" href={links.demo}>
+            {t.action}
+            <ArrowRight />
           </a>
-          <button type="submit" class="primary" disabled>
-            {en ? "Send message" : "Send melding"}
-            <ArrowRight size={20} />
-          </button>
-          <p role="status" data-lead-status>
-            {!enabled &&
-              (en
-                ? "Preview only. Sending is disabled."
-                : "Forhåndsvisning. Innsending er slått av.")}
-          </p>
-        </form>
-      </section>
+        </section>
+      )}
+      {page === "pricing" && (
+        <section id="pricing">
+          <div class="page-intro">
+            <span>{t.pricing}</span>
+            <h1>{t.priceTitle}</h1>
+            <p>{t.priceIntro}</p>
+          </div>
+          <div class="plans">
+            {plans.map((plan, i) => (
+              <article class:list={["plan", { featured: i === 1 }]}>
+                {i === 1 && (
+                  <b>{en ? "LOWEST UNIT PRICE" : "LAVEST ENHETSPRIS"}</b>
+                )}
+                <h2>{number(plan.credits)} credits</h2>
+                <div class="price">
+                  {plan.price ? money(plan.price) : en ? "Free" : "Gratis"}
+                </div>
+                <ul>
+                  <li>
+                    <Check size={18} />
+                    {plan.price
+                      ? money((plan.price * 100) / plan.credits, 2) +
+                        " per 100 credits"
+                      : en
+                        ? "Norway only"
+                        : "Kun i Norge"}
+                  </li>
+                </ul>
+                <a
+                  class="primary"
+                  href={links.contact + "?credits=" + plan.credits}
+                >
+                  {en ? "Ask about this package" : "Spør om pakken"}
+                  <ArrowRight size={20} />
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+      {(page === "faq" || page === "pricing" || page === "home") && (
+        <section id="faq">
+          <FaqHeading>{t.faqTitle}</FaqHeading>
+          <p>{t.faqIntro}</p>
+          <div class="accordion">
+            {t.items.map((item) => (
+              <details name="faq">
+                <summary>
+                  {item.question}
+                  <ChevronDown size={20} />
+                </summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+      {page === "contact" && (
+        <section class="split" id="contact">
+          <div>
+            <h1>{t.question}</h1>
+            <p>{t.contactCopy}</p>
+          </div>
+          <form
+            method="post"
+            action="/api/leads"
+            data-enabled={String(enabled)}
+          >
+            <label>
+              {en ? "Name" : "Navn"}
+              <input
+                name="name"
+                autocomplete="name"
+                maxlength={rules.name.max}
+              />
+            </label>
+            <label>
+              {en ? "Email" : "E-post"} *
+              <input
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                maxlength="254"
+              />
+            </label>
+            <label>
+              {en ? "Message" : "Melding"} *
+              <textarea
+                name="message"
+                rows="4"
+                required
+                maxlength={rules.message.max}
+              ></textarea>
+            </label>
+            <input
+              hidden
+              name="website_confirmation"
+              tabindex="-1"
+              autocomplete="off"
+            />
+            <a href="https://seotool.no/personvern/">
+              {en ? "Privacy policy (Norwegian)" : "Personvern"}
+            </a>
+            <button type="submit" class="primary" disabled>
+              {en ? "Send message" : "Send melding"}
+              <ArrowRight size={20} />
+            </button>
+            <p role="status" data-lead-status>
+              {!enabled &&
+                (en
+                  ? "Preview only. Sending is disabled."
+                  : "Forhåndsvisning. Innsending er slått av.")}
+            </p>
+          </form>
+        </section>
+      )}
     </main>
     <footer>
-      <a class="brand" href={path}>
+      <a class="brand" href={links.home}>
         <img src="/logo.svg" width="102" height="25" alt="SeoTool" />
       </a>
       <a href="#top">

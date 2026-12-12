@@ -1883,10 +1883,14 @@ content:
     fields: &landingFields
       - { name: title, label: Hovedoverskrift, type: string, required: true }
       - { name: intro, label: Ingress, type: string, required: true }
-      - { name: caption, label: Overtittel, type: string, required: true }
       - { name: action, label: Demoknapp, type: string, required: true }
       - { name: contact, label: Kontakt, type: string, required: true }
-      - { name: report, label: Endringer, type: string, required: true }
+      - { name: pricing, label: Priser, type: string, required: true }
+      - { name: priceTitle, label: Prisoverskrift, type: string, required: true }
+      - { name: priceIntro, label: Prisinnledning, type: string, required: true }
+      - { name: faqTitle, label: FAQ-overskrift, type: string, required: true }
+      - { name: faqIntro, label: FAQ-innledning, type: string, required: true }
+      - { name: guideIntro, label: Introduksjon til veiledning, type: string, required: true }
       - { name: how, label: Slik fungerer det, type: string, required: true }
       - { name: faq, label: Spørsmål, type: string, required: true }
       - { name: heading, label: Rapporttittel, type: string, required: true }
