@@ -1815,7 +1815,7 @@ content:
       - { name: advanced, component: advancedScripts }
 
   - name: starterOm
-    label: Om denne demonstrasjonen
+    label: Om SeoTool
     type: file
     path: src/content/pages/om.json
     format: json
