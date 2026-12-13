@@ -4,14 +4,16 @@
     "homeHref": "/"
   },
   "logoLight": "/images/branding/seotool.svg",
+  "logoDark": "/images/branding/seotool.svg",
   "skipLabel": "Hopp til innhold",
   "navigationLabel": "Hovedmeny",
   "mobileNavigationLabel": "Mobilmeny",
   "openMenuLabel": "Åpne meny",
   "closeMenuLabel": "Lukk meny",
   "headerOptions": {
+    "surface": "default",
     "sticky": true,
-    "showLanguageSwitch": false,
+    "showLanguageSwitch": true,
     "showSearch": true,
     "showCta": true
   },
@@ -46,22 +48,22 @@
       "kind": "dropdown"
     },
     {
-      "kind": "link",
       "id": "slik-fungerer-det",
       "label": "Slik fungerer det",
-      "href": "/slik-fungerer-det/"
+      "href": "/slik-fungerer-det/",
+      "kind": "link"
     },
     {
-      "kind": "link",
       "id": "innsikt",
       "label": "Innsikt",
-      "href": "/innsikt/"
+      "href": "/innsikt/",
+      "kind": "link"
     },
     {
-      "kind": "link",
       "id": "priser",
       "label": "Priser",
-      "href": "/priser/"
+      "href": "/priser/",
+      "kind": "link"
     }
   ],
   "primaryCta": {
@@ -81,6 +83,5 @@
       "href": "/",
       "current": true
     }
-  ],
-  "logoDark": "/images/branding/seotool.svg"
+  ]
 }
