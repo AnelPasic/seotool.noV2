@@ -1,0 +1,107 @@
+{
+  "slug": "lokal-synlighet",
+  "kind": "service",
+  "seo": {
+    "title": "Lokal SEO | forstå Maps, nettsted og lokale signaler | SeoTool",
+    "description": "Lær hvilke lokale SEO-signaler som betyr noe, hva du kan forbedre selv og hvordan Maps og organisk søk bør vurderes separat."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "eyebrow": "LOKAL SEO",
+    "title": "Lokal synlighet er mer enn én plassering i Google.",
+    "support": "En lokal bedrift kan være sterk organisk og svak i Maps, eller omvendt. God lokal SEO starter derfor med å forstå hvilket signal som faktisk trenger arbeid.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Se hvordan det fungerer",
+      "href": "/slik-fungerer-det/"
+    },
+    "secondaryCta": {
+      "label": "Se et eksempel",
+      "href": "/demo/"
+    }
+  },
+  "listing": {
+    "title": "Lokal SEO",
+    "summary": "Forstå Maps, lokale signaler og hva du kan forbedre selv.",
+    "order": 3,
+    "visible": false
+  },
+  "faq": [
+    {
+      "question": "Er lokal SEO bare Google Bedriftsprofil?",
+      "answer": "Nei. Google Bedriftsprofil er viktig, men lokal synlighet påvirkes også av nettstedet, lokale sider, tjenesteinformasjon, anmeldelser, konkurranse og hvor søket skjer."
+    },
+    {
+      "question": "Hva kan jeg gjøre selv med lokal SEO?",
+      "answer": "Mye: holde bedriftsinformasjon riktig, gjøre tjenester og områder tydelige, forbedre lokale sider, svare på anmeldelser og sørge for at nettstedet støtter det du ønsker å bli funnet for."
+    }
+  ],
+  "sections": [
+    {
+      "_block": "content",
+      "id": "hvorfor-local",
+      "eyebrow": "ET EGET SIGNAL",
+      "heading": "Organisk synlighet og Maps-synlighet forteller ikke alltid samme historie.",
+      "headingAlign": "left",
+      "layout": "two-columns",
+      "body": [
+        "Hvis du bare følger vanlig organisk ranking, kan du overse at lokale konkurrenter tar synligheten nær kunden. Hvis du bare ser på Maps, kan du gå glipp av sider som allerede har organisk potensial.",
+        "Prioriter først når du vet hvilket problem du faktisk prøver å løse."
+      ],
+      "items": [
+        {
+          "title": "Maps / Local Pack",
+          "text": "Vurder lokal synlighet som et eget konkurransebilde.",
+          "surface": "base-200"
+        },
+        {
+          "title": "Geografisk kontekst",
+          "text": "Det samme søket kan gi forskjellige konkurrenter og resultater avhengig av sted.",
+          "surface": "base-200"
+        },
+        {
+          "title": "Nettstedet",
+          "text": "Tydelige tjeneste- og områdesider gjør det lettere å forstå hva virksomheten faktisk tilbyr.",
+          "surface": "base-200"
+        },
+        {
+          "title": "Google Bedriftsprofil",
+          "text": "Hold kategorier, tjenester, bilder, informasjon og anmeldelser relevante og oppdaterte.",
+          "surface": "base-200"
+        }
+      ],
+      "visibility": "visible"
+    },
+    {
+      "_block": "content",
+      "id": "diy-local",
+      "eyebrow": "GJØR DET SELV",
+      "heading": "Lokal SEO har mange oppgaver du kan håndtere uten et byrå.",
+      "headingAlign": "left",
+      "layout": "two-columns",
+      "presentation": "cta",
+      "body": [
+        "Mange lokale forbedringer krever først og fremst konsekvens: riktige opplysninger, tydelige tjenester, gode lokale sider og ekte anmeldelser.",
+        "Bruk hjelp når arbeidet blir teknisk, tidkrevende eller du heller vil bruke tiden på selve virksomheten."
+      ],
+      "links": [
+        {
+          "label": "Se gjør-det-selv SEO",
+          "href": "/seo/"
+        },
+        {
+          "label": "Få hjelp",
+          "href": "/kontakt/"
+        }
+      ],
+      "visibility": "visible"
+    },
+    {
+      "_block": "sharedContent",
+      "entry": "h11",
+      "visibility": "visible"
+    }
+  ]
+}

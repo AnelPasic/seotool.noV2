@@ -2,29 +2,40 @@
   "slug": "priser",
   "kind": "utility",
   "seo": {
-    "title": "Tilbud | SEOtool",
-    "description": "Eksempel på CMS-redigerbar tilbudsside."
+    "title": "Tilgang og priser | SeoTool",
+    "description": "SeoTool lar deg gjøre mer SEO selv og bruke eksperthjelp bare der det gir mening. Se hvordan arbeidsformen fungerer."
   },
   "hero": {
     "layout": "centered-none",
-    "title": "Tilbud og priser",
-    "support": "Prisene er ikke definert i denne demonstrasjonen.",
+    "family": "pricing",
+    "eyebrow": "Priser",
+    "title": "Gratis eller betalt?",
+    "support": "Gratispakken gir 100 credits i Norge. Velg en større pakke hvis du trenger flere credits.",
     "visual": {
       "kind": "none"
     },
-    "family": "pricing"
+    "primaryCta": {
+      "label": "Åpne SeoTool",
+      "href": "https://app.seotool.no"
+    },
+    "secondaryCta": {
+      "label": "Se hvordan det fungerer",
+      "href": "/slik-fungerer-det/"
+    }
   },
   "listing": {
-    "title": "Tilbud",
+    "title": "Tilgang og priser",
     "visible": false
   },
   "faq": [],
   "sections": [
     {
       "_block": "content",
-      "id": "tilbud",
-      "heading": "Ingen kundepakker er aktivert",
-      "body": "Kundepriser og pakker krever eksplisitt godkjenning. Dette er kun eksempelinnhold.",
+      "id": "bruk",
+      "heading": "Hvor mye trenger du?",
+      "body": [
+        "Begynn med oppgaven du vil løse. Hvor ofte du undersøker flere sider eller følger utviklingen deres, påvirker behovet for data."
+      ],
       "visibility": "visible"
     }
   ]

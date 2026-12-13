@@ -8,15 +8,19 @@ import {
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 
-import routes from "../src/lib/seo-routes.json" with { type: "json" };
+import { readFileSync, globSync } from "node:fs";
+const pages = globSync("src/content/pages/**/*.json")
+  .map((file) => JSON.parse(readFileSync(file, "utf8")))
+  .filter((page) => !["404", "tjeneste"].includes(page.slug));
 // Keep starter examples and galleries out of the public search index.
 const stage = mkdtempSync(resolve(".astro/landing-"));
 for (const file of [
-  ...Object.values(routes)
-    .flatMap((paths) => Object.values(paths))
-    .map((path) => path.slice(1) + "index.html"),
+  ...pages.map((p) =>
+    p.slug === "home" ? "index.html" : p.slug + "/index.html",
+  ),
   "design-system",
-  "images/pages/hero-demo.svg",
+  "images",
+  "videos",
   "sitemap.xml",
   "_astro",
   "icon.svg",

@@ -2,28 +2,88 @@
   "slug": "om",
   "kind": "utility",
   "seo": {
-    "title": "Om | SEOtool",
-    "description": "Hva den tekniske nettstedstarteren består av."
+    "title": "Om SeoTool | spar eksperttimene til det vanskelige",
+    "description": "SeoTool er laget for å hjelpe bedrifter gjøre mer SEO selv, prioritere bedre og bruke eksperthjelp bare der kompetansen faktisk gir verdi."
   },
   "hero": {
     "layout": "centered-none",
-    "title": "Om denne demonstrasjonen",
-    "support": "Innhold, farger, prisdata og eksempler er nøytrale og erstattes for hver kunde.",
+    "eyebrow": "HVORFOR SEOTOOL FINNES",
+    "title": "Du skal ikke trenge en SEO-ekspert for hver liten endring.",
+    "support": "SeoTool er laget for å gjøre SEO mindre mystisk: forstå hva som er viktig, gjør det enkle selv og bruk ekspertise når problemet faktisk krever den.",
     "visual": {
       "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Se hvordan SeoTool fungerer",
+      "href": "/slik-fungerer-det/"
+    },
+    "secondaryCta": {
+      "label": "Når trenger du SEO-ekspert?",
+      "href": "/kontakt/"
     }
   },
   "listing": {
-    "title": "Om",
+    "title": "Om SeoTool",
     "visible": false
   },
   "faq": [],
   "sections": [
     {
       "_block": "content",
-      "id": "plattform",
-      "heading": "Teknisk grunnstruktur",
-      "body": "Astro, Pages CMS, delt Site Chrome, Page Builder og språkinnstillinger fra ett kildegrunnlag.",
+      "id": "hvorfor",
+      "eyebrow": "HVORFOR SEOTOOL FINNES",
+      "heading": "Vi vil gjøre deg mindre avhengig av eksperter på rutineoppgaver.",
+      "headingAlign": "left",
+      "layout": "two-columns",
+      "body": [
+        "Det er lite poeng i å betale eksperttimepris for å rette en adresse, skrive en metatittel eller legge inn en internlenke.",
+        "SeoTool skal hjelpe deg forstå hva som kan gjøres enkelt og trygt selv, og hva som faktisk fortjener spesialistkompetanse."
+      ],
+      "items": [
+        {
+          "title": "Forstå først",
+          "text": "Se hva problemet er og hvorfor det betyr noe.",
+          "surface": "base-200"
+        },
+        {
+          "title": "Prioriter",
+          "text": "Bruk tiden på tiltak som fortjener den.",
+          "surface": "base-200"
+        },
+        {
+          "title": "Gjør selv",
+          "text": "Ta rutineoppgavene du kan håndtere trygt og effektivt.",
+          "surface": "base-200"
+        },
+        {
+          "title": "Bruk ekspert smart",
+          "text": "Kjøp kompetanse når problemet er teknisk, risikofylt eller kostbart å lære.",
+          "surface": "base-200"
+        }
+      ],
+      "visibility": "visible"
+    },
+    {
+      "_block": "content",
+      "id": "prinsipp",
+      "heading": "Eksperthjelp skal være et valg, ikke en forutsetning.",
+      "headingAlign": "left",
+      "layout": "two-columns",
+      "presentation": "cta",
+      "body": [
+        "SeoTool skal være nyttig selv om du aldri kjøper SEO-tjenester. Det er hele poenget.",
+        "Når du først trenger en ekspert, har du et tydeligere problem, bedre kontekst og mindre risiko for å betale noen for å bruke de første timene på å finne ut hva som er galt."
+      ],
+      "links": [
+        {
+          "label": "Gjør det selv",
+          "href": "/seo/"
+        },
+        {
+          "label": "Når trenger du ekspert?",
+          "href": "/kontakt/"
+        }
+      ],
       "visibility": "visible"
     }
   ]

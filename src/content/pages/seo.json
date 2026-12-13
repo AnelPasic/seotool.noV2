@@ -1,0 +1,107 @@
+{
+  "slug": "seo",
+  "kind": "service",
+  "seo": {
+    "title": "Gjør SEO selv med bedre prioritering | SeoTool",
+    "description": "SeoTool hjelper deg finne hvilke SEO-tiltak som er mest verdt tiden din, så du kan gjøre mer selv og hente inn hjelp når du trenger det."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "eyebrow": "GJØR DET SELV SEO",
+    "title": "Gjør mer av SEO-jobben selv, uten å bruke tiden på feil ting.",
+    "support": "Du trenger ikke være SEO-konsulent for å rette en adresse, skrive en bedre metatittel, forbedre innhold eller legge internlenker. Det du trenger er å vite hva som er verdt å gjøre først, og når en ekspert faktisk er verdt pengene.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Se hvordan det fungerer",
+      "href": "/slik-fungerer-det/"
+    },
+    "secondaryCta": {
+      "label": "Se et eksempel",
+      "href": "/demo/"
+    }
+  },
+  "listing": {
+    "title": "Gjør det selv SEO",
+    "summary": "Finn hva som er viktigst, gjør det du kan selv og få hjelp med resten.",
+    "order": 1,
+    "visible": true
+  },
+  "faq": [
+    {
+      "question": "Må jeg kunne SEO fra før?",
+      "answer": "Nei. Poenget er å gjøre SEO mer forståelig og prioritert. Du trenger ikke lære hele faget før du kan forbedre en side. Du trenger å vite hva problemet er, hvorfor det betyr noe og hva du bør gjøre med det."
+    },
+    {
+      "question": "Når bør jeg slutte å gjøre det selv?",
+      "answer": "Når oppgaven er teknisk, risikofylt eller vil koste deg mer tid å lære enn å få den løst. Canonical-feil, migrering, JavaScript-indeksering og alvorlige CMS-/serverproblemer er typiske ekspertoppgaver."
+    }
+  ],
+  "sections": [
+    {
+      "_block": "content",
+      "id": "jordnaert",
+      "eyebrow": "MYE SEO ER FAKTISK GANSKE JORDNÆRT",
+      "heading": "Problemet er ikke mangel på oppgaver. Problemet er rekkefølgen.",
+      "headingAlign": "left",
+      "layout": "two-columns",
+      "body": [
+        "En typisk nettside kan ha dusinvis av tekniske funn, hundrevis av søk og mange sider som kan forbedres. Hvis alt ser like viktig ut, ender du enten med å gjøre feil ting, eller ingenting.",
+        "SeoTool samler observasjonene og gjør dem lettere å bruke som arbeidsgrunnlag, slik at du kan prioritere før du begynner å produsere arbeid."
+      ],
+      "items": [
+        {
+          "title": "Innhold",
+          "text": "Forbedre sider som faktisk har en jobb å gjøre i søk, i stedet for å skrive nytt bare fordi kalenderen sier tirsdag.",
+          "surface": "base-200"
+        },
+        {
+          "title": "Titler og beskrivelser",
+          "text": "Gjør søkeforventningen tydeligere der det faktisk finnes synlighet eller potensial.",
+          "surface": "base-200"
+        },
+        {
+          "title": "Internlenking",
+          "text": "Knytt viktige sider bedre sammen når nettstedets struktur gjør dem vanskeligere å finne.",
+          "surface": "base-200"
+        },
+        {
+          "title": "Tekniske feil",
+          "text": "Rydd problemer som faktisk påvirker crawling, indeksering eller brukeropplevelse før kosmetiske småting.",
+          "surface": "base-200"
+        }
+      ],
+      "visibility": "visible"
+    },
+    {
+      "_block": "content",
+      "id": "prioritering",
+      "eyebrow": "FRA DATA TIL NESTE OPPGAVE",
+      "heading": "SeoTool skal spare deg for arbeid, ikke finne på mer.",
+      "headingAlign": "left",
+      "layout": "two-columns",
+      "presentation": "cta",
+      "body": [
+        "Et godt SEO-verktøy bør ikke belønne deg med en lengre oppgaveliste. Det bør hjelpe deg forstå hvilke funn som er verdt å bry seg om og hva du kan la ligge.",
+        "Da kan du bruke tiden på faktiske forbedringer i stedet for å jage en pen score."
+      ],
+      "links": [
+        {
+          "label": "Se hvordan prioriteringen fungerer",
+          "href": "/slik-fungerer-det/"
+        },
+        {
+          "label": "Når trenger du SEO-ekspert?",
+          "href": "/kontakt/"
+        }
+      ],
+      "visibility": "visible"
+    },
+    {
+      "_block": "sharedContent",
+      "entry": "h11",
+      "visibility": "visible"
+    }
+  ]
+}

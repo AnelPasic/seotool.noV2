@@ -1,0 +1,55 @@
+{
+  "slug": "demo",
+  "kind": "service",
+  "seo": {
+    "title": "Hva har endret seg? | SeoTool",
+    "description": "Eksempeldata fra to gjennomganger av eksempel.no. Velg en side for å se forskjellen."
+  },
+  "hero": {
+    "title": "Hva har endret seg?",
+    "support": "Eksempeldata fra to gjennomganger av eksempel.no. Velg en side for å se forskjellen.",
+    "layout": "centered-none",
+    "visual": {
+      "kind": "none"
+    }
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "rapport",
+      "heading": "Endringer på nettstedet",
+      "body": [],
+      "items": [
+        {
+          "title": "/bestilling",
+          "text": "Bestillingssiden mangler. Oppdater lenkene som peker til den.",
+          "visibility": "visible",
+          "headline": "200 til 404"
+        },
+        {
+          "title": "/kurs",
+          "text": "Kurssiden åpnes nå direkte.",
+          "visibility": "visible",
+          "headline": "301 til 200"
+        },
+        {
+          "title": "/kurs/nybegynner",
+          "text": "Denne siden er ny i gjennomgangen.",
+          "visibility": "visible",
+          "headline": "+ 200"
+        }
+      ],
+      "view": "report",
+      "visibility": "visible"
+    },
+    {
+      "_block": "sharedContent",
+      "entry": "h11",
+      "visibility": "visible"
+    }
+  ],
+  "listing": {
+    "visible": false
+  },
+  "faq": []
+}

@@ -2,28 +2,88 @@
   "slug": "kontakt",
   "kind": "utility",
   "seo": {
-    "title": "Kontakt | SEOtool",
-    "description": "Teknisk demonstrasjon uten aktivt kontaktskjema."
+    "title": "Kontakt og support | SeoTool",
+    "description": "Få hjelp med SeoTool eller finn ut når det kan lønne seg å få teknisk veiledning."
   },
   "hero": {
     "layout": "centered-none",
-    "title": "Kontakt",
-    "support": "Denne demonstrasjonen sender ikke inn skjemaer eller kundeopplysninger.",
+    "eyebrow": "Kontakt og support",
+    "title": "Hva trenger du hjelp med?",
+    "support": "Skriv til kontakt@seotool.no om bruk av SeoTool eller en SEO-oppgave du står fast med.",
     "visual": {
       "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Send e-post",
+      "href": "mailto:kontakt@seotool.no"
+    },
+    "secondaryCta": {
+      "label": "Logg inn",
+      "href": "https://app.seotool.no"
     }
   },
   "listing": {
     "title": "Kontakt",
     "visible": false
   },
-  "faq": [],
+  "faq": [
+    {
+      "question": "Hvilke SEO-oppgaver kan jeg normalt gjøre selv?",
+      "answer": "Riktig bedriftsinformasjon, metatitler og beskrivelser, innholdsforbedringer, internlenker, FAQ, bilder og andre tydelige sideendringer er ofte gode gjør-det-selv-oppgaver."
+    },
+    {
+      "question": "Hvilke saker bør en SEO-ekspert typisk ta?",
+      "answer": "Canonical-problemer, migrering, JavaScript-indeksering, avansert teknisk SEO og kritiske CMS-/serverfeil er typiske saker der feil kan bli dyrere enn eksperthjelpen."
+    }
+  ],
   "sections": [
     {
       "_block": "content",
-      "id": "kontaktinfo",
-      "heading": "Skjema er ikke tilkoblet",
-      "body": "Et fungerende skjema, databehandling og meldingslevering må installeres og verifiseres separat før kundelansering.",
+      "id": "selv-vs-ekspert",
+      "eyebrow": "RUTINEARBEID VS. EKSPERTARBEID",
+      "heading": "Ikke betal samme timepris for begge.",
+      "headingAlign": "left",
+      "layout": "two-columns",
+      "body": [
+        "Mye SEO er helt vanlig nettstedarbeid. Når SeoTool har forklart hva som bør endres, er det ofte liten grunn til å kjøpe eksperttimer bare for å utføre en enkel oppgave.",
+        "Ekspertisen er mest verdifull når problemet krever diagnose, teknisk forståelse eller trygg håndtering av endringer som kan påvirke hele nettstedet."
+      ],
+      "items": [
+        {
+          "title": "Gjør selv",
+          "text": "Adresse, metatitler, metabeskrivelser, innhold, internlenker, FAQ og bilder.",
+          "surface": "base-200"
+        },
+        {
+          "title": "Bruk SEO-ekspert",
+          "text": "Canonical, migrering, JavaScript-indeksering, avansert teknisk SEO og alvorlige CMS-/serverfeil.",
+          "surface": "base-200"
+        }
+      ],
+      "visibility": "visible"
+    },
+    {
+      "_block": "content",
+      "id": "tommelfingerregel",
+      "eyebrow": "EN ENKEL TOMMELFINGERREGEL",
+      "heading": "Hvis feil løsning kan skade hele nettstedet, kjøp ekspertise. Hvis det bare er arbeid, gjør det selv.",
+      "headingAlign": "left",
+      "layout": "two-columns",
+      "presentation": "cta",
+      "body": [
+        "Eksperthjelp bør kjøpe deg kompetanse, risikoreduksjon eller stor tidsbesparelse, ikke bare noen som kan klikke på samme felt som deg.",
+        "SeoTool skal hjelpe deg se forskjellen før du bruker pengene."
+      ],
+      "links": [
+        {
+          "label": "Se gjør-det-selv SEO",
+          "href": "/seo/"
+        },
+        {
+          "label": "Slik fungerer prioriteringen",
+          "href": "/slik-fungerer-det/"
+        }
+      ],
       "visibility": "visible"
     }
   ]

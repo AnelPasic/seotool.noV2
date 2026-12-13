@@ -1,0 +1,85 @@
+---
+import ContentCard from "./ContentCard.astro";
+import EditorialText from "./EditorialText.astro";
+import SeoGraphic from "./SeoGraphic.astro";
+import SeoChart from "./SeoChart.astro";
+import { ArrowRight, Plus } from "@lucide/astro";
+import type { SharedContent } from "../page-builder";
+interface Props {
+  section: Pick<SharedContent, "heading" | "body" | "id"> &
+    Partial<SharedContent>;
+  en: boolean;
+}
+const { section: s, en } = Astro.props;
+const cards = (s.items ?? []).filter((item) => item.visibility !== "hidden");
+const lines = Array.isArray(s.body) ? s.body : [s.body];
+const dashboard = s.view === "dashboard";
+---
+
+<section
+  id={s.id}
+  class:list={[
+    "builder",
+    "view-" + s.view,
+    s.presentation === "cta" && "closing",
+  ]}
+  data-section-width={s.sectionWidth}
+>
+  {dashboard ? (
+    <SeoChart
+      heading={s.heading}
+      label={lines.join(" ")}
+      sample={s.eyebrow}
+      en={en}
+    />
+  ) : (
+    <div class="copy">
+      {s.eyebrow && <div class="eyebrow">{s.eyebrow}</div>}
+      <h2>{s.heading}</h2>
+      {lines.map((text) => (
+        <EditorialText text={text} />
+      ))}
+    </div>
+  )}
+  {s.view === "report" ? (
+    <div class="report">
+      {cards.map((item, i) => (
+        <details name="changes" open={i === 0}>
+          <summary>
+            <strong>{item.title}</strong>
+            <code>{item.headline}</code>
+            <Plus size={18} />
+          </summary>
+          <p>{item.text}</p>
+        </details>
+      ))}
+    </div>
+  ) : (
+    cards.length > 0 && (
+      <div class="features" data-layout={s.layout}>
+        {cards.map((item, i) => (
+          <ContentCard
+            {...item}
+            linkVariant="text"
+            number={s.view === "steps" ? String(i + 1) : undefined}
+          >
+            {item.graphic && <SeoGraphic kind={item.graphic} />}
+          </ContentCard>
+        ))}
+      </div>
+    )
+  )}
+  {s.afterCards?.map((text) => (
+    <EditorialText text={text} />
+  ))}
+  {s.links && s.links.length > 0 && (
+    <div class="actions">
+      {s.links.map((link, i) => (
+        <a class={i ? "soft" : "primary"} href={link.href}>
+          {link.label}
+          <ArrowRight size={18} />
+        </a>
+      ))}
+    </div>
+  )}
+</section>

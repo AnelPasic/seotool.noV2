@@ -1,0 +1,70 @@
+{
+  "slug": "innsikt",
+  "kind": "service",
+  "seo": {
+    "title": "Innsikt om SEO, Search Console og AI-søk | SeoTool",
+    "description": "Faglige forklaringer om teknisk SEO, Google-data, søkeobservasjoner og AI-synlighet med tydelig skille mellom dokumenterte fakta og tolkning."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "eyebrow": "INNSIKT",
+    "title": "Forklar søkedataene før du bygger en strategi på dem.",
+    "support": "SeoTool-innsikt skal gjøre én ting godt: skille dokumentert observasjon fra tolkning, slik at Search Console, teknisk SEO og nye AI-flater ikke blir redusert til løse myter.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Se siste artikler",
+      "href": "/innsikt/#artikler"
+    },
+    "secondaryCta": {
+      "label": "Se hvordan SeoTool fungerer",
+      "href": "/slik-fungerer-det/"
+    }
+  },
+  "listing": {
+    "title": "Innsikt",
+    "summary": "Fagartikler om SEO, Google-data og AI-søk.",
+    "order": 6,
+    "visible": true
+  },
+  "faq": [
+    {
+      "question": "Hva slags innhold publiseres her?",
+      "answer": "Forklaringer og analyser om teknisk SEO, Search Console, SERP-observasjoner og AI-søk. Påstander skal skilles fra dokumenterte observasjoner og offisiell dokumentasjon."
+    }
+  ],
+  "sections": [
+    {
+      "_block": "pageList",
+      "id": "artikler",
+      "heading": "Publiserte artikler og analyser",
+      "visibility": "visible",
+      "pageList": {
+        "source": "articles",
+        "mode": "automatic",
+        "sort": "editorial",
+        "limit": 6,
+        "layout": "cards",
+        "entries": []
+      }
+    },
+    {
+      "_block": "content",
+      "id": "redaksjonelt-prinsipp",
+      "eyebrow": "REDAKSJONELT PRINSIPP",
+      "heading": "Ingen SEO-folklore forkledd som produktdokumentasjon.",
+      "visibility": "visible",
+      "body": [
+        "Søkebransjen har mer enn nok bastante påstander basert på én graf eller én test. Her prøver vi å være mer kjedelige, på den nyttige måten.",
+        "Når noe er observert, sier vi hva som ble observert. Når noe er en tolkning eller hypotese, merkes det som det."
+      ],
+      "links": [
+        {
+          "label": "Se hvordan SeoTool fungerer",
+          "href": "/slik-fungerer-det/"
+        }
+      ]
+    }
+  ]
+}

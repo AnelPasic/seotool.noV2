@@ -535,11 +535,11 @@ components:
       placeholder: Velg side
       values:
 # CMS_URL_CHOICES_BEGIN
-        - { name: "/", label: "SEOtool | Forside — /" }
-        - { name: "/innsikt/artikkel/", label: "Velge tjeneste: en enkel sjekkliste | SEOtool — /innsikt/artikkel/" }
-        - { name: "/kontakt/", label: "Kontakt | SEOtool — /kontakt/" }
-        - { name: "/om/", label: "Om | SEOtool — /om/" }
-        - { name: "/priser/", label: "Tilbud | SEOtool — /priser/" }
+        - { name: "/", label: "SeoTool | Gjør mer SEO selv. Prioriter det som betyr mest. — /" }
+        - { name: "/innsikt/artikkel/", label: "Search Console-posisjon er ikke det samme som rank tracking | SeoTool — /innsikt/artikkel/" }
+        - { name: "/kontakt/", label: "Kontakt og support | SeoTool — /kontakt/" }
+        - { name: "/om/", label: "Om SeoTool | spar eksperttimene til det vanskelige — /om/" }
+        - { name: "/priser/", label: "Tilgang og priser | SeoTool — /priser/" }
         - { name: "/tjeneste/", label: "Tjeneste | SEOtool — /tjeneste/" }
 # CMS_URL_CHOICES_END
   mediaVideo:
@@ -721,6 +721,18 @@ components:
     list:
       collapsible: { collapsed: true, summary: "{title}" }
     fields:
+      - { name: visibility, label: Visning, component: builderVisibility }
+      - name: graphic
+        label: Eksempelgrafikk
+        type: select
+        options:
+          values:
+            - { name: none, label: Ingen }
+            - { name: scan, label: Nettstedsanalyse }
+            - { name: bars, label: Søyler }
+            - { name: trend, label: Kurve }
+            - { name: map, label: Kart }
+            - { name: sources, label: Kilder }
       - { name: image, label: Image (optional), component: cardImage }
       - { name: video, label: Video, component: cardVideo }
       - { name: title, label: Tittel, type: string, required: true }
@@ -757,6 +769,18 @@ components:
     list:
       collapsible: { collapsed: true, summary: "{title}" }
     fields:
+      - { name: visibility, label: Visning, component: builderVisibility }
+      - name: graphic
+        label: Eksempelgrafikk
+        type: select
+        options:
+          values:
+            - { name: none, label: Ingen }
+            - { name: scan, label: Nettstedsanalyse }
+            - { name: bars, label: Søyler }
+            - { name: trend, label: Kurve }
+            - { name: map, label: Kart }
+            - { name: sources, label: Kilder }
       - { name: image, label: Image (optional), component: cardImage }
       - { name: video, label: Video, component: cardVideo }
       - { name: title, label: Tittel, type: string, required: true }
@@ -786,9 +810,22 @@ components:
     type: select
     options:
       values: [ { name: content, label: Vanlig innhold }, { name: cta, label: CTA – Oslo-blåkopi (info/info-content) } ]
+  seoView:
+    type: select
+    label: Visning i SeoTool
+    options:
+      values:
+        - { name: standard, label: Standard }
+        - { name: dashboard, label: Produktgraf med eksempeltall }
+        - { name: bento, label: Produktområder }
+        - { name: steps, label: Arbeidsflyt }
+        - { name: compare, label: To kolonner }
+        - { name: trends, label: Utvikling }
+        - { name: report, label: Endringsrapport }
   builderRichLocal:
     type: object
     fields:
+      - { name: view, component: seoView }
       - { name: id, label: Seksjonens lenkeanker, type: string, required: true, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' , description: "Unikt anker på denne siden, for eksempel testing-links. Bruk små bokstaver og bindestrek. Endre ikke eksisterende ankere uten å oppdatere interne lenker." }
       - { name: eyebrow, label: Overtekst, type: string }
       - { name: heading, label: Overskrift, type: string, required: true }
@@ -837,6 +874,7 @@ components:
             - { name: error, label: 404 / feilside }
       - { name: eyebrow, label: Overtekst, type: string }
       - { name: title, label: Hovedoverskrift, type: string, required: true }
+      - { name: accent, label: Fremhevet overskriftslinje, type: string }
       - { name: support, label: Ingress, component: editorialMarkdown, required: true }
       - name: primaryCta
         label: Primær handling
@@ -844,7 +882,7 @@ components:
         fields:
           - { name: label, label: Knappetekst, type: string, required: true }
           - { name: suggestedHref, label: Velg side eller snarvei, component: cmsSuggestedHref }
-          - { name: href, label: Intern adresse, type: string, pattern: '^/' }
+          - { name: href, label: Adresse, type: string, pattern: '^(/(?!/)|https://app\.seotool\.no/?$|mailto:kontakt@seotool\.no$)' }
           - { name: buttonStyle, label: Button class, component: sectionButtonChoice }
           - { name: iconName, label: Phosphor-icon, component: cardIconName }
       - name: secondaryCta
@@ -853,7 +891,7 @@ components:
         fields:
           - { name: label, label: Knappetekst, type: string, required: true }
           - { name: suggestedHref, label: Velg side eller snarvei, component: cmsSuggestedHref }
-          - { name: href, label: Intern adresse, type: string, pattern: '^/' }
+          - { name: href, label: Adresse, type: string, pattern: '^(/(?!/)|https://app\.seotool\.no/?$|mailto:kontakt@seotool\.no$)' }
           - { name: buttonStyle, label: Button class, component: sectionButtonChoice }
           - { name: iconName, label: Phosphor-icon, component: cardIconName }
       - name: highlights
@@ -1031,11 +1069,11 @@ components:
       values:
 # PAGE_BUILDER_CHOICES_BEGIN
         - { name: "404", label: "Siden finnes ikke | SEOtool" }
-        - { name: "home", label: "SEOtool | Forside" }
-        - { name: "innsikt/artikkel", label: "Velge tjeneste: en enkel sjekkliste | SEOtool" }
-        - { name: "kontakt", label: "Kontakt | SEOtool" }
-        - { name: "om", label: "Om | SEOtool" }
-        - { name: "priser", label: "Tilbud | SEOtool" }
+        - { name: "home", label: "SeoTool | Gjør mer SEO selv. Prioriter det som betyr mest." }
+        - { name: "innsikt/artikkel", label: "Search Console-posisjon er ikke det samme som rank tracking | SeoTool" }
+        - { name: "kontakt", label: "Kontakt og support | SeoTool" }
+        - { name: "om", label: "Om SeoTool | spar eksperttimene til det vanskelige" }
+        - { name: "priser", label: "Tilgang og priser | SeoTool" }
         - { name: "tjeneste", label: "Tjeneste | SEOtool" }
 # PAGE_BUILDER_CHOICES_END
   builderSections:
@@ -1556,6 +1594,7 @@ content:
             required: true
             options: { editable: false, generate: true }
           - { name: id, label: Stabil ID og anker, type: string, required: true, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' }
+          - { name: view, component: seoView }
           - { name: name, label: Navn i seksjonslisten, type: string, required: true }
           - { name: eyebrow, label: Overtekst, type: string }
           - { name: heading, label: Overskrift, type: string, required: true }
@@ -1582,6 +1621,8 @@ content:
             type: object
             fields:
               - { name: type, label: Innholdstype, type: string, readonly: true, required: true }
+              - { name: heading, label: Overskrift, type: string }
+              - { name: intro, label: Ingress, type: text }
               - { name: items, label: Spørsmål og svar, component: builderFaq }
           - { name: services, label: Tjenester, component: builderContentMaster }
           - { name: process, label: Slik jobber vi, component: builderContentMaster }
@@ -1712,6 +1753,9 @@ content:
           - kontakt.json
           - om.json
           - priser.json
+          - personvern.json
+          - brukervilkar.json
+          - innsikt.json
         format: json
         subfolders: false
         filename: { template: "{fields.slug}.json", field: false }
@@ -1787,7 +1831,7 @@ content:
       - { name: advanced, component: advancedScripts }
 
   - name: starter404
-    label: 404
+    label: "404"
     type: file
     path: src/content/pages/404.json
     format: json
@@ -1876,37 +1920,61 @@ content:
           - { name: experience, label: Education and experience, type: text }
           - { name: portrait, label: Portrait, type: image, options: { media: articlePortraits } }
           - { name: profileUrl, label: Approved profile URL, type: string }
-  - name: landingNo
-    label: SeoTool – norsk
+  - name: innsiktPage
+    label: Innsikt – forside
     type: file
-    path: src/content/landing/nb.json
-    fields: &landingFields
-      - { name: title, label: Hovedoverskrift, type: string, required: true }
-      - { name: intro, label: Ingress, type: string, required: true }
-      - { name: action, label: Demoknapp, type: string, required: true }
-      - { name: contact, label: Kontakt, type: string, required: true }
-      - { name: pricing, label: Priser, type: string, required: true }
-      - { name: priceTitle, label: Prisoverskrift, type: string, required: true }
-      - { name: priceIntro, label: Prisinnledning, type: string, required: true }
-      - { name: faqTitle, label: FAQ-overskrift, type: string, required: true }
-      - { name: faqIntro, label: FAQ-innledning, type: string, required: true }
-      - { name: guideIntro, label: Introduksjon til veiledning, type: string, required: true }
-      - { name: how, label: Slik fungerer det, type: string, required: true }
-      - { name: faq, label: Spørsmål, type: string, required: true }
-      - { name: heading, label: Rapporttittel, type: string, required: true }
-      - { name: description, label: Veiledning, type: string, required: true }
-      - { name: question, label: Kontakttittel, type: string, required: true }
-      - { name: contactCopy, label: Kontakttekst, type: string, required: true }
-      - name: items
-        label: Spørsmål og svar
-        type: object
-        list: true
-        required: true
-        fields:
-          - { name: question, label: Spørsmål, type: string, required: true }
-          - { name: answer, label: Svar, type: text, required: true }
-  - name: landingEn
-    label: SeoTool – English
+    path: src/content/pages/innsikt.json
+    format: json
+    operations: { create: false, rename: false, delete: false }
+    fields:
+      - *rootSlug
+      - *rootSeo
+      - *rootHero
+      - { name: sections, component: builderSections }
+      - { name: faq, component: builderFaq }
+      - { name: kind, type: string, readonly: true }
+      - { name: advanced, component: advancedScripts }
+  - name: personvernPage
+    label: Personvern
     type: file
-    path: src/content/landing/en.json
-    fields: *landingFields
+    path: src/content/pages/personvern.json
+    format: json
+    operations: { create: false, rename: false, delete: false }
+    fields:
+      - *rootSlug
+      - *rootSeo
+      - *rootHero
+      - { name: sections, component: builderSections }
+      - { name: faq, component: builderFaq }
+      - { name: kind, type: string, readonly: true }
+      - { name: advanced, component: advancedScripts }
+  - name: brukervilkarPage
+    label: Brukervilkår
+    type: file
+    path: src/content/pages/brukervilkar.json
+    format: json
+    operations: { create: false, rename: false, delete: false }
+    fields:
+      - *rootSlug
+      - *rootSeo
+      - *rootHero
+      - { name: sections, component: builderSections }
+      - { name: faq, component: builderFaq }
+      - { name: kind, type: string, readonly: true }
+      - { name: advanced, component: advancedScripts }
+  - name: english
+    label: English
+    type: collection
+    path: src/content/pages/english
+    format: json
+    operations: { create: false, rename: false, delete: false }
+    view:
+      primary: seo.title
+    fields:
+      - *rootSlug
+      - *rootSeo
+      - *rootHero
+      - { name: sections, component: builderSections }
+      - { name: faq, component: builderFaq }
+      - { name: kind, type: string, readonly: true }
+      - { name: advanced, component: advancedScripts }

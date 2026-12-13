@@ -1,0 +1,28 @@
+{
+  "slug": "sporsmal",
+  "kind": "service",
+  "seo": {
+    "title": "Spørsmål om SeoTool | SeoTool",
+    "description": "Finn svar om de første stegene, arbeidsfordelingen og kostnadene."
+  },
+  "hero": {
+    "title": "Spørsmål om SeoTool",
+    "support": "Finn svar om de første stegene, arbeidsfordelingen og kostnadene.",
+    "layout": "centered-none",
+    "visual": {
+      "kind": "none"
+    }
+  },
+  "sections": [
+    {
+      "_block": "global",
+      "element": "faq",
+      "id": "sporsmal",
+      "visibility": "visible"
+    }
+  ],
+  "listing": {
+    "visible": false
+  },
+  "faq": []
+}

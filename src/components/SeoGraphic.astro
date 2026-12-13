@@ -1,0 +1,79 @@
+---
+const { kind } = Astro.props;
+---
+
+{kind && kind !== "none" && (
+  <svg
+    class="graphic"
+    viewBox="0 0 270 76"
+    aria-hidden="true"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+  >
+    {kind === "bars" &&
+      [22, 34, 19, 42, 37, 29, 52, 41, 60, 45, 57, 65].map((h, i) => (
+        <rect
+          x={i * 22 + 5}
+          y={70 - h}
+          width="13"
+          height={h}
+          rx="3"
+          fill="currentColor"
+          stroke="none"
+          opacity={i % 3 === 0 ? 1 : 0.45}
+        />
+      ))}
+    {kind === "trend" && (
+      <>
+        <path opacity=".2" d="M0 14H270M0 38H270M0 64H270" />
+        <path d="M3 62Q20 34 38 51T78 40T110 39T151 26T204 27T265 9" />
+        <circle cx="265" cy="9" r="4" fill="currentColor" />
+      </>
+    )}
+    {kind === "map" && (
+      <>
+        <path
+          opacity=".24"
+          d="M0 1L270 75M30 75L241 1M104 75L50 1M240 75L185 1M0 35L270 20"
+        />
+        {[
+          [43, 39],
+          [114, 24],
+          [185, 43],
+          [211, 20],
+        ].map(([cx, cy]) => (
+          <g>
+            <circle cx={cx} cy={cy} r="12" opacity=".25" />
+            <circle cx={cx} cy={cy} r="4" fill="currentColor" />
+          </g>
+        ))}
+      </>
+    )}
+    {kind === "sources" && (
+      <>
+        {[15, 38, 61].map((y, i) => (
+          <g>
+            <circle cx="12" cy={y} r="5" />
+            <path
+              d={"M28 " + y + "h" + [144, 204, 108][i]}
+              stroke-width="6"
+              opacity=".6"
+            />
+          </g>
+        ))}
+      </>
+    )}
+    {kind === "scan" && (
+      <>
+        {[0, 1, 2].map((i) => (
+          <g transform={"translate(" + (i * 92 + 2) + " 9)"}>
+            <rect width="76" height="58" rx="7" opacity=".5" />
+            <path d="M0 14H76M26 35l8 8 17-18" />
+          </g>
+        ))}
+      </>
+    )}
+  </svg>
+)}

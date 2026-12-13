@@ -1,0 +1,102 @@
+{
+  "slug": "gratis-analyse",
+  "kind": "service",
+  "seo": {
+    "title": "SEO-vurdering | finn hva du bør gjøre først | SeoTool",
+    "description": "Få et tydeligere beslutningsgrunnlag for hvilke SEO-tiltak du bør gjøre selv, hva som kan vente og hvilke saker som faktisk fortjener eksperthjelp."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "eyebrow": "START MED DET VIKTIGSTE",
+    "title": "Finn det første tiltaket for nettstedet ditt.",
+    "support": "En god SEO-vurdering bør spare deg både tid og eksperttimer. Målet er å skille enkle forbedringer du kan gjøre selv fra tekniske eller risikofylte saker som bør håndteres av en SEO-ekspert.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Utforsk et eksempel",
+      "href": "/demo/"
+    },
+    "secondaryCta": {
+      "label": "Logg inn",
+      "href": "https://app.seotool.no"
+    }
+  },
+  "listing": {
+    "title": "SEO-vurdering",
+    "summary": "Finn hva du bør gjøre først, hva du kan gjøre selv og hva som kan vente.",
+    "order": 5,
+    "visible": true
+  },
+  "faq": [
+    {
+      "question": "Hva er poenget med vurderingen?",
+      "answer": "Å gjøre arbeidslisten mindre og mer nyttig: hva du bør ta først, hva du kan gjøre selv, hva som kan vente og hva som faktisk krever ekspertise."
+    },
+    {
+      "question": "Hva får jeg ut av vurderingen?",
+      "answer": "Et kortere og tydeligere beslutningsgrunnlag: hva som fortjener oppmerksomhet først, hva du sannsynligvis kan håndtere selv, hva som kan vente og hvor det kan være fornuftig å hente inn hjelp."
+    }
+  ],
+  "sections": [
+    {
+      "_block": "content",
+      "id": "fire-bokser",
+      "eyebrow": "FRA RAPPORT TIL ARBEIDSLISTE",
+      "heading": "Fire svar er mer nyttige enn hundre røde varsler.",
+      "headingAlign": "left",
+      "layout": "two-columns",
+      "body": [
+        "SEO-verktøy er flinke til å finne ting. Det betyr ikke at alt de finner fortjener tiden din.",
+        "En god vurdering bør hjelpe deg skille mellom arbeid som kan gi verdi og arbeid som bare gjør rapporten penere."
+      ],
+      "items": [
+        {
+          "title": "Gjør nå",
+          "text": "Tiltak som er mest verdt å undersøke eller forbedre først.",
+          "surface": "base-200"
+        },
+        {
+          "title": "Gjør selv",
+          "text": "Oppgaver du normalt kan håndtere uten spesialist eller byrå.",
+          "surface": "base-200"
+        },
+        {
+          "title": "Kan vente",
+          "text": "Funn som ikke trenger å stjele oppmerksomhet akkurat nå.",
+          "surface": "base-200"
+        },
+        {
+          "title": "Få hjelp",
+          "text": "Oppgaver som krever mer tid, kode, innhold eller spesialistkompetanse enn du ønsker å bruke selv.",
+          "surface": "base-200"
+        }
+      ],
+      "visibility": "visible"
+    },
+    {
+      "_block": "content",
+      "id": "selv-eller-hjelp",
+      "eyebrow": "SPAR EKSPERTTIMENE",
+      "heading": "Gjør rutinearbeidet selv. Bruk ekspert på de krevende sakene.",
+      "headingAlign": "left",
+      "layout": "two-columns",
+      "presentation": "cta",
+      "body": [
+        "Riktig adresse, en bedre metatittel, internlenker, FAQ og innholdsforbedringer er ofte oppgaver du kan gjøre selv når du først vet at de er verdt tiden.",
+        "Teknisk diagnose, canonical-problemer, migrering, JavaScript-indeksering og kritiske CMS-/serverfeil er der eksperthjelp vanligvis gir langt mer mening."
+      ],
+      "links": [
+        {
+          "label": "Se gjør-det-selv SEO",
+          "href": "/seo/"
+        },
+        {
+          "label": "Når trenger du SEO-ekspert?",
+          "href": "/kontakt/"
+        }
+      ],
+      "visibility": "visible"
+    }
+  ]
+}

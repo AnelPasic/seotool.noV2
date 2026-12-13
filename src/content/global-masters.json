@@ -1,22 +1,82 @@
 {
   "faq": {
     "type": "faq",
-    "items": []
+    "heading": "Ofte stilte spørsmål",
+    "intro": "Om å gjøre SEO selv og velge riktig hjelp.",
+    "items": [
+      {
+        "question": "Kan jeg gjøre SEO selv?",
+        "answer": "Ja. Begynn med en side du kjenner godt. Sjekk at tittelen beskriver tilbudet, og at kunden finner svar på det viktigste."
+      },
+      {
+        "question": "Trenger jeg SEO-erfaring?",
+        "answer": "Du kan starte med det du vet om kundene dine og spørsmålene de stiller."
+      },
+      {
+        "question": "Hva bør jeg gjøre først?",
+        "answer": "Sjekk at kundene kommer frem til de viktigste sidene. Rett brutte lenker før du finpusser tekst."
+      },
+      {
+        "question": "Må jeg bruke en SEO-ekspert?",
+        "answer": "Mange oppgaver kan du gjøre selv. Vurder hjelp når en feil kan påvirke hele nettstedet."
+      },
+      {
+        "question": "Hva er AI-synlighet?",
+        "answer": "Det handler om når virksomheten din nevnes i svar fra KI-tjenester, og hvilke sider svarene viser til."
+      },
+      {
+        "question": "Hvordan følger jeg utviklingen?",
+        "answer": "Noter hva du endret og når. Sammenlign visninger, klikk og tekniske funn for like lange perioder."
+      },
+      {
+        "question": "Hva koster SeoTool?",
+        "answer": "Prisen avhenger av hvor mange credits du velger. Se prisoversikten for forskjellen mellom gratis og betalt bruk."
+      }
+    ]
   },
   "services": {
     "type": "content",
-    "heading": "Tjenester",
-    "body": "Bytt til godkjent kundespesifikt innhold."
+    "heading": "Produktområder",
+    "body": "SeoTool hjelper deg gå fra SEO-data til en tydeligere arbeidsliste og bedre prioritering."
   },
   "process": {
     "type": "content",
-    "heading": "Arbeidsprosess",
-    "body": "Rediger i globalt masterregister før lansering."
+    "eyebrow": "SEO UTEN KAOS",
+    "heading": "Finn. Prioriter. Gjør. Mål.",
+    "body": "SeoTool skal redusere antallet ting du trenger å tenke på, ikke gi deg enda en endeløs sjekkliste.\n\nBruk dataene til å velge neste tiltak, gjør rutinearbeidet selv og bruk SEO-ekspert på de tekniske eller risikofylte sakene.",
+    "headingAlign": "left",
+    "layout": "two-columns",
+    "items": [
+      {
+        "title": "Finn",
+        "text": "Samle relevante signaler fra nettstedet og søkedataene.",
+        "surface": "base-200",
+        "boxVariant": "card"
+      },
+      {
+        "title": "Prioriter",
+        "text": "Velg det som er mest verdt tiden din først.",
+        "surface": "base-200",
+        "boxVariant": "card"
+      },
+      {
+        "title": "Gjør",
+        "text": "Fiks det enkle selv. Bruk ekspert når oppgaven faktisk krever ekspertise.",
+        "surface": "base-200",
+        "boxVariant": "card"
+      },
+      {
+        "title": "Mål",
+        "text": "Følg utviklingen og bruk den som grunnlag for neste valg.",
+        "surface": "base-200",
+        "boxVariant": "card"
+      }
+    ]
   },
   "benefits": {
     "type": "content",
-    "heading": "Fordeler",
-    "body": "Skriv faktiske dokumenterbare fordeler."
+    "heading": "Mindre SEO-støy. Mer faktisk arbeid.",
+    "body": "Et godt verktøy skal hjelpe deg bruke tiden bedre, ikke bare produsere flere varsler."
   },
   "pricing": {
     "type": "protected",

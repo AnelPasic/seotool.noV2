@@ -1,0 +1,25 @@
+{
+  "slug": "en/contact",
+  "kind": "utility",
+  "seo": {
+    "title": "Have a question? | SeoTool",
+    "description": "Tell us what you'd like to find out about your website."
+  },
+  "hero": {
+    "title": "Have a question?",
+    "support": "Tell us what you'd like to find out about your website.",
+    "layout": "centered-none",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Email support",
+      "href": "mailto:kontakt@seotool.no"
+    }
+  },
+  "listing": {
+    "visible": false
+  },
+  "sections": [],
+  "faq": []
+}

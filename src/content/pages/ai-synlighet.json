@@ -1,0 +1,107 @@
+{
+  "slug": "ai-synlighet",
+  "kind": "service",
+  "seo": {
+    "title": "AI-synlighet | se omtaler, kilder og konkurrenter | SeoTool",
+    "description": "Følg hvordan virksomheten din dukker opp i AI-svar, hvilke kilder som brukes og hvilke konkurrenter som nevnes."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "eyebrow": "AI-SYNLIGHET",
+    "title": "Se om du blir nevnt, og hvilke kilder AI-svarene bygger på.",
+    "support": "AI-synlighet er ikke én fast rangering. SeoTool følger konkrete spørsmål og observasjoner over tid, slik at du kan se omtaler, siteringer, kilder og konkurrenter i riktig kontekst.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Se hvordan det fungerer",
+      "href": "/slik-fungerer-det/"
+    },
+    "secondaryCta": {
+      "label": "Se et eksempel",
+      "href": "/demo/"
+    }
+  },
+  "listing": {
+    "title": "AI-synlighet",
+    "summary": "Følg omtaler, siteringer, kilder og konkurrenter i AI-svar.",
+    "order": 2,
+    "visible": true
+  },
+  "faq": [
+    {
+      "question": "Har AI-søk én fast rangering?",
+      "answer": "Nei. Svar kan variere med spørsmål, tidspunkt og flate. Derfor er historiske observasjoner mer nyttige enn å late som én plassering er en permanent fasit."
+    },
+    {
+      "question": "Hva kan jeg gjøre selv med AI-synlighet?",
+      "answer": "Du kan blant annet forbedre sider som bør være gode kilder, gjøre virksomheten tydeligere, dekke viktige spørsmål bedre og styrke konsistente fakta på tvers av nettstedet. SeoTool hjelper deg se hvor det er mest verdt å undersøke først."
+    }
+  ],
+  "sections": [
+    {
+      "_block": "content",
+      "id": "observer",
+      "eyebrow": "MÅLBART FØR MAGISK",
+      "heading": "Følg det som faktisk kan observeres.",
+      "headingAlign": "left",
+      "layout": "two-columns",
+      "body": [
+        "Det er vanskelig nok å forstå AI-søk uten å finne opp nye magiske scorer. Vi holder oss til det som faktisk vises i svarene.",
+        "Over tid blir det mulig å se mønstre: hvilke spørsmål du dukker opp på, hvem som nevnes i stedet og hvilke kilder som ofte brukes."
+      ],
+      "items": [
+        {
+          "title": "Svar",
+          "text": "Det konkrete svaret på spørsmålet som ble undersøkt.",
+          "surface": "base-200"
+        },
+        {
+          "title": "Omtaler",
+          "text": "Om virksomheten, merkevaren eller relevante konkurrenter nevnes.",
+          "surface": "base-200"
+        },
+        {
+          "title": "Siteringer og kilder",
+          "text": "Hvilke URL-er eller domener som brukes som referanser.",
+          "surface": "base-200"
+        },
+        {
+          "title": "Historikk",
+          "text": "Hvordan observasjonene endrer seg når de gjentas over tid.",
+          "surface": "base-200"
+        }
+      ],
+      "visibility": "visible"
+    },
+    {
+      "_block": "content",
+      "id": "gjore-selv",
+      "eyebrow": "FRA OBSERVASJON TIL TILTAK",
+      "heading": "Mye av forbedringsarbeidet kan du gjøre på ditt eget nettsted.",
+      "headingAlign": "left",
+      "layout": "two-columns",
+      "presentation": "cta",
+      "body": [
+        "Hvis viktige spørsmål ikke dekkes godt, virksomheten er uklar eller gode kilder mangler, er mye av jobben vanlig innholds- og nettstedarbeid.",
+        "SeoTool hjelper deg finne hvor det er mest interessant å grave. Du kan gjøre de enkle forbedringene selv og bruke ekspert på mer komplekse tekniske eller strategiske saker."
+      ],
+      "links": [
+        {
+          "label": "Se gjør-det-selv SEO",
+          "href": "/seo/"
+        },
+        {
+          "label": "Når trenger du ekspert?",
+          "href": "/kontakt/"
+        }
+      ],
+      "visibility": "visible"
+    },
+    {
+      "_block": "sharedContent",
+      "entry": "h11",
+      "visibility": "visible"
+    }
+  ]
+}

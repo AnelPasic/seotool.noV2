@@ -2,35 +2,12 @@
 import Landing from "../components/Landing.astro";
 import PageView from "../components/PageView.astro";
 import { pages, getPage } from "../lib/load-site";
-import routes from "../lib/seo-routes.json";
-
 export function getStaticPaths() {
-  const site = Object.entries(routes).flatMap(([lang, paths]) =>
-    Object.entries(paths)
-      .filter(([page]) => page !== "home")
-      .map(([page, path]) => ({
-        params: { slug: path.slice(1, -1) },
-        props: { lang, page },
-      })),
-  );
-  const starter = pages
-    .filter(
-      (p) =>
-        !["home", "404"].includes(p.slug) &&
-        !site.some((s) => s.params.slug === p.slug),
-    )
+  return pages
+    .filter((p) => !["home", "en", "404"].includes(p.slug))
     .map((p) => ({ params: { slug: p.slug } }));
-  return [...site, ...starter];
 }
-interface Props {
-  lang?: keyof typeof routes;
-  page?: keyof typeof routes.nb;
-}
-const { lang, page } = Astro.props;
+const page = getPage(Astro.params.slug!);
 ---
 
-{lang && page ? (
-  <Landing lang={lang} page={page} />
-) : (
-  <PageView page={getPage(Astro.params.slug ?? "")} />
-)}
+{page.slug === "tjeneste" ? <PageView page={page} /> : <Landing page={page} />}

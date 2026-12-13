@@ -1,0 +1,43 @@
+---
+import { Check, ArrowRight } from "@lucide/astro";
+const { en } = Astro.props;
+const plans = [
+  { credits: 100, price: 0 },
+  { credits: 1000, price: 100 },
+  { credits: 3500, price: 490 },
+  { credits: 12000, price: 1490 },
+];
+const number = (value: number, digits = 0) =>
+  value.toLocaleString(en ? "en-GB" : "nb-NO", {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
+const money = (value: number, digits = 0) =>
+  en ? "NOK " + number(value, digits) : number(value, digits) + " kr";
+---
+
+<div class="plans">
+  {plans.map((plan, i) => (
+    <article class:list={["plan", { featured: i === 1 }]}>
+      {i === 1 && <b>{en ? "LOWEST UNIT PRICE" : "LAVEST ENHETSPRIS"}</b>}
+      <h2>{number(plan.credits)} credits</h2>
+      <div class="price">
+        {plan.price ? money(plan.price) : en ? "Free" : "Gratis"}
+      </div>
+      <ul>
+        <li>
+          <Check size={18} />
+          {plan.price
+            ? money((plan.price * 100) / plan.credits, 2) + " per 100 credits"
+            : en
+              ? "Norway only"
+              : "Kun i Norge"}
+        </li>
+      </ul>
+      <a class="primary" href="https://app.seotool.no">
+        {en ? "Open SeoTool" : "Åpne SeoTool"}
+        <ArrowRight size={20} />
+      </a>
+    </article>
+  ))}
+</div>

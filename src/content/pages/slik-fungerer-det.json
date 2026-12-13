@@ -1,0 +1,77 @@
+{
+  "slug": "slik-fungerer-det",
+  "kind": "service",
+  "seo": {
+    "title": "Slik fungerer SeoTool | fra SEO-data til neste tiltak",
+    "description": "SeoTool samler relevante SEO-signaler, setter dem i kontekst og hjelper deg finne hva som er mest verdt å gjøre først."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "eyebrow": "FRA 50 MULIGE OPPGAVER TIL DEN NESTE RIKTIGE",
+    "title": "SeoTool gjør SEO til en arbeidsflyt, ikke et fag du må mestre først.",
+    "support": "Samle signalene. Forstå hva de betyr. Prioriter det som er mest verdt tiden din. Gjør enkle forbedringer selv, og bruk SEO-ekspert bare når oppgaven faktisk krever det.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Finn ditt første tiltak",
+      "href": "/gratis-analyse/"
+    },
+    "secondaryCta": {
+      "label": "Se SEO",
+      "href": "/seo/"
+    }
+  },
+  "listing": {
+    "title": "Slik fungerer det",
+    "summary": "Fra SEO-data til en tydeligere rekkefølge på hva du bør gjøre.",
+    "order": 4,
+    "visible": true
+  },
+  "faq": [
+    {
+      "question": "Må jeg fikse alt SeoTool finner?",
+      "answer": "Nei. Det er hele poenget. Et funn er ikke automatisk en viktig oppgave. Du bør bruke tiden der problemet og muligheten faktisk forsvarer innsatsen."
+    },
+    {
+      "question": "Hva gjør jeg når en oppgave er for teknisk?",
+      "answer": "Da er det et godt tegn på at den bør delegeres. Canonical-problemer, migrering, JavaScript-indeksering og kritiske CMS-/serverfeil er typiske saker der eksperthjelp kan være billigere enn prøving og feiling."
+    }
+  ],
+  "sections": [
+    {
+      "_block": "sharedContent",
+      "entry": "h05",
+      "visibility": "visible"
+    },
+    {
+      "_block": "content",
+      "id": "h06",
+      "heading": "Gjør det selv eller bruk en ekspert?",
+      "body": [
+        "Spar på det du kan gjøre selv. Bruk ekspertisen der den gir størst verdi."
+      ],
+      "items": [
+        {
+          "title": "Dette kan du ofte gjøre selv",
+          "text": "Metatitler og beskrivelser\nInnholdsforbedringer\nInternlenker\nVanlige spørsmål\nBedriftsinformasjon\nBilder og alternativ tekst",
+          "iconName": "user",
+          "visibility": "visible"
+        },
+        {
+          "title": "Her kan en ekspert være nyttig",
+          "text": "Flytting av nettsted\nKomplekse canonical-feil\nIndeksering av JavaScript\nKritiske CMS- og serverfeil\nAvansert teknisk SEO",
+          "iconName": "users",
+          "visibility": "visible"
+        }
+      ],
+      "view": "compare",
+      "visibility": "visible"
+    },
+    {
+      "_block": "sharedContent",
+      "entry": "h11",
+      "visibility": "visible"
+    }
+  ]
+}

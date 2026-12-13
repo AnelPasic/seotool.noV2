@@ -1,0 +1,53 @@
+{
+  "slug": "en/how-it-works",
+  "kind": "utility",
+  "seo": {
+    "title": "How it works | SeoTool",
+    "description": "Go from a list of URLs to a specific fix."
+  },
+  "hero": {
+    "title": "How it works",
+    "support": "Go from a list of URLs to a specific fix.",
+    "layout": "centered-none",
+    "visual": {
+      "kind": "none"
+    }
+  },
+  "listing": {
+    "visible": false
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "view": "steps",
+      "id": "steps",
+      "heading": "From a crawl to a fix",
+      "body": [
+        "Start with a page your customers rely on."
+      ],
+      "items": [
+        {
+          "title": "Find",
+          "text": "Crawl the site."
+        },
+        {
+          "title": "Understand",
+          "text": "Read what changed."
+        },
+        {
+          "title": "Prioritise",
+          "text": "Pick the most important issue."
+        },
+        {
+          "title": "Act",
+          "text": "Fix it or delegate."
+        },
+        {
+          "title": "Check",
+          "text": "Compare with the next crawl."
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

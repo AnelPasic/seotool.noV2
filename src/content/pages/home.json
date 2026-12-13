@@ -2,75 +2,256 @@
   "slug": "home",
   "kind": "home",
   "seo": {
-    "title": "SEOtool | Forside",
-    "description": "Demometabeskrivelse som skal erstattes."
+    "title": "SeoTool | Gjør mer SEO selv. Prioriter det som betyr mest.",
+    "description": "SeoTool hjelper deg finne hvilke SEO-tiltak som er mest verdt å ta først. Gjør det enkle selv og spar eksperttimene til de krevende sakene."
   },
   "hero": {
-    "layout": "split-right",
-    "title": "Én struktur for flere nettstedstyper",
-    "support": "Denne nøytrale demonstrasjonen viser delt navigasjon, redigerbare sider, innholdsseksjoner og PageList.",
-    "primaryCta": {
-      "label": "Les om tjenesten",
-      "href": "/tjeneste/"
-    },
+    "eyebrow": "SEO | AI Visibility | Search Intelligence",
+    "title": "Gjør din SEO selv.",
+    "accent": "Vit hva du bør gjøre først.",
+    "support": "Mindre gjetting. Smartere prioriteringer. Færre unødvendige eksperttimer.",
+    "layout": "centered-none",
     "visual": {
-      "kind": "image",
-      "image": {
-        "src": "/images/pages/hero-demo.svg",
-        "alt": "",
-        "positionX": 50,
-        "positionY": 50,
-        "kind": "photo"
-      }
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Finn ditt første tiltak",
+      "href": "/gratis-analyse/"
+    },
+    "secondaryCta": {
+      "label": "Se hvordan det fungerer",
+      "href": "/slik-fungerer-det/"
     }
   },
   "listing": {
     "visible": true
   },
-  "faq": [
-    {
-      "question": "Er dette en ferdig kundeside?",
-      "answer": "Nei. Dette er en teknisk demonstrasjon med fiktivt innhold."
-    }
-  ],
+  "faq": [],
   "sections": [
     {
       "_block": "content",
-      "id": "introduksjon",
-      "heading": "Dette leverer vi",
-      "body": "Demoinnhold - ikke et kundeløfte.",
+      "id": "h02",
+      "heading": "Organisk synlighet",
+      "body": [
+        "Visninger i Google"
+      ],
+      "items": [
+        {
+          "title": "Neste tiltak",
+          "text": "Gi tjenestesiden en mer presis tittel. Ta med tjenesten og stedet du dekker.",
+          "iconName": "target",
+          "visibility": "visible"
+        },
+        {
+          "title": "Gjør selv",
+          "text": "Oppdater sidetittelen i publiseringsverktøyet.",
+          "iconName": "pencil-simple",
+          "visibility": "visible"
+        },
+        {
+          "title": "Deleger",
+          "text": "Få hjelp til å rette en feil i sidemalen.",
+          "iconName": "users",
+          "visibility": "visible"
+        }
+      ],
+      "view": "dashboard",
+      "visibility": "visible",
+      "eyebrow": "Eksempeldata"
+    },
+    {
+      "_block": "content",
+      "id": "h03",
+      "heading": "Du trenger ikke en ekspert for å fylle ut en metatittel.",
+      "body": [
+        "Det vanskelige er ofte å velge riktig oppgave. Når du vet hvilken side du bør begynne med, kan du gjøre mye selv."
+      ],
+      "items": [
+        {
+          "title": "Rett opp informasjon",
+          "text": "Sjekk bedriftsnavn, adresse og åpningstider.",
+          "iconName": "map-pin",
+          "visibility": "visible"
+        },
+        {
+          "title": "Forbedre siden",
+          "text": "Skriv en mer presis metatittel, oppdater teksten og svar på vanlige kundespørsmål.",
+          "iconName": "note-pencil",
+          "visibility": "visible"
+        },
+        {
+          "title": "Vis vei",
+          "text": "Legg til interne lenker. Velg relevante bilder og beskriv dem med alt-tekst.",
+          "iconName": "link",
+          "visibility": "visible"
+        }
+      ],
+      "visibility": "visible"
+    },
+    {
+      "_block": "content",
+      "id": "h04",
+      "heading": "Hva kan du undersøke med SeoTool?",
+      "body": [
+        "Start med det du ønsker å finne ut om nettstedet ditt."
+      ],
+      "items": [
+        {
+          "title": "Teknisk SEO",
+          "text": "Finn sider som mangler en tittel eller har brutte lenker.",
+          "iconName": "browser",
+          "href": "/seo/",
+          "graphic": "scan",
+          "visibility": "visible"
+        },
+        {
+          "title": "Organisk synlighet",
+          "text": "Se hvilke søk som gir visninger og klikk i Search Console.",
+          "iconName": "chart-line-up",
+          "href": "/innsikt/artikkel/",
+          "graphic": "trend",
+          "visibility": "visible"
+        },
+        {
+          "title": "Søkeord og konkurrenter",
+          "text": "Sammenlign søkeresultater for ord som er viktige for deg.",
+          "iconName": "magnifying-glass",
+          "href": "/innsikt/",
+          "graphic": "bars",
+          "visibility": "visible"
+        },
+        {
+          "title": "AI-synlighet",
+          "text": "Undersøk omtaler og kilder i konkrete AI-svar.",
+          "iconName": "chats",
+          "href": "/ai-synlighet/",
+          "graphic": "sources",
+          "visibility": "visible"
+        },
+        {
+          "title": "Lokal synlighet",
+          "text": "Se hvordan sted og avstand kan påvirke hva kunden finner.",
+          "iconName": "map-pin",
+          "href": "/lokal-synlighet/",
+          "graphic": "map",
+          "visibility": "visible"
+        },
+        {
+          "title": "Historikk",
+          "text": "Sammenlign gjennomganger og se hva som har endret seg.",
+          "iconName": "clock-counter-clockwise",
+          "href": "/demo/",
+          "graphic": "trend",
+          "visibility": "visible"
+        }
+      ],
+      "view": "bento",
       "visibility": "visible"
     },
     {
       "_block": "sharedContent",
-      "entry": "felles-eksempel",
+      "entry": "h05",
       "visibility": "visible"
     },
     {
-      "_block": "global",
-      "id": "prosess",
-      "element": "process",
+      "_block": "content",
+      "id": "h06",
+      "heading": "Gjør det selv eller bruk en ekspert?",
+      "body": [
+        "Spar på det du kan gjøre selv. Bruk ekspertisen der den gir størst verdi."
+      ],
+      "items": [
+        {
+          "title": "Dette kan du ofte gjøre selv",
+          "text": "Metatitler og beskrivelser\nInnholdsforbedringer\nInternlenker\nVanlige spørsmål\nBedriftsinformasjon\nBilder og alternativ tekst",
+          "iconName": "user",
+          "visibility": "visible"
+        },
+        {
+          "title": "Her kan en ekspert være nyttig",
+          "text": "Flytting av nettsted\nKomplekse canonical-feil\nIndeksering av JavaScript\nKritiske CMS- og serverfeil\nAvansert teknisk SEO",
+          "iconName": "users",
+          "visibility": "visible"
+        }
+      ],
+      "view": "compare",
       "visibility": "visible"
     },
     {
-      "_block": "global",
-      "id": "sporsmal",
-      "element": "faq",
+      "_block": "content",
+      "id": "h07",
+      "heading": "Se utviklingen over tid",
+      "body": [
+        "Noter hva du endrer. Sammenlign målinger fra samme kilde i like lange perioder. En økning etter en endring kan også ha andre årsaker."
+      ],
+      "items": [
+        {
+          "title": "Visninger og klikk",
+          "text": "Se registrerte visninger og klikk i Search Console.",
+          "iconName": "chart-line",
+          "href": "/innsikt/artikkel/",
+          "graphic": "trend",
+          "visibility": "visible"
+        },
+        {
+          "title": "Søkeord og posisjoner",
+          "text": "Hold estimerte søkevolumer adskilt fra målte plasseringer.",
+          "iconName": "list-magnifying-glass",
+          "href": "/seo/",
+          "graphic": "bars",
+          "visibility": "visible"
+        },
+        {
+          "title": "Tekniske funn",
+          "text": "Sjekk om feilen er borte ved neste gjennomgang.",
+          "iconName": "check-circle",
+          "href": "/demo/",
+          "graphic": "scan",
+          "visibility": "visible"
+        }
+      ],
+      "view": "trends",
       "visibility": "visible"
+    },
+    {
+      "_block": "content",
+      "id": "h08",
+      "heading": "Start i det små",
+      "body": [
+        "I Norge gir gratispakken 100 credits. Har du behov for flere undersøkelser, kan du sammenligne de betalte pakkene."
+      ],
+      "visibility": "visible",
+      "links": [
+        {
+          "label": "Se priser",
+          "href": "/priser/"
+        }
+      ]
     },
     {
       "_block": "pageList",
-      "id": "artikler",
-      "heading": "Relevante artikler",
+      "id": "h09",
+      "heading": "Innsikt og guider",
       "visibility": "visible",
       "pageList": {
         "source": "articles",
         "mode": "automatic",
         "sort": "editorial",
-        "limit": 3,
-        "layout": "alternating",
+        "limit": 6,
+        "layout": "cards",
         "entries": []
       }
+    },
+    {
+      "_block": "global",
+      "element": "faq",
+      "id": "sporsmal",
+      "visibility": "visible"
+    },
+    {
+      "_block": "sharedContent",
+      "entry": "h11",
+      "visibility": "visible"
     }
   ]
 }

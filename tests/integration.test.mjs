@@ -22,7 +22,7 @@ const home=pages.find(p=>p.slug==='home'),service=pages.find(p=>p.slug==='tjenes
 const chrome = composeSiteChrome(json('src/content/site-chrome/header.json'),json('src/content/site-chrome/footer.json'),json('src/content/site-chrome/appearance.json'));
 test('one canonical page per actual route, no missing component', () => {
   assert.equal(new Set(pages.map(p=>publicPath(p.slug))).size,pages.length);
-  assert.equal(pages.length,7);
+  assert.equal(pages.length,17);
   assert.equal(pages.find(p=>p.slug==='home')?.kind,'home');
   assert.equal(pages.find(p=>p.slug==='404')?.kind,'utility');
   for(const path of ['src/components/BaseLayout.astro','src/components/PageView.astro','src/components/Hero.astro','src/components/SiteChromeHeader.astro','src/components/PageSections.astro']) assert.ok(existsSync(join(root,path)),path);
@@ -71,7 +71,7 @@ test('PageList pages source retains legacy key but shows only services and produ
   assert.equal(pageListSchema.parse(saved).source,'pages');
   const product=builderPageSchema.parse({...service,slug:'produkter/produkt',listing:{...service.listing,title:'Produkt',order:1}});
   const index=builderPageSchema.parse({...service,slug:'oversikt',kind:'index'});
-  const available=[...pages,product,index];
+  const available=[...pages.filter(p=>p.kind!=='service'),service,product,index];
   const auto=resolvePageList(saved,available).map(x=>x.slug);
   assert.ok(auto.includes('tjeneste'));
   assert.ok(auto.includes('produkter/produkt'));
@@ -82,7 +82,7 @@ test('PageList pages source retains legacy key but shows only services and produ
 
 test('neutral navigation routes exist and search/languages are not fake', () => {
   assert.equal(chrome.headerOptions.showSearch,true);
-  assert.equal(chrome.headerOptions.showLanguageSwitch,true);
+  assert.equal(chrome.headerOptions.showLanguageSwitch,false);
   const paths=new Set(pages.map(p=>publicPath(p.slug)));
   const all=[...chrome.navigation.flatMap(n=>[n.href,...(n.kind==='dropdown'?n.links.map(x=>x.href):n.kind==='mega'?n.columns.flatMap(c=>c.links.map(x=>x.href)):[])]),chrome.primaryCta?.href,...chrome.footer.groups.flatMap(g=>g.links.map(x=>x.href)),...chrome.footer.legalLinks.map(x=>x.href)];
   for(const path of all)if(path?.startsWith('/'))assert.ok(paths.has(path),'Broken demo route '+path);
@@ -92,7 +92,7 @@ test('no invented active offer, protected source or lead submission', () => {
   assert.ok(!existsSync(join(root,'src/pages/api/leads.ts')));
   for(const master of Object.values(masters))if(master.type==='protected')assert.equal(master.publicationApproved,false);
   for(const p of pages){
-    if(p.hero.visual.kind==='image')assert.equal(p.hero.visual.image.src,'/images/pages/hero-demo.svg');
+    if(p.hero.visual.kind==='image')assert.ok(existsSync(join(root,'public',p.hero.visual.image.src)));
     assert.ok(resolveSections(p,masters,pages,[],shared).every(s=>s.type!=='global'||s.master.type!=='protected'));
   }
 });
@@ -123,16 +123,17 @@ test('commercial sales-copy authoring contract is shipped and separate from tone
 });
 
 test('native shared source reuses one JSON on two pages, local hide is independent',()=>{
-  const h=resolveSections(home,masters,pages,[],shared),s=resolveSections(service,masters,pages,[],shared);
-  const a=h.find(x=>x.type==='content'&&x.section.id==='felles-eksempel');
-  const b=s.find(x=>x.type==='content'&&x.section.id==='felles-eksempel');
+  const workflow=pages.find(p=>p.slug==='slik-fungerer-det');
+  const h=resolveSections(home,masters,pages,[],shared),s=resolveSections(workflow,masters,pages,[],shared);
+  const a=h.find(x=>x.type==='content'&&x.section.id==='h05');
+  const b=s.find(x=>x.type==='content'&&x.section.id==='h05');
   assert.deepEqual(a?.section,b?.section);
-  assert.equal(a.section.body.length,3);
-  assert.equal(a.section.items.length,3);
-  assert.equal(a.section.layout,'three-columns');
-  const hidden={...service,sections:service.sections.map(x=>x._block==='sharedContent'?{...x,visibility:'hidden'}:x)};
-  assert.ok(!resolveSections(hidden,masters,pages,[],shared).some(x=>x.type==='content'&&x.section.id==='felles-eksempel'));
-  assert.ok(resolveSections(home,masters,pages,[],shared).some(x=>x.type==='content'&&x.section.id==='felles-eksempel'));
+  assert.equal(a.section.body.length,1);
+  assert.equal(a.section.items.length,5);
+  assert.equal(a.section.view,'steps');
+  const hidden={...workflow,sections:workflow.sections.map(x=>x._block==='sharedContent'?{...x,visibility:'hidden'}:x)};
+  assert.ok(!resolveSections(hidden,masters,pages,[],shared).some(x=>x.type==='content'&&x.section.id==='h05'));
+  assert.ok(resolveSections(home,masters,pages,[],shared).some(x=>x.type==='content'&&x.section.id==='h05'));
 });
 test('invalid, duplicate and colliding shared sources fail before publication',()=>{
   const source=json('src/content/global-content/felles-eksempel.json');
@@ -141,9 +142,9 @@ test('invalid, duplicate and colliding shared sources fail before publication',(
   assert.throws(()=>validateSharedContentEntries({'x.json':{...source,id:'x'},'y.json':{...source,id:'y'}}),/Duplicate shared content identity/);
   const missing={...home,sections:[...home.sections,{_block:'sharedContent',entry:'does-not-exist'}]};
   assert.throws(()=>resolveSections(missing,masters,pages,[],shared),/Missing shared source/);
-  const twice={...home,sections:[...home.sections,{_block:'sharedContent',entry:'felles-eksempel',visibility:'hidden'}]};
+  const twice={...home,sections:[...home.sections,{_block:'sharedContent',entry:'h05',visibility:'hidden'}]};
   assert.throws(()=>resolveSections(twice,masters,pages,[],shared),/Duplicate shared placement/);
-  const collision={...home,sections:[...home.sections,{_block:'content',id:'felles-eksempel',heading:'Collision',body:[]}]};
+  const collision={...home,sections:[...home.sections,{_block:'content',id:'h05',heading:'Collision',body:[]}]};
   assert.throws(()=>resolveSections(collision,masters,pages,[],shared),/Duplicate rendered anchor/);
 });
 test('featured Hero proof cannot bypass shared approval, named permission or evidence',()=>{
@@ -230,8 +231,8 @@ test('Cloudflare Git preview foundation leaves indexing to provider controls',()
  assert.match(instructions,/not access control/);
  assert.match(agents,/DISCOVER → REUSE → PROVISION ONCE/);
  assert.match(agents,/never add parallel Pages/i);
- assert.match(target,/Status:\*\* UNVERIFIED/);
- assert.match(target,/Primary preview URL: UNKNOWN/);
+ assert.match(target,/preview alias v2/);
+ assert.ok(target.includes('https://v2-seotool-no.anel.workers.dev/'));
  assert.doesNotMatch(agents,/configure \*\*Cloudflare Pages Git integration\*\* for automatic/);
  const headerCss=read('src/styles/header-navigation.css');
  assert.match(headerCss,/\.site-shell \.site-header\.site-header--sticky\s*\{\s*position:\s*sticky;\s*top:\s*0;/);

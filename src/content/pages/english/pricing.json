@@ -1,0 +1,21 @@
+{
+  "slug": "en/pricing",
+  "kind": "utility",
+  "seo": {
+    "title": "Free and paid packages | SeoTool",
+    "description": "The free package includes 100 credits and is available in Norway. Choose a larger package if you need more credits."
+  },
+  "hero": {
+    "title": "Free and paid packages",
+    "support": "The free package includes 100 credits and is available in Norway. Choose a larger package if you need more credits.",
+    "layout": "centered-none",
+    "visual": {
+      "kind": "none"
+    }
+  },
+  "listing": {
+    "visible": false
+  },
+  "sections": [],
+  "faq": []
+}

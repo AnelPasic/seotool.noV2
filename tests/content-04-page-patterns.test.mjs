@@ -41,9 +41,9 @@ test('CONTENT-04: article has useful authored sections and contextual links with
  assert.ok(article.listing?.title&&article.listing.summary);
  assert.equal(article.sections.some(s=>s._block!=='content'),false);
  const hrefs=local.flatMap(s=>s.links??[]).map(l=>l.href);
- assert.ok(hrefs.includes('/tjeneste/'));
+ assert.ok(hrefs.includes('/seo/'));
  assert.ok(hrefs.includes('/kontakt/'));
- const slugs=[home.slug,service.slug,article.slug,'priser','kontakt','om'];
+ const slugs=[home.slug,service.slug,article.slug,'seo','priser','kontakt','om'];
  for(const href of hrefs)assert.ok(slugs.includes(href.replace(/^\//,'').replace(/\/$/,'')),href);
  assert.ok(resolveSections(article,masters,[home,service,article],[],shared).length>=3);
 });

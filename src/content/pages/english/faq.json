@@ -1,15 +1,23 @@
 {
-  "title": "Do your own SEO.",
-  "intro": "See which pages have changed since your last crawl, spot broken links and decide what to fix first.",
-  "action": "Explore demo",
-  "contact": "Contact us",
-  "how": "How it works",
-  "faq": "FAQ",
-  "heading": "What changed?",
-  "description": "Select a page to compare the two most recent crawls.",
-  "question": "Have a question?",
-  "contactCopy": "Tell us what you’d like to find out about your website.",
-  "items": [
+  "slug": "en/faq",
+  "kind": "utility",
+  "seo": {
+    "title": "Frequently asked questions | SeoTool",
+    "description": "About SeoTool, site crawls and credits"
+  },
+  "hero": {
+    "title": "Frequently asked questions",
+    "support": "About SeoTool, site crawls and credits",
+    "layout": "centered-none",
+    "visual": {
+      "kind": "none"
+    }
+  },
+  "listing": {
+    "visible": false
+  },
+  "sections": [],
+  "faq": [
     {
       "question": "What is a crawl?",
       "answer": "SeoTool follows internal links and saves a snapshot of the pages it finds. You can then see what changed between crawls."
@@ -30,11 +38,5 @@
       "question": "How do I compare packages?",
       "answer": "Compare the total cost and the price per 100 credits. Of the paid packages, the 1,000-credit package has the lowest price per credit."
     }
-  ],
-  "pricing": "Pricing",
-  "priceTitle": "Choose how many credits you need",
-  "priceIntro": "Compare packages and see how much you pay per 100 credits.",
-  "faqTitle": "Frequently asked questions",
-  "faqIntro": "About SeoTool, site crawls and credits",
-  "guideIntro": "Go from a list of URLs to a specific fix."
+  ]
 }

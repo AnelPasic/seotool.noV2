@@ -1,559 +1,215 @@
 ---
 import "@fontsource-variable/geist";
+import "../styles/seo-components.css";
 import "../styles/landing.css";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Globe,
-  Sun,
-  Moon,
-  Menu,
-  Plus,
-  ChevronDown,
-  Check,
-  ArrowUp,
-  ScanLine,
-  Clock3,
-  ListChecks,
-  TrendingUp,
-} from "@lucide/astro";
-import { chrome } from "../lib/load-site";
+import { ArrowRight, ArrowUpRight, ChevronDown } from "@lucide/astro";
+import { chrome, pages, masters, sharedContent } from "../lib/load-site";
+import { resolveSections, publicPath, type BuilderPage } from "../page-builder";
 import SiteChromeSearchHead from "./SiteChromeSearchHead.astro";
-import SiteChromeSearch from "./SiteChromeSearch.astro";
-import nb from "../content/landing/nb.json";
-import english from "../content/landing/en.json";
+import SeoNavigation from "./SeoNavigation.astro";
+import SeoSection from "./SeoSection.astro";
+import CreditCards from "./CreditCards.astro";
+import SeoContact from "./SeoContact.astro";
+import PageList from "./PageList.astro";
+import EditorialText from "./EditorialText.astro";
+import MediaVideo from "./MediaVideo.astro";
+import TimelineSection from "./TimelineSection.astro";
+import DataComparison from "./DataComparison.astro";
 import intake from "../../lead-intake/frontend-config.mjs";
-import contract from "../../lead-intake/site.config.json";
-
-import routes from "../lib/seo-routes.json";
-type Page = keyof typeof routes.nb;
 interface Props {
-  page?: Page;
+  page: BuilderPage;
   gallery?: boolean;
-  lang: "nb" | "en";
 }
-const { lang, page = "home", gallery = false } = Astro.props;
-const en = lang === "en";
-const t = en ? english : nb;
-const links = routes[lang];
-const path = links[page];
-const nav = [
-  ["demo", "Demo"],
-  ["guide", t.how],
-  ["pricing", t.pricing],
-  ["faq", t.faq],
-  ["contact", t.contact],
-] as const;
-const titles = {
-  home: t.title,
-  demo: t.heading,
-  guide: t.how,
-  pricing: t.priceTitle,
-  faq: t.faqTitle,
-  contact: t.question,
-};
-const descriptions = {
-  home: t.intro,
-  demo: t.description,
-  guide: t.guideIntro,
-  pricing: t.priceIntro,
-  faq: t.faqIntro,
-  contact: t.contactCopy,
-};
-const words = t.title.trim().split(/\s+/);
-const accent = words.pop();
-const FaqHeading = page === "faq" ? "h1" : "h2";
-const plans = [
-  { credits: 100, price: 0 },
-  { credits: 1000, price: 100 },
-  { credits: 3500, price: 490 },
-  { credits: 12000, price: 1490 },
-];
-const number = (value: number, digits = 0) =>
-  value.toLocaleString(en ? "en-GB" : "nb-NO", {
-    minimumFractionDigits: digits,
-    maximumFractionDigits: digits,
-  });
-const money = (value: number, digits = 0) =>
-  en ? "NOK " + number(value, digits) : number(value, digits) + " kr";
-const steps = [
-  [
-    ScanLine,
-    en ? "Crawl your site" : "Gå gjennom nettstedet",
-    en
-      ? "Follow internal links to see which pages respond and which return errors."
-      : "Følg interne lenker og se hvilke sider som svarer, og hvilke som gir feil.",
-  ],
-  [
-    Clock3,
-    en ? "Compare snapshots" : "Sammenlign to datoer",
-    en
-      ? "Check what changed after your last update."
-      : "Sjekk hva som endret seg da du publiserte sist.",
-  ],
-  [
-    ListChecks,
-    en ? "Choose your next fix" : "Velg hva du vil rette",
-    en
-      ? "Start with broken links on the paths your visitors use most."
-      : "Start med brutte lenker på sidene kundene bruker mest.",
-  ],
-] as const;
-const changes = [
-  [
-    "/bestilling",
-    "200 → 404",
-    en ? "Broken link" : "Brutt lenke",
-    en
-      ? "The booking page is missing. Restore the page or update the links pointing to it."
-      : "Bestillingssiden er borte. Gjenopprett siden eller oppdater lenkene som peker til den.",
-  ],
-  [
-    "/kurs",
-    "301 → 200",
-    en ? "Redirect removed" : "Videresending fjernet",
-    en
-      ? "The course page now opens directly. Check that it displays the correct content."
-      : "Kurssiden åpnes nå direkte. Sjekk at den viser riktig innhold.",
-  ],
-  [
-    "/kurs/nybegynner",
-    "— → 200",
-    en ? "New page" : "Ny side",
-    en
-      ? "The new course was found for the first time. Check the title and links."
-      : "Det nye kurset ble funnet for første gang. Sjekk sidetittelen og lenkene.",
-  ],
-];
-const rules = contract.forms.contact.fields;
-const SectionHeading = gallery ? "h2" : "h1";
-const enabled =
-  !gallery &&
+const { page, gallery = false } = Astro.props;
+const { slug, hero, seo } = page;
+const en = slug === "en" || slug.startsWith("en/");
+const home = slug === "home" || slug === "en";
+const legal = ["personvern", "brukervilkar"].includes(slug);
+const ignore = gallery || seo.noindex;
+const sections = resolveSections(page, masters, pages, [], sharedContent);
+const words = hero.title.split(/\s+/);
+const pricing =
+  masters.pricing.type === "protected" && masters.pricing.publicationApproved;
+const contact =
+  masters.contact.type === "protected" &&
+  masters.contact.publicationApproved &&
   intake.PUBLIC_LEADS_ENABLED === "true" &&
   intake.PRIVACY_APPROVED === "true";
+const { footer } = chrome;
+const faq = masters.faq.type === "faq" ? masters.faq : undefined;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={en ? "en" : "nb"}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>{gallery ? "Designsystem" : titles[page]} | SeoTool</title>
-    <meta name="description" content={descriptions[page]} />
+    <title>{gallery?"Designsystem | SeoTool":seo.title}</title>
+    <meta name="description" content={seo.description} />
     <link rel="icon" href="/icon.svg" />
-    {gallery ? (
+    {ignore ? (
       <meta name="robots" content="noindex,nofollow" />
     ) : (
-      <>
-        <link rel="canonical" href={"https://seotool.no" + path} />
-        <link
-          rel="alternate"
-          hreflang="nb"
-          href={"https://seotool.no" + routes.nb[page]}
-        />
-        <link
-          rel="alternate"
-          hreflang="en"
-          href={"https://seotool.no" + routes.en[page]}
-        />
-      </>
+      <link rel="canonical" href={"https://seotool.no" + publicPath(slug)} />
     )}
     <SiteChromeSearchHead config={chrome} />
-    <script is:inline>
-      try {
-        document.documentElement.classList.toggle(
-          "light",
-          localStorage.getItem("seo-theme") === "light",
-        );
-      } catch {}
-    </script>
   </head>
-  <body id="top">
+  <body id="top" class:list={{ legal }}>
     <a class="skip" href="#main">
-      {en ? "Skip to content" : "Hopp til innhold"}
+      {en ? "Skip to content" : chrome.skipLabel}
     </a>
-    {gallery ? (
+    {gallery && (
       <a class="announcement" href="/design-system/">
         Tilbake til designsystemet
       </a>
-    ) : (
-      <a class="announcement" href={links.demo}>
-        <b>Demo</b>
-        {en
-          ? "See what changed since the last crawl"
-          : "Se hva som har endret seg siden sist"}
-        <ArrowRight size={14} />
-      </a>
     )}
-    <header>
-      <a class="pill brand" href={links.home}>
-        <img src="/logo.svg" alt="SeoTool" width="102" height="25" />
-      </a>
-      <nav class="pill" id="nav" aria-label={en ? "Main" : "Hovedmeny"}>
-        {nav.map(([id, label]) => (
-          <a href={links[id]} aria-current={page === id ? "page" : undefined}>
-            <span>
-              {label}
-              <svg
-                class="underline"
-                viewBox="0 0 64 8"
-                fill="none"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M2 5C16 2 40 2 61 4M13 7C28 5 44 5 53 6"
-                  pathLength="1"
-                />
-              </svg>
-            </span>
-            <svg
-              class="click-pop"
-              viewBox="0 0 32 32"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path d="M7 12 8 4" />
-              <path d="m17 16 6-6" />
-              <path d="m21 25 8-.5" />
-            </svg>
-          </a>
-        ))}
-      </nav>
-      <div class="pill tools">
-        {chrome.headerOptions.showSearch && chrome.search && (
-          <SiteChromeSearch
-            placement="desktop"
-            search={{ ...chrome.search, label: en ? "Search" : "Søk" }}
-          />
-        )}
-        <button
-          id="theme"
-          aria-label={en ? "Light mode" : "Lys modus"}
-          aria-pressed="false"
-        >
-          <Sun size={18} />
-          <Moon size={18} />
-        </button>
-        <a
-          class="language"
-          href={routes[en ? "nb" : "en"][page]}
-          aria-label={en ? "Norsk" : "English"}
-        >
-          <Globe size={16} />
-          {en ? "NO" : "EN"}
-        </a>
-        <button
-          id="menu"
-          aria-label={en ? "Menu" : "Meny"}
-          aria-controls="nav"
-          aria-expanded="false"
-        >
-          <Menu size={20} />
-        </button>
-      </div>
-    </header>
+    <SeoNavigation en={en} />
     <main
       id="main"
-      data-pagefind-body={gallery ? undefined : ""}
-      data-pagefind-ignore={gallery ? "all" : undefined}
+      data-pagefind-body={ignore ? undefined : ""}
+      data-pagefind-ignore={ignore ? "all" : undefined}
     >
-      {page === "home" && (
-        <div class="hero-field">
-          <section class="hero">
-            <div class="intro">
-              <h1>
-                {words.map((word, i) => (
-                  <span style={{ "--delay": 0.05 + i * 0.08 + "s" }}>
+      <div class="hero-field">
+        <section class="hero" id="h01">
+          <div class="intro">
+            {hero.eyebrow && <div class="eyebrow">{hero.eyebrow.replaceAll(" | ", " · ")}</div>}
+            <h1>
+              {words.map((word, i) => (
+                <>
+                  <span
+                    style={{ "--delay": 0.05 + Math.min(i, 6) * 0.08 + "s" }}
+                  >
                     {word}
-                    {"\u00a0"}
-                  </span>
-                ))}
-                <em style={{ "--delay": 0.05 + words.length * 0.08 + "s" }}>
-                  {accent}
-                </em>
-              </h1>
-              <p>{t.intro}</p>
+                  </span>{" "}
+                </>
+              ))}
+              {hero.accent && (
+                <>
+                  <br />
+                  <em style={{ "--delay": ".37s" }}>{hero.accent}</em>
+                </>
+              )}
+            </h1>
+            <EditorialText text={hero.support} />
+            {(hero.primaryCta || hero.secondaryCta) && (
               <div class="actions">
-                <a class="primary" href={links.demo}>
-                  {t.action}
-                  <ArrowRight />
-                </a>
-                <a class="soft" href={links.contact}>
-                  {t.contact}
-                  <ArrowUpRight size={20} />
-                </a>
+                {hero.primaryCta && (
+                  <a class="primary" href={hero.primaryCta.href}>
+                    {hero.primaryCta.label}
+                    <ArrowRight size={20} />
+                  </a>
+                )}
+                {hero.secondaryCta && (
+                  <a class="soft" href={hero.secondaryCta.href}>
+                    {hero.secondaryCta.label}
+                    <ArrowUpRight size={18} />
+                  </a>
+                )}
               </div>
-            </div>
-            <div
-              class="dashboard"
-              aria-label={en ? "Example data" : "Eksempeldata"}
+            )}
+          </div>
+          {hero.visual.kind === "image" && (
+            <img
+              class="hero-image"
+              src={hero.visual.image.src}
+              alt={hero.visual.image.alt}
+            />
+          )}
+          {hero.visual.kind === "video" && (
+            <MediaVideo video={hero.visual.video} />
+          )}
+        </section>
+      </div>
+      {sections.map((row) => {
+        if (row.type === "content")
+          return <SeoSection section={row.section} en={en} />;
+        if (row.type === "global" && row.master.type === "content")
+          return (
+            <SeoSection
+              section={{ ...row.master, id: row.section.id }}
+              en={en}
+            />
+          );
+        if (row.type === "timeline")
+          return <TimelineSection section={row.section} />;
+        if (row.type === "dataComparison")
+          return <DataComparison section={row.section} />;
+        if (row.type === "pageList" && row.items.length)
+          return (
+            <PageList
+              id={row.section.id}
+              heading={row.section.heading}
+              items={row.items}
+              layout={row.section.pageList.layout}
+              columns={row.section.pageList.columns}
+            />
+          );
+        if (row.type === "faq" && row.items.length)
+          return (
+            <section
+              class="faq"
+              id={row.section.id}
+              data-section={home ? "h10" : undefined}
             >
-              <div class="bar">
-                <span>
-                  <Globe size={16} />
-                  eksempel.no
-                </span>
-                <small>{en ? "Sample data" : "Eksempeldata"}</small>
-              </div>
-              <div class="plot">
-                <div class="bar">
-                  <span>{en ? "Pages found" : "Sider funnet"}</span>
-                  <div class="period">
-                    <button
-                      aria-label={en ? "7 days" : "7 dager"}
-                      data-period="7"
-                      aria-pressed="false"
-                    >
-                      7 {en ? "days" : "d"}
-                    </button>
-                    <button
-                      aria-label={en ? "30 days" : "30 dager"}
-                      data-period="30"
-                      aria-pressed="true"
-                    >
-                      30 {en ? "days" : "d"}
-                    </button>
-                  </div>
-                </div>
-                <div class="metric">
-                  1 284{" "}
-                  <small>
-                    <TrendingUp size={16} />
-                    <span id="delta">+18,9 %</span>
-                  </small>
-                </div>
-                <svg
-                  id="chart"
-                  viewBox="0 0 440 180"
-                  preserveAspectRatio="none"
-                  role="img"
-                  aria-label={
-                    en ? "Pages found over time" : "Sider funnet over tid"
-                  }
-                >
-                  <defs>
-                    <linearGradient id="fade" x2="0" y2="1">
-                      <stop stop-color="currentColor" stop-opacity=".32" />
-                      <stop
-                        offset="1"
-                        stop-color="currentColor"
-                        stop-opacity="0"
-                      />
-                    </linearGradient>
-                  </defs>
-                  {[20, 65, 110, 155].map((y) => (
-                    <path
-                      d={"M0 " + y + "h440"}
-                      stroke="var(--border)"
-                      stroke-dasharray="4 4"
-                    />
-                  ))}
-                  <path id="area" fill="url(#fade)" />
-                  <path
-                    id="line"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.6"
-                    stroke-linejoin="round"
-                    vector-effect="non-scaling-stroke"
-                  />
-                </svg>
-                <input
-                  type="range"
-                  id="cursor"
-                  min="0"
-                  max="29"
-                  value="29"
-                  aria-label={en ? "Select date" : "Velg dato"}
-                />
-                <output for="cursor" hidden></output>
-                <div class="dates"></div>
-              </div>
-              <div class="stats">
-                {[
-                  [en ? "New" : "Nye", "32"],
-                  [en ? "Changed" : "Endret", "18"],
-                  [en ? "Missing" : "Mangler", "3"],
-                ].map(([label, num]) => (
-                  <div>
-                    {label}
-                    <strong data-total={num}>{num}</strong>
-                  </div>
+              <h2 id={home ? "h10" : undefined}>{en ? "Frequently asked questions" : faq?.heading}</h2>
+              {!en && faq?.intro && <p>{faq.intro}</p>}
+              <div class="accordion">
+                {row.items.map((item: { question: string; answer: string }) => (
+                  <details name="faq">
+                    <summary>
+                      {item.question}
+                      <ChevronDown size={20} />
+                    </summary>
+                    <EditorialText text={item.answer} />
+                  </details>
                 ))}
               </div>
-            </div>
-          </section>
-        </div>
-      )}
-      {(gallery || page === "demo") && (
-        <section id="demo">
-          <SectionHeading>{t.heading}</SectionHeading>
-          <p>{t.description}</p>
-          <div class="report">
-            <div class="bar">
-              <span>eksempel.no</span>29.11 → 30.11
-            </div>
-            {changes.map(([url, status, label, body], i) => (
-              <details name="changes" open={i === 0}>
-                <summary>
-                  <strong>{url}</strong>
-                  <code>{status}</code>
-                  <span>{label}</span>
-                  <Plus size={18} />
-                </summary>
-                <p>{body}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-      )}
-      {(gallery || page === "guide") && (
-        <section id="guide">
-          <SectionHeading>{t.how}</SectionHeading>
-          <p>{t.guideIntro}</p>
-          <ol>
-            {steps.map(([Icon, title, body]) => (
-              <li>
-                <Icon size={27} />
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </li>
-            ))}
-          </ol>
-          <a class="primary next" href={links.demo}>
-            {t.action}
-            <ArrowRight />
-          </a>
-        </section>
-      )}
-      {(gallery || page === "pricing") && (
+            </section>
+          );
+      })}
+      {(gallery || (pricing && ["priser", "en/pricing"].includes(slug))) && (
         <section id="pricing">
-          <div class="page-intro">
-            <span>{t.pricing}</span>
-            <SectionHeading>{t.priceTitle}</SectionHeading>
-            <p>{t.priceIntro}</p>
-          </div>
-          <div class="plans">
-            {plans.map((plan, i) => (
-              <article class:list={["plan", { featured: i === 1 }]}>
-                {i === 1 && (
-                  <b>{en ? "LOWEST UNIT PRICE" : "LAVEST ENHETSPRIS"}</b>
-                )}
-                <h2>{number(plan.credits)} credits</h2>
-                <div class="price">
-                  {plan.price ? money(plan.price) : en ? "Free" : "Gratis"}
-                </div>
-                <ul>
-                  <li>
-                    <Check size={18} />
-                    {plan.price
-                      ? money((plan.price * 100) / plan.credits, 2) +
-                        " per 100 credits"
-                      : en
-                        ? "Norway only"
-                        : "Kun i Norge"}
-                  </li>
-                </ul>
-                <a class="primary" href="https://app.seotool.no">
-                  {en ? "Open SeoTool" : "Åpne SeoTool"}
-                  <ArrowRight size={20} />
-                </a>
-              </article>
-            ))}
-          </div>
+          <CreditCards en={en} />
         </section>
       )}
-      {(page === "faq" || page === "pricing" || page === "home") && (
-        <section id="faq">
-          <FaqHeading>{t.faqTitle}</FaqHeading>
-          <p>{t.faqIntro}</p>
-          <div class="accordion">
-            {t.items.map((item) => (
-              <details name="faq">
-                <summary>
-                  {item.question}
-                  <ChevronDown size={20} />
-                </summary>
-                <p>{item.answer}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-      )}
-      {(gallery || page === "contact") && (
+      {(gallery || (contact && ["kontakt", "en/contact"].includes(slug))) && (
         <section class="split" id="contact">
-          <div>
-            <SectionHeading>{t.question}</SectionHeading>
-            <p>{t.contactCopy}</p>
-          </div>
-          <form
-            method="post"
-            action="/api/leads"
-            data-enabled={String(enabled)}
-          >
-            <label>
-              {en ? "Name" : "Navn"}
-              <input
-                name="name"
-                autocomplete="name"
-                maxlength={rules.name.max}
-              />
-            </label>
-            <label>
-              {en ? "Email" : "E-post"} *
-              <input
-                name="email"
-                type="email"
-                autocomplete="email"
-                required
-                maxlength="254"
-              />
-            </label>
-            <label>
-              {en ? "Message" : "Melding"} *
-              <textarea
-                name="message"
-                rows="4"
-                required
-                maxlength={rules.message.max}
-              ></textarea>
-            </label>
-            <input
-              hidden
-              name="website_confirmation"
-              tabindex="-1"
-              autocomplete="off"
-            />
-            <a href="https://seotool.no/personvern/">
-              {en ? "Privacy policy (Norwegian)" : "Personvern"}
-            </a>
-            <button type="submit" class="primary" disabled>
-              {en ? "Send message" : "Send melding"}
-              <ArrowRight size={20} />
-            </button>
-            <p role="status" data-lead-status>
-              {!enabled &&
-                (en
-                  ? "Preview only. Sending is disabled."
-                  : "Forhåndsvisning. Innsending er slått av.")}
-            </p>
-          </form>
+          <SeoContact enabled={contact && !gallery} en={en} />
         </section>
       )}
     </main>
     <footer>
-      <a class="brand" href={links.home}>
-        <img src="/logo.svg" width="102" height="25" alt="SeoTool" />
-      </a>
-      <a href="#top">
-        {en ? "Back to top" : "Til toppen"}
-        <ArrowUp size={16} />
-      </a>
+      <div class="footer-intro">
+        <a class="brand" href={en ? "/en/" : chrome.brand.homeHref}>
+          <img
+            src={chrome.footerLogoDark || chrome.logoDark || "/logo.svg"}
+            alt={chrome.brand.logoAlt || chrome.brand.name}
+            width="102"
+            height="25"
+          />
+        </a>
+        {!en && <p>{footer.about}</p>}
+      </div>
+      {footer.groups.map((group) => (
+        <div>
+          <strong>{group.heading}</strong>
+          {group.links.map((link) => (
+            <a href={link.href}>{link.label}</a>
+          ))}
+        </div>
+      ))}
+      <div>
+        <strong>{en ? "Legal" : "Juridisk"}</strong>
+        {footer.legalLinks.map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
+      </div>
+      <div class="fineprint">
+        © {footer.copyright}
+        {!en && footer.note && <span>{footer.note}</span>}
+      </div>
     </footer>
-    {chrome.headerOptions.showSearch && (
-      <pagefind-modal reset-on-close></pagefind-modal>
-    )}
+    {chrome.headerOptions.showSearch && <pagefind-modal reset-on-close />}
     <script src="../scripts/landing.ts"></script>
   </body>
 </html>

@@ -1,5 +1,5 @@
 ---
 import Landing from "../components/Landing.astro";
+import { getPage } from "../lib/load-site";
 ---
-
-<Landing lang="en" />
+<Landing page={getPage("en")} />

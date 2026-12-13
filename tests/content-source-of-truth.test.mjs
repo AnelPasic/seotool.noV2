@@ -47,8 +47,8 @@ test('CONTENT-01: real neutral Home, Tjeneste and Artikkel use local page owners
    assert.ok(Array.isArray(page.faq));
    assert.equal(builderPageSchema.safeParse(page).success,true,kind);
  }
- for(const page of [home,service])assert.ok(page.sections.some(s=>s._block==='sharedContent'&&s.entry==='felles-eksempel'));
- assert.ok(home.sections.some(s=>s._block==='global'&&s.element==='process'));
+ for(const page of [home,json('../src/content/pages/seo.json')])assert.ok(page.sections.some(s=>s._block==='sharedContent'&&s.entry==='h11'));
+ assert.ok(home.sections.some(s=>s._block==='sharedContent'&&s.entry==='h05'));
  assert.ok(home.sections.some(s=>s._block==='global'&&s.element==='faq'));
  assert.equal(article.sections.some(s=>s._block==='sharedContent'||s._block==='global'),false);
  for(const page of [home,service,article])assert.equal(Object.hasOwn(page,'globalMasters'),false);

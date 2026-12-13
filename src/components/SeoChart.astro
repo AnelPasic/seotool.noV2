@@ -1,0 +1,88 @@
+---
+import { Globe, TrendingUp } from "@lucide/astro";
+interface Props {
+  heading: string;
+  label: string;
+  sample?: string;
+  en: boolean;
+}
+const { heading, label, sample, en } = Astro.props;
+---
+
+<div class="chart-panel" aria-label={en ? "Example data" : "Eksempeldata"}>
+  <div class="bar">
+    <span>
+      <Globe size={16} />
+      {heading}
+    </span>
+    <small>{sample || (en ? "Sample data" : "Eksempeldata")}</small>
+  </div>
+  <div class="plot">
+    <div class="bar">
+      <span>{label}</span>
+      <div class="period">
+        <button
+          aria-label={en ? "7 days" : "7 dager"}
+          data-period="7"
+          aria-pressed="false"
+        >
+          7 {en ? "days" : "d"}
+        </button>
+        <button
+          aria-label={en ? "30 days" : "30 dager"}
+          data-period="30"
+          aria-pressed="true"
+        >
+          30 {en ? "days" : "d"}
+        </button>
+      </div>
+    </div>
+    <div class="metric">
+      1 284{" "}
+      <small>
+        <TrendingUp size={16} />
+        <span id="delta">+18,9 %</span>
+      </small>
+    </div>
+    <svg
+      id="chart"
+      viewBox="0 0 440 180"
+      preserveAspectRatio="none"
+      role="img"
+      aria-label={label}
+    >
+      <defs>
+        <linearGradient id="fade" x2="0" y2="1">
+          <stop stop-color="currentColor" stop-opacity=".32" />
+          <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      {[20, 65, 110, 155].map((y) => (
+        <path
+          d={"M0 " + y + "h440"}
+          stroke="var(--border)"
+          stroke-dasharray="4 4"
+        />
+      ))}
+      <path id="area" fill="url(#fade)" />
+      <path
+        id="line"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.6"
+        stroke-linejoin="round"
+        vector-effect="non-scaling-stroke"
+      />
+    </svg>
+    <input
+      type="range"
+      id="cursor"
+      min="0"
+      max="29"
+      value="29"
+      aria-label={en ? "Select date" : "Velg dato"}
+    />
+    <output for="cursor" hidden></output>
+    <div class="dates"></div>
+  </div>
+</div>

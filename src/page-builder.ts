@@ -81,10 +81,15 @@ const optionalInternalHref=z.preprocess(
  value=>typeof value==='string'&&value.trim()===''?undefined:value,
  internalHref.optional(),
 );
-const contentItem=z.object({...cardDecorationFields,descriptionDisplay:cardDescriptionDisplaySchema,image:cardImageSchema,video:cardVideoSchema,title:text,headline:z.preprocess(value=>typeof value==='string'&&value.trim()===''?undefined:value,text.optional()),text:z.string().default(''),href:optionalInternalHref,label:z.string().optional(),surface,boxVariant:boxVariantSchema,buttonStyle:buttonStyleSchema}).strict();
+const contentItem=z.object({...cardDecorationFields,
+ visibility:visibility.optional(),
+ graphic:z.enum(['none','scan','trend','bars','sources','map']).optional(),
+descriptionDisplay:cardDescriptionDisplaySchema,image:cardImageSchema,video:cardVideoSchema,title:text,headline:z.preprocess(value=>typeof value==='string'&&value.trim()===''?undefined:value,text.optional()),text:z.string().default(''),href:optionalInternalHref,label:z.string().optional(),surface,boxVariant:boxVariantSchema,buttonStyle:buttonStyleSchema}).strict();
 const contentLink=z.object({label:text,href:internalHref}).strict();
 /** Same authored fields for local and global ordinary content; not commercial masters. */
-export const ordinaryFields={eyebrow:z.string().optional(),heading:text,body:bodySchema,headingAlign:headingAlignSchema,sectionWidth:sectionWidthSchema,layout,surface,buttonStyle:buttonStyleSchema,boxButtonStyle:buttonStyleSchema,presentation:z.enum(['content','cta']).optional(),items:z.array(contentItem).optional(),afterCards:z.array(z.string()).optional(),links:z.array(contentLink).optional()};
+export const ordinaryFields={
+ view:z.enum(['standard','dashboard','bento','steps','compare','trends','report']).optional(),
+ eyebrow:z.string().optional(),heading:text,body:bodySchema,headingAlign:headingAlignSchema,sectionWidth:sectionWidthSchema,layout,surface,buttonStyle:buttonStyleSchema,boxButtonStyle:buttonStyleSchema,presentation:z.enum(['content','cta']).optional(),items:z.array(contentItem).optional(),afterCards:z.array(z.string()).optional(),links:z.array(contentLink).optional()};
 const reserved=new Set(['behov','regneeksempel','sjekk','priser','resultater','mekanisme','passer','sporsmal','skjema','main','mobile-menu','site-menu','order-package','website','email','message']);
 const isReserved=(id:string)=>reserved.has(id)||/^(?:calc-|scenario-|package-home-|term-|header-(?:desktop|mobile)-submenu-)/.test(id);
 export const sharedContentSchema = z.preprocess(projectCmsLinks, z.object({_block:z.literal('content'),uid:z.string().uuid(),id:anchor,name:text,...ordinaryFields}).strict().superRefine((value,ctx)=>{
@@ -118,7 +123,7 @@ const heroImage = z.object({
   src: z.string().regex(/^\/images\/pages\/[a-zA-Z0-9_./-]+\.(?:svg|png|webp|jpe?g|avif)$/),
   alt: z.string(), kind: z.enum(['photo','illustration']).optional(), positionX: z.number().min(0).max(100).default(50), positionY: z.number().min(0).max(100).default(50),
 }).strict();
-const cta = z.object({ label: text, href: internalHref }).strict();
+const cta = z.object({ label: text, href: z.union([internalHref,z.string().regex(/^https:\/\/app\.seotool\.no\/?$/),z.literal('mailto:kontakt@seotool.no')]) }).strict();
 // None may retain a previously authored image under Pages CMS content.merge=true.
 export const heroVisualSchema = heroVisualWithVideo(heroImage);
 export const builderPageSchema = z.preprocess(projectCmsLinks, z.object({
@@ -128,6 +133,7 @@ export const builderPageSchema = z.preprocess(projectCmsLinks, z.object({
   hero: z.object({
     surface: surfaceSchema.optional(),
     layout: heroLayoutChoiceSchema,
+    accent:z.string().optional(),
     family: z.enum(['pricing','assessment','glossary','error']).optional(),
     eyebrow: z.string().optional(), title: text, support: text,
     highlights:z.array(z.string().trim().min(1).max(110)).max(4).optional(),
@@ -158,7 +164,7 @@ export type BuilderPage = z.infer<typeof builderPageSchema>;
 export type Section = z.infer<typeof sectionSchema>;
 
 export type GlobalMaster =
-  | { type: 'faq'; items: readonly z.infer<typeof faqItemSchema>[] }
+  | { type: 'faq'; heading?:string;intro?:string; items: readonly z.infer<typeof faqItemSchema>[] }
   | ({ type: 'content'; heading: string; body: string | string[] } & Partial<Pick<SharedContent,'eyebrow'|'headingAlign'|'layout'|'surface'|'buttonStyle'|'boxButtonStyle'|'presentation'|'items'|'afterCards'|'links'>>)
   | { type: 'protected'; renderKey: string; publicationApproved: boolean };
 export type GlobalMasters = Readonly<Record<string, GlobalMaster>>;
@@ -257,7 +263,7 @@ export function resolveSections(page:BuilderPage,masters:GlobalMasters,pages:rea
   if(master.type==='faq'){hasGlobalFaq=true;return {type:'faq' as const,section,items:combineFaq(master.items,page.faq)};}
   return {type:'global' as const,section,master};
  });
- if(!hasGlobalFaq&&page.faq.length){
+ if(!hasGlobalFaq&&page.faq.length&&!page.sections.some(s=>s._block==='global'&&s.element==='faq')){
   if(ids.has('sporsmal'))throw new Error('FAQ anchor collision: sporsmal');
   content.push({type:'faq',section:{_block:'global',id:'sporsmal',element:'faq',visibility:'visible'},items:[...page.faq]} as any);
  }

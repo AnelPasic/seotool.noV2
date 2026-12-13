@@ -2,52 +2,69 @@ import { bindLeadForm } from "../../lead-intake/src/browser.mjs";
 
 const root = document.documentElement;
 const en = root.lang === "en";
-const theme = document.querySelector<HTMLButtonElement>("#theme")!;
-theme.ariaPressed = String(root.classList.contains("light"));
-theme.onclick = () => {
-  const light = root.classList.toggle("light");
-  theme.ariaPressed = String(light);
-  try {
-    localStorage.setItem("seo-theme", light ? "light" : "dark");
-  } catch {}
-};
-
 // Keep the click animation visible across full-document navigation.
 let pendingNavigation: number | undefined;
-document.querySelectorAll<HTMLAnchorElement>("nav a").forEach((link) => {
-  link.addEventListener("click", (event) => {
-    if (
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey ||
-      event.altKey ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
-    event.preventDefault();
-    clearTimeout(pendingNavigation);
-    link.classList.add("is-playing");
-    pendingNavigation = window.setTimeout(
-      () => location.assign(link.href),
-      280,
-    );
+document
+  .querySelectorAll<HTMLAnchorElement>("nav .nav-entry > a")
+  .forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches
+      )
+        return;
+      event.preventDefault();
+      clearTimeout(pendingNavigation);
+      link.classList.add("is-playing");
+      pendingNavigation = window.setTimeout(
+        () => location.assign(link.href),
+        280,
+      );
+    });
+    link.addEventListener("animationend", (event) => {
+      if (event.animationName === "menu-flash")
+        link.classList.remove("is-playing");
+    });
   });
-  link.addEventListener("animationend", (event) => {
-    if (event.animationName === "menu-flash")
-      link.classList.remove("is-playing");
-  });
-});
 const menu = document.querySelector<HTMLButtonElement>("#menu")!;
 const nav = document.querySelector("nav")!;
+const submenus = nav.querySelectorAll<HTMLButtonElement>(".open-sub");
+function setSubmenu(button: HTMLButtonElement, open: boolean) {
+  button.ariaExpanded = String(open);
+  document.getElementById(button.getAttribute("aria-controls")!)!.hidden =
+    !open;
+}
+submenus.forEach((button) => {
+  button.onclick = () => {
+    const expand = button.ariaExpanded !== "true";
+    submenus.forEach((b) => setSubmenu(b, b === button && expand));
+  };
+});
+nav.addEventListener("keydown", (event) => {
+  const open = Array.from(submenus).find((b) => b.ariaExpanded === "true");
+  if (event.key === "Escape" && open) {
+    event.stopPropagation();
+    setSubmenu(open, false);
+    open.focus();
+  }
+});
 function toggleMenu(open: boolean) {
+  if (!open) submenus.forEach((b) => setSubmenu(b, false));
   menu.ariaExpanded = String(open);
   nav.classList.toggle("open", open);
 }
 menu.onclick = () => toggleMenu(!nav.classList.contains("open"));
 document.addEventListener("click", (event) => {
-  if (!event.defaultPrevented && !menu.contains(event.target as Node))
+  if (
+    !event.defaultPrevented &&
+    !menu.contains(event.target as Node) &&
+    !nav.contains(event.target as Node)
+  )
     toggleMenu(false);
 });
 document.addEventListener("keydown", (event) => {
@@ -77,12 +94,6 @@ if (document.querySelector("#chart")) {
     tip.hidden = false;
   }
   function draw(days: number) {
-    document
-      .querySelectorAll<HTMLElement>("[data-total]")
-      .forEach((metric, index) => {
-        metric.textContent =
-          days === 7 ? ["12", "6", "1"][index] : metric.dataset.total!;
-      });
     const values = history.slice(-days);
     const points = values.map((value, i) => [
       (440 * i) / (days - 1),
@@ -165,18 +176,4 @@ if (
     if (!frame) frame = requestAnimationFrame(follow);
   };
   hero.onpointerleave = () => hero.classList.remove("tracking");
-}
-if (form) {
-  const credits = new URLSearchParams(location.search).get("credits");
-  const message = form.querySelector("textarea")!;
-  if (
-    credits &&
-    ["100", "1000", "3500", "12000"].includes(credits) &&
-    !message.value
-  ) {
-    const amount = Number(credits).toLocaleString(en ? "en-GB" : "nb-NO");
-    message.value = en
-      ? "I'd like to know more about the " + amount + " credit package."
-      : "Jeg vil gjerne vite mer om pakken med " + amount + " credits.";
-  }
 }

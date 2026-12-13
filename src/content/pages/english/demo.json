@@ -1,0 +1,45 @@
+{
+  "slug": "en/demo",
+  "kind": "utility",
+  "seo": {
+    "title": "What changed? | SeoTool",
+    "description": "Select a page to compare the two most recent crawls."
+  },
+  "hero": {
+    "title": "What changed?",
+    "support": "Select a page to compare the two most recent crawls.",
+    "layout": "centered-none",
+    "visual": {
+      "kind": "none"
+    }
+  },
+  "listing": {
+    "visible": false
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "view": "report",
+      "id": "changes",
+      "heading": "Example data",
+      "items": [
+        {
+          "title": "/booking",
+          "text": "The booking page is missing.",
+          "headline": "200 to 404"
+        },
+        {
+          "title": "/courses",
+          "text": "The page now opens directly.",
+          "headline": "301 to 200"
+        },
+        {
+          "title": "/courses/beginner",
+          "text": "A new page was found.",
+          "headline": "+ 200"
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

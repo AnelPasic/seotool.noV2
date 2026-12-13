@@ -1,29 +1,42 @@
 {
   "footer": {
-    "about": "Nøytralt eksempelinnhold for å teste MedonWebSystem. Ikke en offentlig kundeside.",
+    "about": "SeoTool hjelper deg forstå hva som er viktigst i SEO, gjøre mer selv og bruke eksperthjelp bare når kompetansen faktisk gir verdi.",
     "groups": [
       {
-        "heading": "Utforsk",
+        "heading": "SeoTool",
+        "headingHref": "/seo/",
         "links": [
           {
-            "label": "Tjeneste",
-            "href": "/tjeneste/"
+            "label": "Gjør det selv SEO",
+            "href": "/seo/"
           },
           {
-            "label": "Tilbud",
-            "href": "/priser/"
+            "label": "AI-synlighet",
+            "href": "/ai-synlighet/"
           },
           {
-            "label": "Innsikt",
-            "href": "/innsikt/artikkel/"
+            "label": "Slik fungerer det",
+            "href": "/slik-fungerer-det/"
+          },
+          {
+            "label": "Lokal synlighet",
+            "href": "/lokal-synlighet/"
           }
         ]
       },
       {
-        "heading": "Prosjekt",
+        "heading": "Ressurser",
         "links": [
           {
-            "label": "Om",
+            "label": "Innsikt",
+            "href": "/innsikt/"
+          },
+          {
+            "label": "Vanlige spørsmål",
+            "href": "/sporsmal/"
+          },
+          {
+            "label": "Om SeoTool",
             "href": "/om/"
           },
           {
@@ -31,10 +44,28 @@
             "href": "/kontakt/"
           }
         ]
+      },
+      {
+        "heading": "Konto",
+        "links": [
+          {
+            "label": "Logg inn",
+            "href": "https://app.seotool.no"
+          }
+        ]
       }
     ],
-    "copyright": "SEOtool",
-    "note": "Demonstrasjon. Ingen skjemaer eller kommersielle tilbud er aktive.",
-    "legalLinks": []
+    "copyright": "SeoTool",
+    "note": "Gjør det enkle selv. Spar eksperttimene til det som faktisk krever ekspertise.",
+    "legalLinks": [
+      {
+        "label": "Personvern",
+        "href": "/personvern/"
+      },
+      {
+        "label": "Brukervilkår",
+        "href": "/brukervilkar/"
+      }
+    ]
   }
 }

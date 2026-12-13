@@ -38,5 +38,5 @@ test('all native page editors and appearance place Avansert last with HeaderJS a
   assert.equal(entry.fields.filter(f=>f.name==='advanced').length,1,path);
   found.push(path);
  }}
- walk(cms.content);assert.equal(found.length,8);
+ walk(cms.content);assert.equal(found.length,12);
 });

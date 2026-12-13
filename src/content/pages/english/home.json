@@ -1,0 +1,76 @@
+{
+  "slug": "en",
+  "kind": "utility",
+  "seo": {
+    "title": "Do your own SEO. | SeoTool",
+    "description": "See which pages have changed since your last crawl, spot broken links and decide what to fix first."
+  },
+  "hero": {
+    "title": "Do your own SEO.",
+    "support": "See which pages have changed since your last crawl, spot broken links and decide what to fix first.",
+    "layout": "centered-none",
+    "visual": {
+      "kind": "none"
+    },
+    "accent": "Know what to do first.",
+    "primaryCta": {
+      "label": "Explore demo",
+      "href": "/en/demo/"
+    },
+    "secondaryCta": {
+      "label": "How it works",
+      "href": "/en/how-it-works/"
+    }
+  },
+  "listing": {
+    "visible": false
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "view": "dashboard",
+      "id": "overview",
+      "heading": "Organic visibility",
+      "eyebrow": "Sample data",
+      "body": [
+        "Google impressions"
+      ],
+      "items": [
+        {
+          "title": "Next action",
+          "text": "Give your service page a more specific title."
+        },
+        {
+          "title": "Do it yourself",
+          "text": "Update the page title in your CMS."
+        },
+        {
+          "title": "Delegate",
+          "text": "Ask a developer to fix the template."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is a crawl?",
+      "answer": "SeoTool follows internal links and saves a snapshot of the pages it finds. You can then see what changed between crawls."
+    },
+    {
+      "question": "What should I fix first?",
+      "answer": "Start with the pages your customers rely on. If a link to your booking page returns a 404 error, check it before refining page titles."
+    },
+    {
+      "question": "Can I test my own website?",
+      "answer": "This demo uses a sample website. You can explore its history and compare pages without signing up."
+    },
+    {
+      "question": "Can I try SeoTool for free?",
+      "answer": "Yes. The free package includes 100 credits and is available only in Norway."
+    },
+    {
+      "question": "How do I compare packages?",
+      "answer": "Compare the total cost and the price per 100 credits. Of the paid packages, the 1,000-credit package has the lowest price per credit."
+    }
+  ]
+}

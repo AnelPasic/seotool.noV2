@@ -1,0 +1,119 @@
+---
+import { Menu, ChevronDown } from "@lucide/astro";
+import { chrome, masters } from "../lib/load-site";
+import SiteChromeSearch from "./SiteChromeSearch.astro";
+import { navContainsCurrent, type ChromeNavItem } from "../lib/site-chrome";
+const { en } = Astro.props;
+const translated: ChromeNavItem[] = [
+  ["demo", "Demo"],
+  ["how-it-works", "How it works"],
+  ["faq", "FAQ"],
+  ["contact", "Contact"],
+].map(([id, label]) => ({ kind: "link", id, label, href: "/en/" + id + "/" }));
+const navigation = en
+  ? translated
+  : chrome.navigation.filter(
+      (item) =>
+        item.href !== "/priser/" ||
+        (masters.pricing.type === "protected" &&
+          masters.pricing.publicationApproved),
+    );
+---
+
+<header class="mast">
+  <a class="pill brand" href={en ? "/en/" : chrome.brand.homeHref}>
+    <img
+      src={chrome.logoDark || chrome.brand.logoSrc || "/logo.svg"}
+      alt={chrome.brand.logoAlt || chrome.brand.name}
+      width="102"
+      height="25"
+    />
+  </a>
+  <nav class="pill" id="nav" aria-label={en ? "Main" : chrome.navigationLabel}>
+    {navigation.map((item) => {
+      const links =
+        item.kind === "dropdown"
+          ? item.links
+          : item.kind === "mega"
+            ? item.columns.flatMap((c) => c.links)
+            : [];
+      return (
+        <div class="nav-entry">
+          <a
+            href={item.href}
+            aria-current={
+              navContainsCurrent(item, Astro.url.pathname) ? "page" : undefined
+            }
+          >
+            <span>
+              {item.label}
+              <svg
+                class="underline"
+                viewBox="0 0 64 8"
+                fill="none"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 5C16 2 40 2 61 4M13 7C28 5 44 5 53 6"
+                  pathLength="1"
+                />
+              </svg>
+            </span>
+            <svg
+              class="click-pop"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M7 12 8 4" />
+              <path d="m17 16 6-6" />
+              <path d="m21 25 8-.5" />
+            </svg>
+          </a>
+          {item.kind !== "link" && (
+            <>
+              <button
+                class="open-sub"
+                aria-label={item.toggleLabel}
+                aria-expanded="false"
+                aria-controls={"sub-" + item.id}
+              >
+                <ChevronDown size={15} />
+              </button>
+              <div class="sub" id={"sub-" + item.id} hidden>
+                {links.map((link) => (
+                  <a href={link.href}>{link.label}</a>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      );
+    })}
+  </nav>
+  <div class="pill tools">
+    {chrome.headerOptions.showSearch && chrome.search && (
+      <SiteChromeSearch
+        placement="desktop"
+        search={{
+          ...chrome.search,
+          label: en ? "Search" : chrome.search.label,
+        }}
+      />
+    )}
+    {chrome.headerOptions.showCta && chrome.primaryCta && (
+      <a class="login" href={chrome.primaryCta.href}>
+        {en ? "Sign in" : chrome.primaryCta.label}
+      </a>
+    )}
+    <button
+      id="menu"
+      aria-label={en ? "Menu" : chrome.openMenuLabel}
+      aria-controls="nav"
+      aria-expanded="false"
+    >
+      <Menu size={20} />
+    </button>
+  </div>
+</header>

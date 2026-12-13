@@ -33,7 +33,7 @@ test('appearance owns width defaults and section widths can inherit or override'
 
 test('blank listing summary falls back to the Hero introduction even when both article summaries exist', () => {
   const original = source('managed-articles/innsikt-artikkel');
-  const saved = builderPageSchema.parse({ ...original, listing: { ...original.listing, summary: '  ' } });
+  const saved = builderPageSchema.parse({ ...original, articleSummary: {summary:{text:'Summary'},quickAnswer:{text:'Answer'}}, listing: { ...original.listing, summary: '  ' } });
   assert.ok(saved.articleSummary.summary.text);
   assert.ok(saved.articleSummary.quickAnswer.text);
   assert.equal(asPageListItem(saved).summary, saved.hero.support);

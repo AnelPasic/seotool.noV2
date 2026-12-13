@@ -1,0 +1,43 @@
+{
+  "_block": "content",
+  "id": "h05",
+  "heading": "Slik fungerer SeoTool",
+  "body": [
+    "Fra første funn til neste gjennomgang."
+  ],
+  "items": [
+    {
+      "title": "Finn",
+      "text": "Gå gjennom nettstedet og se hvilke sider som trenger oppmerksomhet.",
+      "iconName": "magnifying-glass",
+      "visibility": "visible"
+    },
+    {
+      "title": "Forstå",
+      "text": "Les hva funnet betyr for besøkende og søkemotorer.",
+      "iconName": "lightbulb",
+      "visibility": "visible"
+    },
+    {
+      "title": "Prioriter",
+      "text": "Begynn med sidene som er viktigst for kundene dine.",
+      "iconName": "list-numbers",
+      "visibility": "visible"
+    },
+    {
+      "title": "Gjennomfør",
+      "text": "Gjør enkle endringer selv og deleger det som krever spesialkunnskap.",
+      "iconName": "pencil-simple",
+      "visibility": "visible"
+    },
+    {
+      "title": "Kontroller",
+      "text": "Sjekk siden på nytt og følg utviklingen over tid.",
+      "iconName": "chart-line-up",
+      "visibility": "visible"
+    }
+  ],
+  "view": "steps",
+  "name": "Arbeidsflyt for SEO",
+  "uid": "3be8e137-3421-422a-81e6-b133bcd1550d"
+}

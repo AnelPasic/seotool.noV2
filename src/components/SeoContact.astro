@@ -1,0 +1,44 @@
+---
+import { ArrowRight } from "@lucide/astro";
+import contract from "../../lead-intake/site.config.json";
+const rules = contract.forms.contact.fields;
+const { enabled, en } = Astro.props;
+---
+
+<form method="post" action="/api/leads" data-enabled={String(enabled)}>
+  <label>
+    {en ? "Name" : "Navn"}
+    <input name="name" autocomplete="name" maxlength={rules.name.max} />
+  </label>
+  <label>
+    {en ? "Email" : "E-post"} *
+    <input
+      name="email"
+      type="email"
+      autocomplete="email"
+      required
+      maxlength="254"
+    />
+  </label>
+  <label>
+    {en ? "Message" : "Melding"} *
+    <textarea
+      name="message"
+      rows="4"
+      required
+      maxlength={rules.message.max}
+    ></textarea>
+  </label>
+  <input hidden name="website_confirmation" tabindex="-1" autocomplete="off" />
+  <a href="/personvern/">{en ? "Privacy policy (Norwegian)" : "Personvern"}</a>
+  <button type="submit" class="primary" disabled>
+    {en ? "Send message" : "Send melding"}
+    <ArrowRight size={20} />
+  </button>
+  <p role="status" data-lead-status>
+    {!enabled &&
+      (en
+        ? "Preview only. Sending is disabled."
+        : "Forhåndsvisning. Innsending er slått av.")}
+  </p>
+</form>
