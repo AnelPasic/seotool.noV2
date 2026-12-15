@@ -15,13 +15,14 @@ const { heading, label, sample, en } = Astro.props;
       <Globe size={16} />
       {heading}
     </span>
-    <small>{sample || (en ? "Sample data" : "Eksempeldata")}</small>
+    <small class="badge badge-soft badge-accent">{sample || (en ? "Sample data" : "Eksempeldata")}</small>
   </div>
   <div class="plot">
     <div class="bar">
       <span>{label}</span>
       <div class="period">
         <button
+          class="btn btn-ghost btn-xs"
           aria-label={en ? "7 days" : "7 dager"}
           data-period="7"
           aria-pressed="false"
@@ -29,6 +30,7 @@ const { heading, label, sample, en } = Astro.props;
           7 {en ? "days" : "d"}
         </button>
         <button
+          class="btn btn-ghost btn-xs"
           aria-label={en ? "30 days" : "30 dager"}
           data-period="30"
           aria-pressed="true"
@@ -39,7 +41,7 @@ const { heading, label, sample, en } = Astro.props;
     </div>
     <div class="metric">
       1 284{" "}
-      <small>
+      <small class="badge badge-soft badge-accent">
         <TrendingUp size={16} />
         <span id="delta">+18,9 %</span>
       </small>

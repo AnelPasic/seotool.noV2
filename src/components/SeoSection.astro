@@ -75,7 +75,7 @@ const dashboard = s.view === "dashboard";
   {s.links && s.links.length > 0 && (
     <div class="actions">
       {s.links.map((link, i) => (
-        <a class={i ? "soft" : "primary"} href={link.href}>
+        <a class={i ? "btn btn-soft btn-accent soft" : "btn btn-primary primary"} href={link.href}>
           {link.label}
           <ArrowRight size={18} />
         </a>

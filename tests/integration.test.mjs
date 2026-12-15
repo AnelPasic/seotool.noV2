@@ -80,11 +80,15 @@ test('PageList pages source retains legacy key but shows only services and produ
   assert.deepEqual(resolvePageList({...saved,mode:'manual',entries:[{_block:'page',slug:'innsikt/artikkel'},{_block:'page',slug:'oversikt'}]},available).map(x=>x.slug),['innsikt/artikkel','oversikt']);
 });
 
-test('neutral navigation routes exist and search/languages are not fake', () => {
+test('configured navigation and language links resolve to pages', () => {
   assert.equal(chrome.headerOptions.showSearch,true);
-  assert.equal(chrome.headerOptions.showLanguageSwitch,false);
   const paths=new Set(pages.map(p=>publicPath(p.slug)));
+  for(const file of readdirSync(join(root,dir,'english')).filter(file=>file.endsWith('.json'))){
+    const page=builderPageSchema.parse(json(dir+'/english/'+file));
+    paths.add(publicPath(page.slug));
+  }
   const all=[...chrome.navigation.flatMap(n=>[n.href,...(n.kind==='dropdown'?n.links.map(x=>x.href):n.kind==='mega'?n.columns.flatMap(c=>c.links.map(x=>x.href)):[])]),chrome.primaryCta?.href,...chrome.footer.groups.flatMap(g=>g.links.map(x=>x.href)),...chrome.footer.legalLinks.map(x=>x.href)];
+  all.push(...chrome.languages.map(language=>language.href));
   for(const path of all)if(path?.startsWith('/'))assert.ok(paths.has(path),'Broken demo route '+path);
 });
 test('no invented active offer, protected source or lead submission', () => {

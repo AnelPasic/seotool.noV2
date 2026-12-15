@@ -8,11 +8,12 @@ const { enabled, en } = Astro.props;
 <form method="post" action="/api/leads" data-enabled={String(enabled)}>
   <label>
     {en ? "Name" : "Navn"}
-    <input name="name" autocomplete="name" maxlength={rules.name.max} />
+    <input class="input" name="name" autocomplete="name" maxlength={rules.name.max} />
   </label>
   <label>
     {en ? "Email" : "E-post"} *
     <input
+      class="input"
       name="email"
       type="email"
       autocomplete="email"
@@ -23,6 +24,7 @@ const { enabled, en } = Astro.props;
   <label>
     {en ? "Message" : "Melding"} *
     <textarea
+      class="textarea"
       name="message"
       rows="4"
       required
@@ -31,7 +33,7 @@ const { enabled, en } = Astro.props;
   </label>
   <input hidden name="website_confirmation" tabindex="-1" autocomplete="off" />
   <a href="/personvern/">{en ? "Privacy policy (Norwegian)" : "Personvern"}</a>
-  <button type="submit" class="primary" disabled>
+  <button type="submit" class="btn btn-primary primary" disabled>
     {en ? "Send message" : "Send melding"}
     <ArrowRight size={20} />
   </button>

@@ -13,7 +13,7 @@ test('standard exporter includes all three internal galleries and neutral fixtur
  try {
   const target=join(root,'site');
   execFileSync(process.execPath,[fileURLToPath(new URL('../scripts/create-site.mjs',import.meta.url)),'--target',target],{stdio:'pipe'});
-  for(const route of ['design-system.astro','design-system/global-elements.astro','design-system/proof-list.astro'])
+  for(const route of ['design-system.astro','design-system/mws.astro','design-system/global-elements.astro','design-system/proof-list.astro'])
    assert.ok(existsSync(join(target,'src/pages',route)),route);
   const fixtures=readFileSync(join(target,'src/design-system/fixtures.ts'),'utf8');
   assert.doesNotMatch(fixtures,/nysta|eurotents|helt.opplagt|optimalisering\.oslo|@/i);

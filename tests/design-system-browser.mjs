@@ -24,7 +24,7 @@ const primitiveOverrides = () => {
  host.remove();return result;
 };
 // End primitive override probe.
-const routes=[['gallery','/design-system/','/qa-neutral/'],['global','/design-system/global-elements/','/qa-neutral-global/'],['proof','/design-system/proof-list/','/qa-neutral-proof/']];
+const routes=[['gallery','/design-system/mws/','/qa-neutral/'],['global','/design-system/global-elements/','/qa-neutral-global/'],['proof','/design-system/proof-list/','/qa-neutral-proof/']];
 const selectors=['.menu-toggle','.language-switch__choice','.mws-chrome-theme-switch--desktop','.math-results','.leverage-result','.leverage-comparison','.math-results output','.proof-primary .proof-card','.site-header','.header-inner','main h1','main h2','.ds-type-specimen h2','[data-hero-demo="split-right"] .hero-frame','[data-hero-demo="split-right"] .hero-proof','[data-hero-demo="service"] .hero-frame','[data-hero-demo="pricing"] .hero-frame','[data-daisy-card-color="secondary"] .card-body','[data-assessment-layout="split"] .assessment-form','[data-assessment-layout="horizontal"] .assessment-form','[data-leverage] .leverage-grid','[data-leverage] .calculator-inputs','[data-proof-list-specimen="proof-list-kort"] .card-body','.site-footer','.footer-grid--columns'];
 const snapshot=()=>{
  const props=['fontSize','lineHeight','fontWeight','fontFamily','paddingTop','paddingRight','paddingBottom','paddingLeft','borderRadius','backgroundColor','color','gridTemplateColumns','gap','position','top'];
@@ -43,7 +43,7 @@ try {
  // Computed font-family does not prove the font file loaded. Fail before
  // comparing screenshots if either origin is silently rendering fallback fonts.
  const fontProbe=await browser.newPage({viewport:{width:1440,height:1000}});
- for(const [name,url] of [['mws',base+'/design-system/'],['oslo',reference+'/qa-neutral/']]){
+ for(const [name,url] of [['mws',base+'/design-system/mws/'],['oslo',reference+'/qa-neutral/']]){
   await fontProbe.goto(url,{waitUntil:'networkidle'});await fontProbe.evaluate(()=>document.fonts.ready);
   const fonts=await fontProbe.evaluate(()=>['Figtree Variable','Instrument Sans Variable'].map(family=>({family,
    loaded:[...document.fonts].some(face=>face.family.replaceAll('"','').replaceAll("'",'')===family&&face.status==='loaded'),
@@ -55,7 +55,7 @@ try {
  }
  await fontProbe.close();
  const noScript=await browser.newContext({javaScriptEnabled:false,viewport:{width:1440,height:1000}});
- const nativeTheme=await noScript.newPage();await nativeTheme.goto(base+'/design-system/',{waitUntil:'networkidle'});
+ const nativeTheme=await noScript.newPage();await nativeTheme.goto(base+'/design-system/mws/',{waitUntil:'networkidle'});
  const beforeTheme=await nativeTheme.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor);
  check(beforeTheme!=='rgba(0, 0, 0, 0)'&&await nativeTheme.locator('html').getAttribute('data-theme'),'The complete CMS default palette is rendered before JavaScript');
  const nativeToggle=nativeTheme.locator('.mws-chrome-theme-switch--desktop input.theme-controller');
@@ -104,7 +104,7 @@ try {
    }
   }
   // Interactive behavior once per representative width, outside screenshot state.
-  await mws.goto(base+'/design-system/',{waitUntil:'networkidle'});
+  await mws.goto(base+'/design-system/mws/',{waitUntil:'networkidle'});
   await mws.locator('[data-design-theme-mode][value="dark"]').check();await mws.reload({waitUntil:'networkidle'});
   check(await mws.locator('[data-design-theme-mode][value="dark"]').isChecked(),`${width}: gallery/header theme persists after reload`);
   const summary=mws.locator('#ds-home-faq summary').first();await summary.focus();await summary.press('Enter');
@@ -124,7 +124,7 @@ try {
   if(width<=900)await mws.keyboard.press('Escape');
   let outbound=0;mws.on('request',r=>{if(r.method()==='POST')outbound++;});
   await mws.locator('form').evaluateAll(forms=>forms.forEach(form=>{form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));HTMLFormElement.prototype.submit.call(form);}));
-  check(outbound===0&&mws.url()===base+'/design-system/',`${width}: programmatic demo submits do not send or navigate`);
+  check(outbound===0&&mws.url()===base+'/design-system/mws/',`${width}: programmatic demo submits do not send or navigate`);
   if(width===1440){
    const overrides=await mws.evaluate(primitiveOverrides);
    for(const [name,pass] of Object.entries(overrides))check(pass,`1440: ${name} honors explicit utilities and active semantic colors`);

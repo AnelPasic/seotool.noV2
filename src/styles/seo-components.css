@@ -1,6 +1,40 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss";
 @plugin "daisyui" {
- themes: false;
- include: card, button, badge, collapse, steps, timeline, progress, stats;
+  themes: false;
+  include: card, button, badge, collapse, input, textarea, navbar, steps, timeline, progress, stat;
+}
+
+@plugin "daisyui/theme" {
+  name: "seotool";
+  default: true;
+  color-scheme: dark;
+  --color-base-100: var(--bg);
+  --color-base-200: var(--panel);
+  --color-base-300: var(--line);
+  --color-base-content: var(--fg);
+  --color-primary: var(--fg);
+  --color-primary-content: var(--bg);
+  --color-secondary: var(--panel);
+  --color-secondary-content: var(--fg);
+  --color-accent: var(--green);
+  --color-accent-content: var(--bg);
+  --color-neutral: var(--raised);
+  --color-neutral-content: var(--fg);
+  --color-info: var(--cyan);
+  --color-info-content: var(--bg);
+  --color-success: var(--green);
+  --color-success-content: var(--bg);
+  --color-warning: #fbbf24;
+  --color-warning-content: var(--bg);
+  --color-error: #f87171;
+  --color-error-content: var(--bg);
+  --radius-box: 1.25rem;
+  --radius-field: 2rem;
+  --radius-selector: 1rem;
+  --size-field: 0.25rem;
+  --size-selector: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
 }

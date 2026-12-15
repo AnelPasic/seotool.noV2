@@ -40,7 +40,7 @@ const faq = masters.faq.type === "faq" ? masters.faq : undefined;
 ---
 
 <!doctype html>
-<html lang={en ? "en" : "nb"}>
+<html lang={en ? "en" : "nb"} data-theme="seotool">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -59,9 +59,15 @@ const faq = masters.faq.type === "faq" ? masters.faq : undefined;
       {en ? "Skip to content" : chrome.skipLabel}
     </a>
     {gallery && (
-      <a class="announcement" href="/design-system/">
-        Tilbake til designsystemet
-      </a>
+      <div class="gallery-links" role="navigation" aria-label="Komponenter i designsystemet">
+        <a class="btn btn-ghost btn-sm" href="#h01">Hero</a>
+        <a class="btn btn-ghost btn-sm" href="#h02">Graf</a>
+        <a class="btn btn-ghost btn-sm" href="#h04">Produktkort</a>
+        <a class="btn btn-ghost btn-sm" href="#h10">FAQ</a>
+        <a class="btn btn-ghost btn-sm" href="#pricing">Priskort</a>
+        <a class="btn btn-ghost btn-sm" href="#contact">Kontaktskjema</a>
+        <a class="btn btn-ghost btn-sm" href="/design-system/mws/">MWS-komponenter</a>
+      </div>
     )}
     <SeoNavigation en={en} />
     <main
@@ -94,13 +100,13 @@ const faq = masters.faq.type === "faq" ? masters.faq : undefined;
             {(hero.primaryCta || hero.secondaryCta) && (
               <div class="actions">
                 {hero.primaryCta && (
-                  <a class="primary" href={hero.primaryCta.href}>
+                  <a class="btn btn-primary primary" href={hero.primaryCta.href}>
                     {hero.primaryCta.label}
                     <ArrowRight size={20} />
                   </a>
                 )}
                 {hero.secondaryCta && (
-                  <a class="soft" href={hero.secondaryCta.href}>
+                  <a class="btn btn-soft btn-accent soft" href={hero.secondaryCta.href}>
                     {hero.secondaryCta.label}
                     <ArrowUpRight size={18} />
                   </a>
@@ -155,12 +161,14 @@ const faq = masters.faq.type === "faq" ? masters.faq : undefined;
               {!en && faq?.intro && <p>{faq.intro}</p>}
               <div class="accordion">
                 {row.items.map((item: { question: string; answer: string }) => (
-                  <details name="faq">
-                    <summary>
+                  <details class="collapse rounded-none" name={row.section.id}>
+                    <summary class="collapse-title">
                       {item.question}
                       <ChevronDown size={20} />
                     </summary>
-                    <EditorialText text={item.answer} />
+                    <div class="collapse-content">
+                      <EditorialText text={item.answer} />
+                    </div>
                   </details>
                 ))}
               </div>

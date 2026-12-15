@@ -18,26 +18,30 @@ const money = (value: number, digits = 0) =>
 
 <div class="plans">
   {plans.map((plan, i) => (
-    <article class:list={["plan", { featured: i === 1 }]}>
+    <article class:list={["card card-border plan", { featured: i === 1 }]}>
       {i === 1 && <b>{en ? "LOWEST UNIT PRICE" : "LAVEST ENHETSPRIS"}</b>}
-      <h2>{number(plan.credits)} credits</h2>
-      <div class="price">
-        {plan.price ? money(plan.price) : en ? "Free" : "Gratis"}
+      <div class="card-body">
+        <h2 class="card-title">{number(plan.credits)} credits</h2>
+        <div class="price">
+          {plan.price ? money(plan.price) : en ? "Free" : "Gratis"}
+        </div>
+        <ul>
+          <li>
+            <Check size={18} />
+            {plan.price
+              ? money((plan.price * 100) / plan.credits, 2) + " per 100 credits"
+              : en
+                ? "Norway only"
+                : "Kun i Norge"}
+          </li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-block primary" href="https://app.seotool.no">
+            {en ? "Open SeoTool" : "Åpne SeoTool"}
+            <ArrowRight size={20} />
+          </a>
+        </div>
       </div>
-      <ul>
-        <li>
-          <Check size={18} />
-          {plan.price
-            ? money((plan.price * 100) / plan.credits, 2) + " per 100 credits"
-            : en
-              ? "Norway only"
-              : "Kun i Norge"}
-        </li>
-      </ul>
-      <a class="primary" href="https://app.seotool.no">
-        {en ? "Open SeoTool" : "Åpne SeoTool"}
-        <ArrowRight size={20} />
-      </a>
     </article>
   ))}
 </div>
