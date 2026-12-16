@@ -45,12 +45,13 @@ try {
  const fontProbe=await browser.newPage({viewport:{width:1440,height:1000}});
  for(const [name,url] of [['mws',base+'/design-system/mws/'],['oslo',reference+'/qa-neutral/']]){
   await fontProbe.goto(url,{waitUntil:'networkidle'});await fontProbe.evaluate(()=>document.fonts.ready);
-  const fonts=await fontProbe.evaluate(()=>['Figtree Variable','Instrument Sans Variable'].map(family=>({family,
+  const expectedFonts=name==='mws'?['Geist Variable']:['Figtree Variable','Instrument Sans Variable'];
+  const fonts=await fontProbe.evaluate(families=>families.map(family=>({family,
    loaded:[...document.fonts].some(face=>face.family.replaceAll('"','').replaceAll("'",'')===family&&face.status==='loaded'),
    available:document.fonts.check(`600 16px "${family}"`,'20 Fiktivt eksempel')
-  })));
+  })),expectedFonts);
   report.fonts.push({name,fonts});const loaded=fonts.every(font=>font.loaded&&font.available);
-  check(loaded,`${name}: actual Figtree and Instrument Sans files loaded`);
+  check(loaded,`${name}: configured font files loaded`);
   assert.ok(loaded,`${name}: cannot compare fallback fonts: ${JSON.stringify(fonts)}`);
  }
  await fontProbe.close();
@@ -58,11 +59,8 @@ try {
  const nativeTheme=await noScript.newPage();await nativeTheme.goto(base+'/design-system/mws/',{waitUntil:'networkidle'});
  const beforeTheme=await nativeTheme.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor);
  check(beforeTheme!=='rgba(0, 0, 0, 0)'&&await nativeTheme.locator('html').getAttribute('data-theme'),'The complete CMS default palette is rendered before JavaScript');
- const nativeToggle=nativeTheme.locator('.mws-chrome-theme-switch--desktop input.theme-controller');
- await nativeToggle.focus();await nativeToggle.press('Space');
- const afterTheme=await nativeTheme.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor);
- await nativeToggle.press('Space');
- check(beforeTheme!==afterTheme&&await nativeTheme.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor)===beforeTheme,'Native theme-controller switches and restores the complete CMS palette without JavaScript');
+ check(await nativeTheme.locator('html').getAttribute('data-mws-theme-mode')==='dark','The shared dark theme works without JavaScript');
+ check(await nativeTheme.locator('.theme-controller,[data-design-theme-mode]').count()===0,'The SeoTool gallery has one theme');
  await noScript.close();
  for(const width of report.viewports){
   const context=await browser.newContext({viewport:{width,height:1000},deviceScaleFactor:1,colorScheme:'light',reducedMotion:'reduce'});
@@ -72,41 +70,41 @@ try {
    for(const [name,p,url] of [['mws',mws,base+path],['oslo',oslo,reference+refPath]]){
     const response=await p.goto(url,{waitUntil:'networkidle'});check(response.status()===200,`${name} ${route} ${width}: HTTP 200`);
     await p.evaluate(()=>document.fonts.ready);
-    for(const theme of ['light','dark']){
-     if(route==='gallery')await p.locator(`[data-design-theme-mode][value="${theme}"]`).check();
-     else {await p.evaluate(mode=>localStorage.setItem('mws-theme-mode',mode),theme);await p.reload({waitUntil:'networkidle'});}
-     if(route!=='gallery'){await p.waitForLoadState('networkidle');await p.evaluate(()=>document.fonts.ready);}
-     await p.evaluate(s=>window.__qaSelectors=s,selectors);
-     const data=await p.evaluate(snapshot);report.samples.push({name,route,width,theme,...data});
-     check(data.width===width&&data.scale===1&&data.dpr===1,`${name} ${route} ${width} ${theme}: CSS pixels / 100% zoom`);
-     if(name==='mws'){
-      check(data.nodes['.footer-grid--columns'].styles.gridTemplateColumns.split(' ').length===(width<=480?1:width<=650?2:width<=1100?3:4),`${route} ${width} ${theme}: intended Footer columns`);
-      check(data.nodes['.site-header'].styles.fontFamily.includes('Figtree'),`${route} ${width} ${theme}: source body font`);
-      check(data.overflow<=1,`${route} ${width} ${theme}: no page overflow (${data.overflow}px)`);
-      check(data.robots==='noindex,nofollow',`${route} ${width} ${theme}: noindex`);
-      check(data.modalCount===1,`${route} ${width} ${theme}: one Pagefind modal`);
-      check(data.theme===theme,`${route} ${width} ${theme}: synchronized theme`);
-      check(Math.abs(parseFloat(data.nodes['main h1'].styles.fontSize)-Math.min(52,Math.max(28,width*.045)))<0.1,`${route} ${width} ${theme}: source H1 scale`);
-      if(route==='gallery'){
-       check(await p.locator('[data-hero-demo] .hero-proof').count()===5,`${width} ${theme}: fictional featured-proof specimens`);
-       check(await p.locator('[data-hero-demo]').count()===8,`${width} ${theme}: eight source Hero specimens`);
-       check(await p.locator('[data-daisy-card-color]').count()===11,`${width} ${theme}: eleven semantic Card specimens`);
-       check(data.grids.length===13,`${width} ${theme}: all thirteen PageList layout/column specimens`);
-       for(const grid of data.grids)check(grid.columns===(grid.layout==='alternating'?1:Math.min(grid.requested,width<=700?1:width<=1100?2:3)),`${width} ${theme}: ${grid.layout}/${grid.requested} responsive columns (${grid.columns})`);
-       check(data.forms.every(f=>f.method==='dialog'&&!f.action&&!f.endpoint&&f.submitDisabled),`${width} ${theme}: forms are inert without JavaScript`);
-      }
-      if(route==='proof')check(await p.locator('.proof-primary .proof-card').evaluateAll(cards=>cards.length===3&&cards.every(card=>card.querySelector('.card-body .card-title')&&card.scrollWidth<=card.clientWidth+1)),`${width} ${theme}: primary proof Cards retain complete content without overflow`);
+    const theme='dark';
+    if(name==='oslo'&&route==='gallery')await p.locator(`[data-design-theme-mode][value="${theme}"]`).check();
+    else if(name==='oslo'){await p.evaluate(mode=>localStorage.setItem('mws-theme-mode',mode),theme);await p.reload({waitUntil:'networkidle'});}
+    if(route!=='gallery'){await p.waitForLoadState('networkidle');await p.evaluate(()=>document.fonts.ready);}
+    await p.evaluate(s=>window.__qaSelectors=s,selectors);
+    const data=await p.evaluate(snapshot);report.samples.push({name,route,width,theme,...data});
+    check(data.width===width&&data.scale===1&&data.dpr===1,`${name} ${route} ${width} ${theme}: CSS pixels / 100% zoom`);
+    if(name==='mws'){
+     check(data.nodes['.footer-grid--columns'].styles.gridTemplateColumns.split(' ').length===(width<=480?1:width<=650?2:width<=1100?3:4),`${route} ${width} ${theme}: intended Footer columns`);
+     check(data.nodes['.site-header'].styles.fontFamily.includes('Geist'),`${route} ${width} ${theme}: SeoTool body font`);
+     check(data.overflow<=1,`${route} ${width} ${theme}: no page overflow (${data.overflow}px)`);
+     check(data.robots==='noindex,nofollow',`${route} ${width} ${theme}: noindex`);
+     check(data.modalCount===1,`${route} ${width} ${theme}: one Pagefind modal`);
+     check(data.theme===theme,`${route} ${width} ${theme}: synchronized theme`);
+     check(Math.abs(parseFloat(data.nodes['main h1'].styles.fontSize)-Math.min(52,Math.max(28,width*.045)))<0.1,`${route} ${width} ${theme}: source H1 scale`);
+     if(route==='gallery'){
+      check(await p.locator('[data-hero-demo] .hero-proof').count()===5,`${width} ${theme}: fictional featured-proof specimens`);
+      check(await p.locator('[data-hero-demo]').count()===8,`${width} ${theme}: eight source Hero specimens`);
+      check(await p.locator('[data-daisy-card-color]').count()===11,`${width} ${theme}: eleven semantic Card specimens`);
+      check(data.grids.length===13,`${width} ${theme}: all thirteen PageList layout/column specimens`);
+      for(const grid of data.grids)check(grid.columns===(grid.layout==='alternating'?1:Math.min(grid.requested,width<=700?1:width<=1100?2:3)),`${width} ${theme}: ${grid.layout}/${grid.requested} responsive columns (${grid.columns})`);
+      check(data.forms.every(f=>f.method==='dialog'&&!f.action&&!f.endpoint&&f.submitDisabled),`${width} ${theme}: forms are inert without JavaScript`);
      }
-     const height=await p.evaluate(()=>document.documentElement.scrollHeight);
-     for(let y=0;y<height;y+=6000){const file=join(output,`${name}-${route}-${width}-${theme}-${y}.webp`);if(!existsSync(file))await p.screenshot({path:file,type:'webp',quality:65,clip:{x:0,y,width,height:Math.min(6000,height-y)},captureBeyondViewport:true,fullPage:true});}
-     if(name==='mws'&&width===1440&&theme==='light')writeFileSync(join(output,`${route}-dom.html`),await p.content());
+     if(route==='proof')check(await p.locator('.proof-primary .proof-card').evaluateAll(cards=>cards.length===3&&cards.every(card=>card.querySelector('.card-body .card-title')&&card.scrollWidth<=card.clientWidth+1)),`${width} ${theme}: primary proof Cards retain complete content without overflow`);
     }
+    const height=await p.evaluate(()=>document.documentElement.scrollHeight);
+    for(let y=0;y<height;y+=6000){const file=join(output,`${name}-${route}-${width}-${theme}-${y}.webp`);if(!existsSync(file))await p.screenshot({path:file,type:'webp',quality:65,clip:{x:0,y,width,height:Math.min(6000,height-y)},captureBeyondViewport:true,fullPage:true});}
+    if(name==='mws'&&width===1440)writeFileSync(join(output,`${route}-dom.html`),await p.content());
    }
   }
   // Interactive behavior once per representative width, outside screenshot state.
   await mws.goto(base+'/design-system/mws/',{waitUntil:'networkidle'});
-  await mws.locator('[data-design-theme-mode][value="dark"]').check();await mws.reload({waitUntil:'networkidle'});
-  check(await mws.locator('[data-design-theme-mode][value="dark"]').isChecked(),`${width}: gallery/header theme persists after reload`);
+  await mws.evaluate(()=>localStorage.setItem('mws-theme-mode','light'));
+  await mws.reload({waitUntil:'networkidle'});
+  check(await mws.locator('html').getAttribute('data-mws-theme-mode')==='dark',`${width}: the site theme takes precedence over a legacy preference`);
   const summary=mws.locator('#ds-home-faq summary').first();await summary.focus();await summary.press('Enter');
   check(await summary.evaluate(el=>el.parentElement.open),`${width}: FAQ opens by keyboard`);
   if(width<=900){
@@ -114,11 +112,8 @@ try {
   }else{
    const mega=mws.locator('.desktop-nav button[aria-expanded]').first();await mega.focus();await mega.press('Enter');check(await mega.getAttribute('aria-expanded')==='true','1440: mega opens by keyboard');await mws.keyboard.press('Escape');check(await mega.getAttribute('aria-expanded')==='false','1440: mega closes on Escape');
   }
-  // Native Button/Join/Swap must retain keyboard behavior and publication gating.
+  // Native Button and Join retain keyboard behavior and publication gating.
   if(width<=900)await mws.locator('[data-mws-mobile-toggle]').click();
-  const themeToggle=mws.locator('.mws-chrome-theme-switch:visible [data-mws-theme-toggle]');
-  await themeToggle.focus();await themeToggle.press('Space');
-  check(await mws.locator('[data-design-theme-mode][value="light"]').isChecked(),`${width}: native theme controller synchronizes the gallery by keyboard`);
   const disabledLanguage=mws.locator('.language-switch:visible [aria-disabled="true"]');
   check(await disabledLanguage.evaluateAll(nodes=>nodes.length>0&&nodes.every(el=>el.tagName==='SPAN'&&!el.hasAttribute('href')&&el.tabIndex<0)),`${width}: unpublished language remains noninteractive in native Join`);
   if(width<=900)await mws.keyboard.press('Escape');

@@ -466,6 +466,14 @@ async function main(){
   footer.footer.legalLinks=[{label:'Kontakt og personvern',href:'/kontakt/'}];
   writeJson('src/content/site-chrome/footer.json',footer);
   const appearance=readJson('src/content/site-chrome/appearance.json');
+  // The synthetic second brand exercises the legacy MWS theme switcher.
+  if (!appearance.themes.lightCss) {
+    appearance.themes.lightCss=appearance.themes.darkCss.replace(/color-scheme:\s*dark;/,'color-scheme: light;');
+    appearance.themes.defaultMode='light';
+    appearance.themes.lightLabel='Light';
+    appearance.themes.darkLabel='Dark';
+  }
+  appearance.showThemeSwitch=true;
   appearance.themes.lightCss=appearance.themes.lightCss.replace(/name:\s*"[^"]+"/,'name: "sykkellab-light"').replace(/--color-primary:\s*[^;]+;/,'--color-primary: oklch(48% 0.14 247);');
   appearance.themes.darkCss=appearance.themes.darkCss.replace(/name:\s*"[^"]+"/,'name: "sykkellab-dark"').replace(/--color-primary:\s*[^;]+;/,'--color-primary: oklch(77% 0.15 250);');
   writeJson('src/content/site-chrome/appearance.json',appearance);

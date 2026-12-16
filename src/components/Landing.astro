@@ -1,11 +1,12 @@
 ---
-import "@fontsource-variable/geist";
 import "../styles/seo-components.css";
 import "../styles/landing.css";
 import { ArrowRight, ArrowUpRight, ChevronDown } from "@lucide/astro";
 import { chrome, pages, masters, sharedContent } from "../lib/load-site";
 import { resolveSections, publicPath, type BuilderPage } from "../page-builder";
 import SiteChromeSearchHead from "./SiteChromeSearchHead.astro";
+import SiteChromeThemeHead from "./SiteChromeThemeHead.astro";
+import { defaultChromeTheme } from "../lib/site-chrome-theme";
 import SeoNavigation from "./SeoNavigation.astro";
 import SeoSection from "./SeoSection.astro";
 import CreditCards from "./CreditCards.astro";
@@ -36,11 +37,12 @@ const contact =
   intake.PUBLIC_LEADS_ENABLED === "true" &&
   intake.PRIVACY_APPROVED === "true";
 const { footer } = chrome;
+const theme = defaultChromeTheme(chrome.themes);
 const faq = masters.faq.type === "faq" ? masters.faq : undefined;
 ---
 
 <!doctype html>
-<html lang={en ? "en" : "nb"} data-theme="seotool">
+<html lang={en ? "en" : "nb"} data-theme={theme.name} data-mws-theme-mode={theme.scheme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -52,6 +54,7 @@ const faq = masters.faq.type === "faq" ? masters.faq : undefined;
     ) : (
       <link rel="canonical" href={"https://seotool.no" + publicPath(slug)} />
     )}
+    <SiteChromeThemeHead themes={chrome.themes} typography={chrome.typography} enabled={false} />
     <SiteChromeSearchHead config={chrome} />
   </head>
   <body id="top" class:list={{ legal }}>

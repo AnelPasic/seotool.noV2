@@ -192,24 +192,26 @@ test('MWS-024: native Pagefind is provisioned on every build even while CMS sear
  assert.ok(header.fields.find(x=>x.name==='headerOptions').fields.some(x=>x.name==='showSearch'));
 });
 
-test('MWS #33: full starter theme parser accepts known newline-separated tokens for both modes', async () => {
+test('MWS #33: theme parser accepts known newline-separated tokens for single and legacy theme configs', async () => {
  const {parseDaisyTheme,themeOverridesCss,chromeThemeSchema}=await import('../src/lib/site-chrome-theme.ts');
- const {themes}=json('src/content/site-chrome/appearance.json');
- const from='--radius-field: 0.5rem;\n  --radius-box: 1rem;';
- const broken='--radius-field: 0.5rem\n  --radius-box: 1.25rem;';
- const fixed='--radius-field: 0.5rem;\n  --radius-box: 1.25rem;';
- for(const mode of ['light','dark'])themes[mode+'Css']=themes[mode+'Css'].replace(/--radius-field:\s*[^;]+;/,'--radius-field: 0.5rem;').replace(/--radius-box:\s*[^;]+;/,'--radius-box: 1rem;');
- assert.ok(themes.lightCss.includes(from)&&themes.darkCss.includes(from));
- const brokenThemes={...themes,lightCss:themes.lightCss.replace(from,broken),darkCss:themes.darkCss.replace(from,broken)};
- const fixedThemes={...themes,lightCss:themes.lightCss.replace(from,fixed),darkCss:themes.darkCss.replace(from,fixed)};
+ const {themes: siteThemes}=json('src/content/site-chrome/appearance.json');
+ const themes={
+  defaultMode:'dark', lightLabel:'Light', darkLabel:'Dark',
+  darkCss:siteThemes.darkCss,
+  lightCss:siteThemes.darkCss.replace('name: "seotool"','name: "legacy-light"').replace('color-scheme: dark','color-scheme: light'),
+ };
+ const withoutSeparator=(css)=>css.replace('--radius-box: 1.25rem;', '--radius-box: 1.25rem');
+ const brokenThemes={...themes,lightCss:withoutSeparator(themes.lightCss),darkCss:withoutSeparator(themes.darkCss)};
+ assert.notEqual(brokenThemes.darkCss,themes.darkCss);
  assert.equal(chromeThemeSchema.safeParse(brokenThemes).success,true);
- assert.equal(themeOverridesCss(brokenThemes),themeOverridesCss(fixedThemes));
+ assert.equal(chromeThemeSchema.safeParse({darkCss:brokenThemes.darkCss}).success,true);
+ assert.equal(themeOverridesCss(brokenThemes),themeOverridesCss(themes));
  for(const mode of ['light','dark']){
   const parsed=parseDaisyTheme(brokenThemes[mode+'Css'],mode);
-  assert.equal(parsed.variables['--radius-field'],'0.5rem');
+  assert.equal(parsed.variables['--radius-field'],'2rem');
   assert.equal(parsed.variables['--radius-box'],'1.25rem');
  }
- assert.throws(()=>parseDaisyTheme(brokenThemes.lightCss.replace('--radius-box: 1.25rem;','--radius-box: var(--bad);'),'light'));
+ assert.throws(()=>parseDaisyTheme(themes.lightCss.replace('--radius-box: 1.25rem;','--radius-box: var(--bad);'),'light'));
 });
 
 test('Cloudflare Git preview foundation leaves indexing to provider controls',()=>{

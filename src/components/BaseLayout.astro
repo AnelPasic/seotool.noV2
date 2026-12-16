@@ -3,16 +3,11 @@ import type { BuilderPage } from '../page-builder';
 import { publicPath } from '../page-builder';
 import { chrome } from '../lib/load-site';
 import { resolveSiteFavicon } from '../lib/site-favicon';
-import { parseDaisyTheme } from '../lib/site-chrome-theme';
+import { defaultChromeTheme } from '../lib/site-chrome-theme';
 import SiteChromeHeader from './SiteChromeHeader.astro';
 import SiteChromeFooter from './SiteChromeFooter.astro';
 import SiteChromeThemeHead from './SiteChromeThemeHead.astro';
 import SiteChromeSearchHead from './SiteChromeSearchHead.astro';
-import '@fontsource-variable/instrument-sans';
-import '@fontsource-variable/figtree';
-import '@fontsource-variable/montserrat';
-import '@fontsource-variable/hanken-grotesk';
-import '@fontsource-variable/outfit';
 import '../styles/global.css';
 import AdvancedScripts from './AdvancedScripts.astro';
 type Props = {page:BuilderPage;title?:never;description?:never;noindex?:never;articleData?:ReturnType<typeof import('../lib/article').articleStructuredData>}|{page?:never;title:string;description:string;noindex?:boolean;profileData?:ReturnType<typeof import('../lib/article').authorProfileData>};
@@ -22,13 +17,11 @@ const articleData = 'articleData' in Astro.props ? Astro.props.articleData : und
 const profileData = 'profileData' in Astro.props ? Astro.props.profileData : undefined;
 const seo=page?.seo??{title:Astro.props.title!,description:Astro.props.description!};
 const canonical = new URL(page?publicPath(page.slug):Astro.url.pathname, Astro.site);
-const lightTheme = parseDaisyTheme(chrome.themes.lightCss, 'light').name;
-const darkTheme = parseDaisyTheme(chrome.themes.darkCss, 'dark').name;
-const defaultTheme = chrome.themes.defaultMode === 'dark' ? darkTheme : lightTheme;
+const theme = defaultChromeTheme(chrome.themes);
 const favicon = resolveSiteFavicon(chrome);
 ---
 <!doctype html>
-<html lang="nb" data-theme={defaultTheme} data-mws-theme-mode={chrome.themes.defaultMode} data-mws-light-theme={lightTheme} data-mws-dark-theme={darkTheme}>
+<html lang="nb" data-theme={theme.name} data-mws-theme-mode={theme.scheme}>
 <head>
   <!-- Establish order before Astro's component CSS chunks can create a layer. -->
   <style is:inline>@layer theme, base, composition, components, utilities, project;</style>

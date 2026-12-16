@@ -55,10 +55,3 @@ export function mountChromeThemeSwitchers(): void {
   }
   syncControls();
 }
-
-/** Same visitor preference and header controls are shared by the internal gallery. */
-export function setChromeThemeMode(mode:Mode):void {
- inPageOverride=mode;
- try {localStorage.setItem(preferenceKey,mode);} catch { /* storage is optional */ }
- applyMode(mode);
-}

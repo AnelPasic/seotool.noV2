@@ -10,6 +10,7 @@ export function composeSiteChrome(headerSource: unknown, footerSource: unknown, 
   const header = record(headerSource, 'header');
   const footer = record(footerSource, 'footer');
   const appearance = record(appearanceSource, 'appearance');
+  const themes = record(appearance.themes, 'themes');
   const options = record(header.headerOptions, 'headerOptions');
   if ('advanced' in header || 'footer' in header || 'themes' in header || 'heroDefaults' in header || 'sectionDefaults' in header || 'contentWidths' in header || 'sectionSurfaceDefaults' in header || 'sectionAlignmentDefaults' in header || 'showThemeSwitch' in options)
     throw new Error('Header cannot own appearance or footer values');
@@ -19,7 +20,7 @@ export function composeSiteChrome(headerSource: unknown, footerSource: unknown, 
     throw new Error('Appearance may only contain appearance-owned fields');
   return siteChromeSchema.parse({
     ...header, ...footer,
-    themes: appearance.themes,
+    themes,
     advanced: appearance.advanced,
     heroDefaults: appearance.heroDefaults,
     sectionDefaults: appearance.sectionDefaults,
@@ -27,6 +28,6 @@ export function composeSiteChrome(headerSource: unknown, footerSource: unknown, 
     sectionSurfaceDefaults: appearance.sectionSurfaceDefaults,
     sectionAlignmentDefaults: appearance.sectionAlignmentDefaults,
     ...(appearance.typography !== undefined ? { typography: appearance.typography } : {}),
-    headerOptions: {...options, showThemeSwitch: appearance.showThemeSwitch},
+    headerOptions: {...options, showThemeSwitch: 'lightCss' in themes && appearance.showThemeSwitch === true},
   });
 }

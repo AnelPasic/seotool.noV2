@@ -1,6 +1,6 @@
 import postcss from 'postcss';
 import { z } from 'astro/zod';
-import { parseDaisyTheme, type ChromeThemes } from './site-chrome-theme.ts';
+import { parseChromeThemes, type ChromeThemes } from './site-chrome-theme.ts';
 
 // Approved Tailwind typography and native daisyUI button padding. No custom --site-* tokens.
 const sizes = ['xs','sm','base','lg','xl','2xl','3xl','4xl','5xl','6xl'];
@@ -13,6 +13,7 @@ const allowed = new Set([
   '--tracking-tight','--tracking-normal','--tracking-wide',
 ]);
 const fonts = {
+  geist: "'Geist Variable', sans-serif",
   instrument: "'Instrument Sans Variable', sans-serif",
   figtree: "'Figtree Variable', sans-serif",
   montserrat: "'Montserrat Variable', sans-serif",
@@ -24,7 +25,7 @@ const fonts = {
 } as const;
 const fontStacks = new Set<string>(Object.values(fonts));
 const fontFamilies = [
-  'current', 'instrument', 'figtree', 'montserrat', 'hanken-grotesk', 'outfit-figtree',
+  'current', 'geist', 'instrument', 'figtree', 'montserrat', 'hanken-grotesk', 'outfit-figtree',
   'system', 'serif', 'mono',
 ] as const;
 const singleSize = /^\d+(?:\.\d+)?(?:rem|px|em)$/;
@@ -128,15 +129,14 @@ export function typographyVariables(typography?: ChromeTypography): Record<strin
   return result;
 }
 
-/** Runtime CSS on both validated theme names, after Tailwind compilation. */
+/** Runtime CSS on each validated theme, after Tailwind compilation. */
 export function typographyOverridesCss(themes: ChromeThemes, typography?: ChromeTypography): string {
   const values = typographyVariables(typography);
   if (!Object.keys(values).length) return '';
   const buttonPadding = values['--btn-p'];
   const declarations = Object.entries(values).filter(([key]) => key !== '--btn-p')
     .map(([key,value]) => key + ':' + value + ';').join('');
-  return (['light','dark'] as const).map(mode => {
-    const name = parseDaisyTheme(themes[mode + 'Css' as 'lightCss'|'darkCss'], mode).name;
+  return parseChromeThemes(themes).map(({name}) => {
     const selector = 'html[data-theme="' + name + '"]';
     // daisyUI declares --btn-p on .btn itself, so a root-only value cannot override it.
     return (declarations ? selector + '{' + declarations + '}' : '')

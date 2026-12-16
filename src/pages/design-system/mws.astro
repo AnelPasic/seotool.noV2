@@ -65,10 +65,6 @@ const ds={section:'ds-section border-t border-base-300 pt-12 md:pt-16 space-y-8 
  <div data-theme-root class="design-system bg-base-200 text-base-content">
   <header class="mx-auto max-w-7xl px-5 pt-12 pb-16 md:pt-16 md:pb-20 space-y-8">
    <div class={ds.group}><p class="badge badge-warning">Internt / kun for gjennomgang · DRAFT</p><h1>Designsystem for SeoTool</h1><p class="type-lead">Se meny, hero, graf, priskort, spørsmål og kontaktskjema i mørk modus.</p><a class="btn btn-primary" href="/design-system/">Vis alle SeoTool-elementene</a><h2>Felles MWS-komponenter</h2></div>
-   <fieldset class={ds.specimen} data-ds-theme-picker><legend class="font-semibold px-2">Temasammenligning</legend><div class="flex flex-col md:flex-row flex-wrap gap-5 md:gap-8">
-    <label class="flex items-center gap-3"><input type="radio" name="design-system-theme" class="radio" value="light" data-design-theme-mode checked /> Light</label>
-    <label class="flex items-center gap-3"><input type="radio" name="design-system-theme" class="radio" value="dark" data-design-theme-mode /> Dark</label>
-   </div><p class="text-sm mt-4 opacity-75">Velg tema for MWS-eksemplene på denne siden.</p></fieldset>
    <p>Eksemplene er til intern visuell vurdering. Skjemaet sender ingen opplysninger.</p>
   <nav class="flex flex-wrap gap-5" aria-label="Interne komponentgallerier"><a class="link" href="/design-system/global-elements/">Globale elementer</a><a class="link" href="/design-system/proof-list/">ProofList</a></nav></header>
   <div class="mx-auto max-w-7xl px-5 pb-20 md:pb-28 space-y-16 md:space-y-24">
@@ -162,19 +158,6 @@ const ds={section:'ds-section border-t border-base-300 pt-12 md:pt-16 space-y-8 
   <section class="space-y-8" id="production-home-sections"><div class="shell space-y-5"><h2>Felles seksjonskomponenter – fiktive data</h2><p>Samme komponentstruktur med nøytralt, fiktivt innhold, vist i hele sidebredden. Eksempel-ID-er er egne; skjemaet har deaktivert innsending og ingen endepunktadresse.</p>{isHomepageSectionVisible(ordinary)&&<><h3>Kontakt: To kolonner (dagens)</h3><p>Demo: samme kontaktkomponent i to oppsett. Et aktivt kundeskjema krever separat godkjent Lead Intake. Disse visningene er ikke aktive CMS-moduler.</p></>}</div>{isHomepageSectionVisible(ordinary)&&<><HomeAssessment section={assessment.section} content={assessment.form} layout="split" specimen /><div class="shell space-y-5"><h3>Kontakt: Vannrett (kompakt skjema)</h3><p>Alternativ demonstrasjon med samme fiktive innhold. Nettside, e-post og knapp står på én rad på desktop. Dette er en intern kontroll, ikke et aktivt skjema eller et nytt CMS-valg.</p></div><HomeAssessment section={assessment.section} content={assessment.form} layout="horizontal" specimen /></>}{isHomepageSectionVisible(ordinary)&&<><div class="shell"><h3>Forsidens FAQ</h3></div><Faq layoutContext="landing" id="ds-home-faq" {...faq} /></>}</section>
  </div>
 </SiteLayout>
-<script>
- import {setChromeThemeMode} from '../../lib/site-chrome-theme-interactions.ts';
- const inputs=document.querySelectorAll<HTMLInputElement>('[data-design-theme-mode]');
- const sync=()=>{
-   const mode=document.documentElement.dataset.mwsThemeMode==='dark'?'dark':'light';
-   inputs.forEach(input=>{input.checked=input.value===mode;});
- };
- inputs.forEach(input=>input.addEventListener('change',()=>{
-   if(input.checked&&(input.value==='light'||input.value==='dark'))setChromeThemeMode(input.value);
- }));
- new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-mws-theme-mode']});
- sync();
-</script>
 <style>
  .design-system { overflow-wrap: anywhere; }
  .design-system section, .ds-type-specimen > * { min-width: 0; }

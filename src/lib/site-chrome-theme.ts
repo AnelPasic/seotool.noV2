@@ -95,7 +95,7 @@ const validated = (mode: ThemeMode) => z.string().min(100).max(12000).superRefin
     context.addIssue({ code: z.ZodIssueCode.custom, message: error instanceof Error ? error.message : 'Ugyldig tema' });
   }
 });
-export const chromeThemeSchema = z.object({
+const dualThemeSchema = z.object({
   defaultMode: z.enum(['light', 'dark']),
   lightCss: validated('light'),
   darkCss: validated('dark'),
@@ -108,7 +108,20 @@ export const chromeThemeSchema = z.object({
     }
   } catch { /* Individual field validators report the parse errors. */ }
 });
+const singleThemeSchema = z.object({ darkCss: validated('dark') }).strict();
+export const chromeThemeSchema = z.union([singleThemeSchema, dualThemeSchema]);
 export type ChromeThemes = z.infer<typeof chromeThemeSchema>;
+
+export function parseChromeThemes(themes: ChromeThemes): ParsedTheme[] {
+  const dark = parseDaisyTheme(themes.darkCss, 'dark');
+  return 'lightCss' in themes ? [parseDaisyTheme(themes.lightCss, 'light'), dark] : [dark];
+}
+
+export function defaultChromeTheme(themes: ChromeThemes): ParsedTheme {
+  return 'lightCss' in themes && themes.defaultMode === 'light'
+    ? parseDaisyTheme(themes.lightCss, 'light')
+    : parseDaisyTheme(themes.darkCss, 'dark');
+}
 
 /* Source-accurate supplemental Oslo Light/Dark semantics. These variables are
  * in Oslo app.css, but outside the 28 daisyUI CMS theme keys. Apply them ONLY
@@ -146,8 +159,9 @@ const semanticFallbackColors: Record<string,string> = {
 };
 
 export function themeOverridesCss(themes: ChromeThemes): string {
-  return (['light', 'dark'] as const).map(mode => {
-    const theme = parseDaisyTheme(themes[mode + 'Css' as 'lightCss' | 'darkCss'], mode);
+  const canSwitch = 'lightCss' in themes;
+  return parseChromeThemes(themes).map(theme => {
+    const mode = theme.scheme;
     const isUnmodifiedOsloLight = mode === 'light' && theme.name === 'optimalisering'
       && Object.values(theme.variables).join('|') === osloBaselineLightSignature;
     const isUnmodifiedOsloDark = mode === 'dark' && theme.name === 'sunset'
@@ -156,6 +170,8 @@ export function themeOverridesCss(themes: ChromeThemes): string {
       ? { ...theme.variables, ...osloBaselineSemanticColors }
       : isUnmodifiedOsloDark ? { ...theme.variables, ...osloBaselineDarkSemanticColors } : { ...theme.variables, ...semanticFallbackColors };
     const declarations = Object.entries(variables).map(([key,value]) => key+':'+value+';').join('');
-    return ':root:has(input.theme-controller[value="' + theme.name + '"]:checked),[data-theme="' + theme.name + '"]{color-scheme:' + mode + ';' + declarations + '}';
+    const selector = '[data-theme="' + theme.name + '"]';
+    const controller = canSwitch ? ':root:has(input.theme-controller[value="' + theme.name + '"]:checked),' : '';
+    return controller + selector + '{color-scheme:' + mode + ';' + declarations + '}';
   }).join('\n');
 }

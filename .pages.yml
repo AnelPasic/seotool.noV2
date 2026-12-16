@@ -1423,7 +1423,6 @@ content:
         format: json
         operations: { create: false, delete: false, rename: false }
         fields:
-          - { name: showThemeSwitch, label: Vis Light / Dark-bryter, type: boolean, required: true }
           - name: heroDefaults
             label: Hero defaults
             type: object
@@ -1471,7 +1470,8 @@ content:
                 description: Outfit-Figtree bruker Outfit i overskrifter og Figtree i brødtekst.
                 options:
                   values:
-                    - { name: current, label: Dagens Instrument Sans + Figtree (standard) }
+                    - { name: current, label: Standard }
+                    - { name: geist, label: Geist }
                     - { name: instrument, label: Instrument Sans overalt }
                     - { name: figtree, label: Figtree overalt }
                     - { name: montserrat, label: Montserrat }
@@ -1492,26 +1492,11 @@ content:
             type: object
             required: true
             fields:
-              - name: defaultMode
-                label: Standard ved første besøk
-                type: select
-                required: true
-                options:
-                  values:
-                    - { name: light, label: Light }
-                    - { name: dark, label: Dark }
-              - { name: lightLabel, label: Tekst på lys knapp, type: string, required: true }
-              - { name: darkLabel, label: Tekst på mørk knapp, type: string, required: true }
-              - name: lightCss
-                label: Light – komplett daisyUI-temakode
-                type: text
-                required: true
-                description: Lim inn hele blokken fra Theme Generator. Må ha color-scheme light og et unikt name.
               - name: darkCss
-                label: Dark – komplett daisyUI-temakode
+                label: Dark daisyUI theme
                 type: text
                 required: true
-                description: Lim inn hele blokken fra Theme Generator. Må ha color-scheme dark og et annet name.
+                description: Paste the full Theme Generator block with color-scheme dark. The site and all component galleries share this theme.
           - { name: advanced, component: advancedScripts }
       - name: siteFooter
         label: Footer

@@ -3,17 +3,31 @@ import type { ChromeThemes } from '../lib/site-chrome-theme';
 import { typographyOverridesCss, type ChromeTypography } from '../lib/site-chrome-typography';
 import { chromeThemeSchema } from '../lib/site-chrome-theme';
 import { parseDaisyTheme, themeOverridesCss } from '../lib/site-chrome-theme';
+import '@fontsource-variable/geist';
+import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/montserrat';
+import '@fontsource-variable/hanken-grotesk';
+import '@fontsource-variable/outfit';
 interface Props { themes: ChromeThemes; typography?: ChromeTypography; enabled?: boolean; }
 const themes = chromeThemeSchema.parse(Astro.props.themes);
 const enabled = Astro.props.enabled ?? true;
-const overrides = themeOverridesCss(themes) + '\n' + typographyOverridesCss(themes, Astro.props.typography);
-const defaultMode = themes.defaultMode;
-const lightName = parseDaisyTheme(themes.lightCss, 'light').name;
-const darkName = parseDaisyTheme(themes.darkCss, 'dark').name;
+const typography = Astro.props.typography;
+const useSiteFont = !('lightCss' in themes) && (!typography?.fontFamily || typography.fontFamily === 'current');
+const overrides = themeOverridesCss(themes) + '\n' + typographyOverridesCss(
+  themes,
+  useSiteFont ? { ...typography, fontFamily: 'geist' } : typography,
+);
+const switching = 'lightCss' in themes ? {
+  defaultMode: themes.defaultMode,
+  lightName: parseDaisyTheme(themes.lightCss, 'light').name,
+  darkName: parseDaisyTheme(themes.darkCss, 'dark').name,
+  enabled,
+} : undefined;
 ---
 <style is:global set:html={overrides}/>
 
-<script is:inline define:vars={{ defaultMode, lightName, darkName, enabled }}>
+{switching && <script is:inline define:vars={switching}>
   // Head initialization runs before body paint; no artificial network requests.
   const root = document.documentElement;
   const mode = (() => {
@@ -33,4 +47,4 @@ const darkName = parseDaisyTheme(themes.darkCss, 'dark').name;
   root.dataset.mwsThemeSwitchEnabled = String(enabled);
   root.dataset.mwsThemeMode = mode;
   root.dataset.theme = mode === 'dark' ? darkName : lightName;
-</script>
+</script>}
