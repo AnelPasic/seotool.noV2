@@ -1,18 +1,18 @@
 {
+  "listing": {
+    "visible": false
+  },
   "slug": "en",
-  "kind": "utility",
   "seo": {
-    "title": "Do your own SEO. | SeoTool",
-    "description": "See which pages have changed since your last crawl, spot broken links and decide what to fix first."
+    "title": "SeoTool - For busnisess that need to improve visibility - From 10€",
+    "description": "Get a full overview of your performance on Google and AI search. See what needs to be done next, improve, measure, repeat."
   },
   "hero": {
-    "title": "Do your own SEO.",
-    "support": "See which pages have changed since your last crawl, spot broken links and decide what to fix first.",
     "layout": "centered-none",
-    "visual": {
-      "kind": "none"
-    },
+    "surface": "default",
+    "title": "Do your own SEO.",
     "accent": "Know what to do first.",
+    "support": "See which pages have changed since your last crawl, spot broken links and decide what to fix first.",
     "primaryCta": {
       "label": "Explore demo",
       "href": "/en/demo/"
@@ -20,35 +20,54 @@
     "secondaryCta": {
       "label": "How it works",
       "href": "/en/how-it-works/"
+    },
+    "highlights": [],
+    "visual": {
+      "kind": "none"
     }
-  },
-  "listing": {
-    "visible": false
   },
   "sections": [
     {
-      "_block": "content",
       "view": "dashboard",
       "id": "overview",
-      "heading": "Organic visibility",
       "eyebrow": "Sample data",
+      "heading": "Organic visibility",
+      "headingAlign": "default",
+      "layout": "default",
+      "surface": "default",
       "body": [
         "Google impressions"
       ],
       "items": [
         {
+          "visibility": "visible",
+          "image": [],
+          "video": [],
           "title": "Next action",
-          "text": "Give your service page a more specific title."
+          "text": "Give your service page a more specific title.",
+          "surface": "default"
         },
         {
+          "visibility": "visible",
+          "image": [],
+          "video": [],
           "title": "Do it yourself",
-          "text": "Update the page title in your CMS."
+          "text": "Update the page title in your CMS.",
+          "surface": "default"
         },
         {
+          "visibility": "visible",
+          "image": [],
+          "video": [],
           "title": "Delegate",
-          "text": "Ask a developer to fix the template."
+          "text": "Ask a developer to fix the template.",
+          "surface": "default"
         }
-      ]
+      ],
+      "afterCards": [],
+      "links": [],
+      "visibility": "visible",
+      "_block": "content"
     }
   ],
   "faq": [
@@ -72,5 +91,7 @@
       "question": "How do I compare packages?",
       "answer": "Compare the total cost and the price per 100 credits. Of the paid packages, the 1,000-credit package has the lowest price per credit."
     }
-  ]
+  ],
+  "kind": "utility",
+  "advanced": {}
 }
