@@ -6,12 +6,19 @@
     "description": "Lær hvilke lokale SEO-signaler som betyr noe, hva du kan forbedre selv og hvordan Maps og organisk søk bør vurderes separat."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "centered",
     "eyebrow": "LOKAL SEO",
     "title": "Lokal synlighet er mer enn én plassering i Google.",
     "support": "En lokal bedrift kan være sterk organisk og svak i Maps, eller omvendt. God lokal SEO starter derfor med å forstå hvilket signal som faktisk trenger arbeid.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/product/hero-geogrid-plumbing-no.webp",
+        "alt": "Illustrasjon: kart over Oslo med plasseringen i Google Maps for søket rørlegger på 49 steder",
+        "kind": "illustration",
+        "positionX": 50,
+        "positionY": 0
+      }
     },
     "primaryCta": {
       "label": "Se hvordan det fungerer",

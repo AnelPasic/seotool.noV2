@@ -4,6 +4,7 @@ import EditorialText from "./EditorialText.astro";
 import SeoGraphic from "./SeoGraphic.astro";
 import SeoChart from "./SeoChart.astro";
 import { ArrowRight, Plus } from "@lucide/astro";
+import { resolveCardImage } from "../lib/card-image";
 import type { SharedContent } from "../page-builder";
 interface Props {
   section: Pick<SharedContent, "heading" | "body" | "id"> &
@@ -31,6 +32,7 @@ const dashboard = s.view === "dashboard";
       label={lines.join(" ")}
       sample={s.eyebrow}
       en={en}
+      image={resolveCardImage(s.image)}
     />
   ) : (
     <div class="copy">

@@ -118,11 +118,18 @@ const faq = masters.faq.type === "faq" ? masters.faq : undefined;
             )}
           </div>
           {hero.visual.kind === "image" && (
-            <img
-              class="hero-image"
-              src={hero.visual.image.src}
-              alt={hero.visual.image.alt}
-            />
+            <figure class="hero-image">
+              <img
+                src={hero.visual.image.src}
+                alt={hero.visual.image.alt}
+                style={{ objectPosition: `${hero.visual.image.positionX}% 0` }}
+              />
+              <figcaption class="badge badge-soft badge-accent">
+                {hero.visual.image.kind === "illustration"
+                  ? (en ? "Illustration with sample data" : "Illustrasjon med eksempeldata")
+                  : (en ? "Sample data" : "Eksempeldata")}
+              </figcaption>
+            </figure>
           )}
           {hero.visual.kind === "video" && (
             <MediaVideo video={hero.visual.video} />

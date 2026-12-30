@@ -826,6 +826,7 @@ components:
     type: object
     fields:
       - { name: view, component: seoView }
+      - { name: image, label: Dashboard image (optional), component: cardImage, description: Replaces the example chart in the dashboard view. }
       - { name: id, label: Seksjonens lenkeanker, type: string, required: true, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' , description: "Unikt anker på denne siden, for eksempel testing-links. Bruk små bokstaver og bindestrek. Endre ikke eksisterende ankere uten å oppdatere interne lenker." }
       - { name: eyebrow, label: Overtekst, type: string }
       - { name: heading, label: Overskrift, type: string, required: true }
@@ -1580,6 +1581,7 @@ content:
             options: { editable: false, generate: true }
           - { name: id, label: Stabil ID og anker, type: string, required: true, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' }
           - { name: view, component: seoView }
+          - { name: image, label: Dashboard image (optional), component: cardImage, description: Replaces the example chart in the dashboard view. }
           - { name: name, label: Navn i seksjonslisten, type: string, required: true }
           - { name: eyebrow, label: Overtekst, type: string }
           - { name: heading, label: Overskrift, type: string, required: true }

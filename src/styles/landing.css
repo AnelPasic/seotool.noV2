@@ -1127,7 +1127,29 @@ body {
 .hero-image {
   margin: 44px auto 0;
   max-width: min(100%, 960px);
+}
+/* daisyUI puts every child of .hero in one cell; the image goes below. */
+.hero > .hero-image {
+  grid-row-start: 2;
+}
+.hero-image img {
+  width: 100%;
   border-radius: 20px;
+}
+.hero-image figcaption {
+  margin-top: 14px;
+}
+.panel-image {
+  width: 100%;
+}
+/* A wide screenshot is unreadable at phone width: show part of it, larger. */
+@media (max-width: 650px) {
+  .hero-image img,
+  .panel-image {
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 0 0;
+  }
 }
 .builder,
 .content-section {

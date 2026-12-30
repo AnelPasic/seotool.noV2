@@ -6,12 +6,18 @@
     "description": "SeoTool hjelper deg finne hvilke SEO-tiltak som er mest verdt tiden din, så du kan gjøre mer selv og hente inn hjelp når du trenger det."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "centered",
     "eyebrow": "GJØR DET SELV SEO",
     "title": "Gjør mer av SEO-jobben selv, uten å bruke tiden på feil ting.",
     "support": "Du trenger ikke være SEO-konsulent for å rette en adresse, skrive en bedre metatittel, forbedre innhold eller legge internlenker. Det du trenger er å vite hva som er verdt å gjøre først, og når en ekspert faktisk er verdt pengene.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/product/hero-keywords-b2b-no.webp",
+        "alt": "Søkeord i SeoTool: plasseringer gjennom et år og søkeordene som har flyttet seg mest",
+        "positionX": 0,
+        "positionY": 0
+      }
     },
     "primaryCta": {
       "label": "Se hvordan det fungerer",
