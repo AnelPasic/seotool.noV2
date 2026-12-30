@@ -57,7 +57,15 @@
       ],
       "view": "dashboard",
       "visibility": "visible",
-      "eyebrow": "Eksempeldata"
+      "eyebrow": "Eksempeldata",
+      "image": [
+        {
+          "src": "/images/cards/product/dashboard-panel-dental-no.webp",
+          "alt": "Synlighet i SeoTool: Google-søk, Google AI, AI-overvåking og Google Maps for Nordvik Tannklinikk, med utviklingen uke for uke",
+          "positionX": 50,
+          "positionY": 0
+        }
+      ]
     },
     {
       "_block": "content",
@@ -93,7 +101,8 @@
       "id": "h04",
       "heading": "Hva kan du undersøke med SeoTool?",
       "body": [
-        "Start med det du ønsker å finne ut om nettstedet ditt."
+        "Start med det du ønsker å finne ut om nettstedet ditt.",
+        "Skjermbildene viser SeoTool med eksempeldata. Kartet er en illustrasjon med kartdata © OpenStreetMap-bidragsyterne."
       ],
       "items": [
         {
@@ -101,48 +110,90 @@
           "text": "Finn sider som mangler en tittel eller har brutte lenker.",
           "iconName": "browser",
           "href": "/seo/",
-          "graphic": "scan",
-          "visibility": "visible"
+          "visibility": "visible",
+          "image": [
+            {
+              "src": "/images/cards/product/card-problems-plumbing-no.webp",
+              "alt": "Liste over tekniske funn i SeoTool: feil, advarsler og antall sider",
+              "positionX": 50,
+              "positionY": 0
+            }
+          ]
         },
         {
           "title": "Organisk synlighet",
           "text": "Se hvilke søk som gir visninger og klikk i Search Console.",
           "iconName": "chart-line-up",
           "href": "/innsikt/artikkel/",
-          "graphic": "trend",
-          "visibility": "visible"
+          "visibility": "visible",
+          "image": [
+            {
+              "src": "/images/cards/product/card-search-dental-no.webp",
+              "alt": "Klikk fra Google-søk per uke, med økning gjennom perioden",
+              "positionX": 50,
+              "positionY": 0
+            }
+          ]
         },
         {
           "title": "Søkeord og konkurrenter",
           "text": "Sammenlign søkeresultater for ord som er viktige for deg.",
           "iconName": "magnifying-glass",
           "href": "/innsikt/",
-          "graphic": "bars",
-          "visibility": "visible"
+          "visibility": "visible",
+          "image": [
+            {
+              "src": "/images/cards/product/card-competitors-b2b-no.webp",
+              "alt": "Synlighet for eget nettsted og konkurrentene gjennom et år, med søkeordene som har flyttet seg mest",
+              "positionX": 50,
+              "positionY": 0
+            }
+          ]
         },
         {
           "title": "AI-synlighet",
           "text": "Undersøk omtaler og kilder i konkrete AI-svar.",
           "iconName": "chats",
           "href": "/ai-synlighet/",
-          "graphic": "sources",
-          "visibility": "visible"
+          "visibility": "visible",
+          "image": [
+            {
+              "src": "/images/cards/product/card-ai-dental-no.webp",
+              "alt": "Andel AI-svar som omtaler og siterer bedriften, uke for uke",
+              "positionX": 50,
+              "positionY": 0
+            }
+          ]
         },
         {
           "title": "Lokal synlighet",
           "text": "Se hvordan sted og avstand kan påvirke hva kunden finner.",
           "iconName": "map-pin",
           "href": "/lokal-synlighet/",
-          "graphic": "map",
-          "visibility": "visible"
+          "visibility": "visible",
+          "image": [
+            {
+              "src": "/images/cards/product/geogrid-map-dental-no.webp",
+              "alt": "Illustrasjon: kart over Oslo med plasseringen i Google Maps for søket tannlege på 49 steder",
+              "positionX": 50,
+              "positionY": 0
+            }
+          ]
         },
         {
           "title": "Historikk",
           "text": "Sammenlign gjennomganger og se hva som har endret seg.",
           "iconName": "clock-counter-clockwise",
           "href": "/demo/",
-          "graphic": "trend",
-          "visibility": "visible"
+          "visibility": "visible",
+          "image": [
+            {
+              "src": "/images/cards/product/card-audit-b2b-no.webp",
+              "alt": "Antall tekniske funn over tid, først etter en relansering og så redusert",
+              "positionX": 50,
+              "positionY": 0
+            }
+          ]
         }
       ],
       "view": "bento",
@@ -182,7 +233,8 @@
       "id": "h07",
       "heading": "Se utviklingen over tid",
       "body": [
-        "Noter hva du endrer. Sammenlign målinger fra samme kilde i like lange perioder. En økning etter en endring kan også ha andre årsaker."
+        "Noter hva du endrer. Sammenlign målinger fra samme kilde i like lange perioder. En økning etter en endring kan også ha andre årsaker.",
+        "Skjermbildene viser SeoTool med eksempeldata."
       ],
       "items": [
         {
@@ -190,24 +242,45 @@
           "text": "Se registrerte visninger og klikk i Search Console.",
           "iconName": "chart-line",
           "href": "/innsikt/artikkel/",
-          "graphic": "trend",
-          "visibility": "visible"
+          "visibility": "visible",
+          "image": [
+            {
+              "src": "/images/cards/product/card-impressions-plumbing-no.webp",
+              "alt": "Visninger i Google-søk per uke",
+              "positionX": 50,
+              "positionY": 0
+            }
+          ]
         },
         {
           "title": "Søkeord og posisjoner",
           "text": "Hold estimerte søkevolumer adskilt fra målte plasseringer.",
           "iconName": "list-magnifying-glass",
           "href": "/seo/",
-          "graphic": "bars",
-          "visibility": "visible"
+          "visibility": "visible",
+          "image": [
+            {
+              "src": "/images/cards/product/card-keywords-plumbing-no.webp",
+              "alt": "Fordeling av plasseringer gjennom et år, og søkeordene som har flyttet seg mest",
+              "positionX": 50,
+              "positionY": 0
+            }
+          ]
         },
         {
           "title": "Tekniske funn",
           "text": "Sjekk om feilen er borte ved neste gjennomgang.",
           "iconName": "check-circle",
           "href": "/demo/",
-          "graphic": "scan",
-          "visibility": "visible"
+          "visibility": "visible",
+          "image": [
+            {
+              "src": "/images/cards/product/card-since-dental-no.webp",
+              "alt": "Endringer siden forrige gjennomgang: nye og rettede funn",
+              "positionX": 50,
+              "positionY": 0
+            }
+          ]
         }
       ],
       "view": "trends",

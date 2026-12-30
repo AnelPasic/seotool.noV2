@@ -89,7 +89,7 @@ const contentLink=z.object({label:text,href:internalHref}).strict();
 /** Same authored fields for local and global ordinary content; not commercial masters. */
 export const ordinaryFields={
  view:z.enum(['standard','dashboard','bento','steps','compare','trends','report']).optional(),
- eyebrow:z.string().optional(),heading:text,body:bodySchema,headingAlign:headingAlignSchema,sectionWidth:sectionWidthSchema,layout,surface,buttonStyle:buttonStyleSchema,boxButtonStyle:buttonStyleSchema,presentation:z.enum(['content','cta']).optional(),items:z.array(contentItem).optional(),afterCards:z.array(z.string()).optional(),links:z.array(contentLink).optional()};
+ eyebrow:z.string().optional(),heading:text,body:bodySchema,image:cardImageSchema,headingAlign:headingAlignSchema,sectionWidth:sectionWidthSchema,layout,surface,buttonStyle:buttonStyleSchema,boxButtonStyle:buttonStyleSchema,presentation:z.enum(['content','cta']).optional(),items:z.array(contentItem).optional(),afterCards:z.array(z.string()).optional(),links:z.array(contentLink).optional()};
 const reserved=new Set(['behov','regneeksempel','sjekk','priser','resultater','mekanisme','passer','sporsmal','skjema','main','mobile-menu','site-menu','order-package','website','email','message']);
 const isReserved=(id:string)=>reserved.has(id)||/^(?:calc-|scenario-|package-home-|term-|header-(?:desktop|mobile)-submenu-)/.test(id);
 export const sharedContentSchema = z.preprocess(projectCmsLinks, z.object({_block:z.literal('content'),uid:z.string().uuid(),id:anchor,name:text,...ordinaryFields}).strict().superRefine((value,ctx)=>{
@@ -165,7 +165,7 @@ export type Section = z.infer<typeof sectionSchema>;
 
 export type GlobalMaster =
   | { type: 'faq'; heading?:string;intro?:string; items: readonly z.infer<typeof faqItemSchema>[] }
-  | ({ type: 'content'; heading: string; body: string | string[] } & Partial<Pick<SharedContent,'eyebrow'|'headingAlign'|'layout'|'surface'|'buttonStyle'|'boxButtonStyle'|'presentation'|'items'|'afterCards'|'links'>>)
+  | ({ type: 'content'; heading: string; body: string | string[] } & Partial<Pick<SharedContent,'eyebrow'|'image'|'headingAlign'|'layout'|'surface'|'buttonStyle'|'boxButtonStyle'|'presentation'|'items'|'afterCards'|'links'>>)
   | { type: 'protected'; renderKey: string; publicationApproved: boolean };
 export type GlobalMasters = Readonly<Record<string, GlobalMaster>>;
 

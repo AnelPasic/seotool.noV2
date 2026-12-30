@@ -1,12 +1,14 @@
 ---
 import { Globe, TrendingUp } from "@lucide/astro";
+import type { CardImage } from "../lib/card-image";
 interface Props {
   heading: string;
   label: string;
   sample?: string;
   en: boolean;
+  image?: CardImage;
 }
-const { heading, label, sample, en } = Astro.props;
+const { heading, label, sample, en, image } = Astro.props;
 ---
 
 <div class="chart-panel" aria-label={en ? "Example data" : "Eksempeldata"}>
@@ -17,7 +19,7 @@ const { heading, label, sample, en } = Astro.props;
     </span>
     <small class="badge badge-soft badge-accent">{sample || (en ? "Sample data" : "Eksempeldata")}</small>
   </div>
-  <div class="plot">
+  {image ? <img class="panel-image" src={image.src} alt={image.alt} decoding="async" /> : <div class="plot">
     <div class="bar">
       <span>{label}</span>
       <div class="period">
@@ -86,5 +88,5 @@ const { heading, label, sample, en } = Astro.props;
     />
     <output for="cursor" hidden></output>
     <div class="dates"></div>
-  </div>
+  </div>}
 </div>

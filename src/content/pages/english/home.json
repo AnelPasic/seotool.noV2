@@ -67,7 +67,15 @@
       "afterCards": [],
       "links": [],
       "visibility": "visible",
-      "_block": "content"
+      "_block": "content",
+      "image": [
+        {
+          "src": "/images/cards/product/dashboard-panel-dental-no.webp",
+          "alt": "Visibility in SeoTool: Google Search, Google AI, AI monitoring and Google Maps for a sample dental clinic",
+          "positionX": 50,
+          "positionY": 0
+        }
+      ]
     }
   ],
   "faq": [

@@ -6,12 +6,18 @@
     "description": "Følg hvordan virksomheten din dukker opp i AI-svar, hvilke kilder som brukes og hvilke konkurrenter som nevnes."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "centered",
     "eyebrow": "AI-SYNLIGHET",
     "title": "Se om du blir nevnt, og hvilke kilder AI-svarene bygger på.",
     "support": "AI-synlighet er ikke én fast rangering. SeoTool følger konkrete spørsmål og observasjoner over tid, slik at du kan se omtaler, siteringer, kilder og konkurrenter i riktig kontekst.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/product/hero-ai-dental-no.webp",
+        "alt": "AI-synlighet i SeoTool: hvor ofte AI-svar omtaler og siterer Nordvik Tannklinikk",
+        "positionX": 0,
+        "positionY": 0
+      }
     },
     "primaryCta": {
       "label": "Se hvordan det fungerer",
